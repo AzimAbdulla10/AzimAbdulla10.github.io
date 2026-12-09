@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azim Abdulla | Portfolio</title>
 <meta name="description" content="Azim Abdulla, final-year Computer Science student at VIT. Software engineering, automation, ML and full-stack projects.">
-<meta name="claude:search" content="A dark, animated personal portfolio for a computer science student and software developer. A live flowing node network fills the hero, followed by experience, a sideways-scrolling project gallery, a case study, skills and contact, all revealed with smooth scroll animations. Resembles an award-style developer portfolio.">
+<meta name="claude:search" content="A dark, animated personal portfolio for a computer science student and software developer. A slowly turning glass orb with orbiting rings plays behind the name in the hero, followed by experience, a sideways-scrolling project gallery, a case study, skills and contact, all revealed with smooth scroll animations. Resembles an award-style developer portfolio.">
 <meta name="theme-color" content="#070b0b">
 <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('anim');try{if(!sessionStorage.getItem('az-seen')){d.classList.add('pre');sessionStorage.setItem('az-seen','1')}}catch(e){}setTimeout(function(){if(!d.classList.contains('ready'))d.classList.remove('anim','pre')},4500)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, technical, quiet. An engineer's portfolio, not a sales page.
-   IDEA: a live water-distribution digital twin: pipes, junctions and pressure pulses (from HydroTwin).
-   PICTURE: full-bleed canvas network in the hero; each project card carries its own small drawn diagram.
+   IDEA: precise systems that quietly run themselves, shown as a glass orb held in orbit.
+   PICTURE: a looping glass-orb video (from MotionSites) graded into the page in the hero; each project card carries its own small drawn diagram.
    COLOUR and TYPE: deep ink #070b0b, water aqua, sharp lime accent; Geist with Instrument Serif italic accents.
    LAYOUT: hero poster, timeline, sideways project gallery, case study, skills, contact, oversized footer name. */
 :root{color-scheme:dark;--bg:#070b0b;--bg2:#0b1212;--card:#0e1717;--line:#1b2928;--ink:#ecf3f1;--mute:#8a9e9a;--soft:#c2d1ce;--aqua:#3fd0c9;--lime:#c8f560;
@@ -67,8 +67,15 @@ nav.hide{transform:translateY(-100%)}
 .btn:focus-visible,.links a:focus-visible,.card:focus-visible,.menu:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px var(--gut) 128px;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%}
+/* glass orb video: its background was graded to the page colour, so a soft oval fade makes the frame vanish */
+.orb{position:absolute;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}
+.orb-in,.orb video{display:block;width:100%;height:100%}
+.orb video{object-fit:cover;background:var(--bg)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 58%,rgba(7,11,11,.9),rgba(7,11,11,.25) 60%,transparent),linear-gradient(transparent 72%,var(--bg))}
+@media(orientation:landscape){.orb{top:50%;right:-17vw;width:min(86vw,1560px);aspect-ratio:16/9;translate:0 -50%}}
+@media(orientation:portrait){.orb{left:50%;top:clamp(34px,5svh,80px);width:min(122vw,620px);aspect-ratio:1;translate:-50% 0}
+ .hero{align-items:flex-end;padding-bottom:116px}
+ .hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,11,11,.9) 30%,rgba(7,11,11,.55) 48%,transparent 66%)}}
 .hero-in{position:relative;z-index:2;width:100%}
 .hi{font:500 13px var(--mono);color:var(--aqua);margin:0 0 14px}
 .name{font-size:clamp(52px,13.5vw,176px);font-weight:600;letter-spacing:-.055em;line-height:.92}
@@ -170,8 +177,36 @@ html:not(.anim) .tl .job::before,.tl .job.on::before{border:3px solid var(--aqua
 .cols h3{font-size:17px;color:var(--aqua);margin-bottom:8px}
 .cols p{margin:0;color:var(--soft);font-size:15px}
 /* education */
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
-.award{background:linear-gradient(135deg,#142410,var(--card) 60%);border-color:rgba(200,245,96,.28)}
+.edu{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.edu .job{display:flex;flex-direction:column}
+.eh{display:flex;justify-content:space-between;align-items:flex-start;gap:18px 28px}
+.eh .meta{margin-bottom:12px}
+.deg{font-size:clamp(15px,1.2vw,17px)}
+.score{flex:none;text-align:right}
+.score b{display:block;font:600 clamp(40px,4.6vw,64px)/.95 var(--sans);letter-spacing:-.05em;color:var(--aqua);font-variant-numeric:tabular-nums;white-space:nowrap}
+.score b i{font-style:normal}
+.score b small{font-size:.36em;letter-spacing:-.01em;color:var(--mute);font-weight:500;margin-left:4px}
+.score span{display:block;margin-top:8px;color:var(--mute);font:400 12px var(--mono)}
+.meter{display:block;width:clamp(110px,10vw,150px);height:3px;margin:12px 0 0 auto;border-radius:3px;background:var(--line);overflow:hidden}
+.meter::after{content:"";display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--lime));transform:scaleX(var(--v));transform-origin:left;transition:transform 1.8s var(--ease)}
+html.anim .meter:not(.on)::after{transform:scaleX(0)}
+/* the scholarship sits inside the VIT card, with a slow light running round its edge */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+.award{position:relative;margin-top:clamp(22px,2.6vw,30px);padding:clamp(18px,2vw,24px);border-radius:16px;background:linear-gradient(135deg,#142410,rgba(14,23,23,.6) 65%);border:1px solid rgba(200,245,96,.2)}
+.award::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--sweep),transparent 0 72%,rgba(200,245,96,.9) 86%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:sweep-edge 7s linear infinite}
+@keyframes sweep-edge{to{--sweep:360deg}}
+.aw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.aw h4{margin:0;font:600 clamp(17px,1.6vw,20px)/1.2 var(--sans);letter-spacing:-.03em}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.3);color:var(--lime);font:500 12px var(--mono)}
+.pill i{display:flex;gap:3px}.pill i::before,.pill i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.award .meta{margin:0 0 10px}
+.award p{font-size:clamp(14.5px,1.1vw,16px)}
+/* the school card stacks: details on top, score along the bottom (every card does this on small phones) */
+.stack .eh{flex:1;flex-direction:column}
+.stack .score{margin-top:auto;text-align:left;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 14px;width:100%;padding-top:16px;border-top:1px solid var(--line)}
+.stack .score span{margin:0 0 6px}.stack .meter{grid-column:1/-1;margin:12px 0 0;width:100%}
+@media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.eh{flex-direction:column}.score{text-align:left;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 14px;width:100%;padding-top:16px;border-top:1px solid var(--line)}.score span{margin:0 0 6px}.meter{grid-column:1/-1;margin:12px 0 0;width:100%}}
 /* contact + footer */
 .contact{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(63,208,201,.16),transparent 60%)}
 .contact h2{font-size:clamp(44px,9vw,128px);letter-spacing:-.05em;margin-bottom:clamp(28px,3vw,44px)}
@@ -232,7 +267,13 @@ body.open{overflow:hidden}
 </div>
 
 <header class="hero" id="top">
-  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="orb" aria-hidden="true"><div class="orb-in">
+    <video id="orb" muted loop playsinline disablepictureinpicture preload="none" poster="media/hero-poster.jpg">
+      <source src="media/hero-wide.mp4" type="video/mp4" media="(orientation: landscape)">
+      <source src="media/hero-square.mp4" type="video/mp4">
+    </video>
+  </div></div>
+  <script>(function(v){var c=navigator.connection;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;v.preload='auto';v.autoplay=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})(document.getElementById('orb'))</script>
   <div class="hero-in wrap">
     <p class="hi" data-i>Hi, I'm</p>
     <h1 class="name" id="name" aria-label="Azim Abdulla"><span class="nl">Azim</span> <span class="nl"><em>Abdulla</em></span></h1>
@@ -333,10 +374,24 @@ body.open{overflow:hidden}
 <section class="band">
   <div class="wrap">
     <h2 data-split style="margin-bottom:clamp(28px,3vw,44px)">Education &amp; <em>recognition</em></h2>
-    <div class="two">
-      <article class="job" data-r><h3>Vellore Institute of Technology</h3><div class="meta"><em>2023 - 2027</em><span>Vellore, India</span></div><p>B.Tech, Computer Science Core · CGPA 8.94 / 10</p></article>
-      <article class="job award" data-r><h3>Merit Scholarship · 2× recipient</h3><div class="meta"><em>2023-24, 2025-26</em><span>VIT</span></div><p>Awarded twice for academic performance, placing among the top 10 students in the B.Tech CSE program.</p></article>
-      <article class="job" data-r><h3>Abu Dhabi Indian School</h3><div class="meta"><em>2021 - 2023</em><span>Abu Dhabi, UAE</span></div><p>AISSCE (Class 12), Computer Science · 90%</p></article>
+    <div class="edu">
+      <article class="job" data-r>
+        <div class="eh">
+          <div><h3>Vellore Institute of Technology</h3><div class="meta"><em>2023 - 2027</em><span>Vellore, India</span></div><p class="deg">B.Tech, Computer Science Core</p></div>
+          <div class="score"><b><i data-to="8.94" data-dp="2">8.94</i><small>/ 10</small></b><span>CGPA</span><i class="meter" style="--v:.894"></i></div>
+        </div>
+        <div class="award">
+          <div class="aw"><h4>Merit Scholarship</h4><span class="pill"><i></i>2× recipient</span></div>
+          <div class="meta"><em>2023-24, 2025-26</em></div>
+          <p>Awarded twice for academic performance, placing among the top 10 students in the B.Tech CSE program.</p>
+        </div>
+      </article>
+      <article class="job stack" data-r>
+        <div class="eh">
+          <div><h3>Abu Dhabi Indian School</h3><div class="meta"><em>2021 - 2023</em><span>Abu Dhabi, UAE</span></div><p class="deg">AISSCE (Class 12), Computer Science</p></div>
+          <div class="score"><b><i data-to="90" data-suf="%">90%</i></b><span>Class 12</span><i class="meter" style="--v:.9"></i></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -463,42 +518,9 @@ const startTyping=delay=>{if(reduce){ty.textContent=words[0];return}let w=0,i=0,
 const cp=$('#copy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('azim.abdulla.me@gmail.com');setLabel(cp,'Copied ✓')}catch(e){setLabel(cp,'Select the address below')}setTimeout(()=>setLabel(cp,'Copy email'),2000)});
 
-// hero network: pipes, junctions, pressure pulses
-const cv=$('#net'),ctx=cv.getContext('2d');
-let W=0,H=0,nodes=[],edges=[],pulses=[],glow={x:-999,y:-999},ptr={x:0,y:0},ptrUntil=0,mouseIn=false,looping=false,onScreen=true,prev=0,last=0;
-const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
-const build=()=>{const nw=cv.clientWidth,nh=cv.clientHeight;
- if(nodes.length&&nw===W&&Math.abs(nh-H)<160){H=nh;size();return}
- W=nw;H=nh;size();const gap=W<600?64:88;nodes=[];
- for(let y=gap/2;y<H+gap;y+=gap)for(let x=gap/2;x<W+gap;x+=gap){if(Math.random()<.22)continue;const ox=x+(Math.random()-.5)*gap*.6,oy=y+(Math.random()-.5)*gap*.6;nodes.push({ox,oy,x:ox,y:oy,r:1.4+Math.random()*2,ph:Math.random()*6.28})}
- edges=[];nodes.forEach((a,i)=>{nodes.forEach((b,j)=>{if(j<=i)return;if(Math.hypot(a.ox-b.ox,a.oy-b.oy)<gap*1.25&&Math.random()<.7)edges.push([a,b])})});
- pulses=[];if(reduce)frame(0);else start()};
-const hero=$('.hero');
-const at=(x,y)=>{const r=cv.getBoundingClientRect();ptr.x=x-r.left;ptr.y=y-r.top};
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouseIn=true;at(e.clientX,e.clientY)}});
-hero.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')mouseIn=false});
-const touch=e=>{const p=e.touches[0];if(p){at(p.clientX,p.clientY);ptrUntil=performance.now()+1400}};
-hero.addEventListener('touchstart',touch,{passive:true});hero.addEventListener('touchmove',touch,{passive:true});
-const start=()=>{if(!looping&&onScreen&&!document.hidden&&!reduce){looping=true;prev=performance.now();requestAnimationFrame(frame)}};
-const heroIO=new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;start()});heroIO.observe(hero);
-document.addEventListener('visibilitychange',start);
-const ro=new ResizeObserver(build);ro.observe(cv);
-const frame=t=>{const dt=Math.min(3,Math.max(.25,(t-prev)/16.67));prev=t;const tt=t/1000;ctx.clearRect(0,0,W,H);
- let tx,ty;if(mouseIn||t<ptrUntil){tx=ptr.x;ty=ptr.y}else{tx=W*(.5+.36*Math.sin(tt*.21));ty=H*(.48+.3*Math.sin(tt*.29+1.3))}
- if(glow.x<-500){glow.x=tx;glow.y=ty}const ge=1-Math.pow(.9,dt);glow.x+=(tx-glow.x)*ge;glow.y+=(ty-glow.y)*ge;
- const ne=1-Math.pow(.92,dt);
- for(const n of nodes){const dx=n.ox-glow.x,dy=n.oy-glow.y,d=Math.hypot(dx,dy),f=d<180?(1-d/180)*28:0;
-  n.x+=((n.ox+Math.sin(tt*.6+n.ph)*4+(d?dx/d*f:0))-n.x)*ne;n.y+=((n.oy+Math.cos(tt*.5+n.ph)*4+(d?dy/d*f:0))-n.y)*ne}
- ctx.lineWidth=1;
- for(const [a,b] of edges){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,near=Math.max(0,1-Math.hypot(mx-glow.x,my-glow.y)/220);
-  ctx.strokeStyle=`rgba(63,208,201,${.09+near*.45})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
- if(!reduce&&edges.length&&pulses.length<(W<600?14:34)&&t-last>90){last=t;pulses.push({e:edges[Math.random()*edges.length|0],k:0,v:.006+Math.random()*.012,lime:Math.random()<.18})}
- pulses=pulses.filter(p=>{p.k+=p.v*dt;if(p.k>=1)return false;const [a,b]=p.e,x=a.x+(b.x-a.x)*p.k,y=a.y+(b.y-a.y)*p.k;
-  const g=ctx.createRadialGradient(x,y,0,x,y,10);const c=p.lime?'200,245,96':'63,208,201';g.addColorStop(0,`rgba(${c},.95)`);g.addColorStop(1,`rgba(${c},0)`);
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,10,0,6.28);ctx.fill();return true});
- for(const n of nodes){const near=Math.max(0,1-Math.hypot(n.x-glow.x,n.y-glow.y)/160);
-  ctx.fillStyle=near>.05?`rgba(200,245,96,${.4+near*.6})`:'rgba(143,165,161,.5)';ctx.beginPath();ctx.arc(n.x,n.y,n.r+near*2.5,0,6.28);ctx.fill()}
- if(!reduce&&onScreen&&!document.hidden)requestAnimationFrame(frame);else looping=false};
+// hero video plays only while the hero is on screen
+const hero=$(".hero"),orb=$("#orb"),sd=navigator.connection&&navigator.connection.saveData;
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!reduce&&!sd)orb.play().catch(()=>{});else orb.pause()}).observe(hero);
 
 if(!anim){startTyping(.6)}else{
  G.registerPlugin(ST);
@@ -533,7 +555,9 @@ if(!anim){startTyping(.6)}else{
  // hero drifts away as the next section slides over it
  const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
  G.to('.hero-in',{yPercent:-16,opacity:0,ease:'none',scrollTrigger:hs});
- G.to('#net',{scale:1.15,ease:'none',scrollTrigger:hs});
+ G.to('.orb video',{scale:1.22,yPercent:9,ease:'none',scrollTrigger:hs});
+ // grade meters fill as they arrive
+ $$('.meter').forEach(m=>ST.create({trigger:m,start:'top 92%',once:true,onEnter:()=>m.classList.add('on')}));
  // skills rows lean with scroll speed
  const sk=G.quickTo('.marquee','skewX',{duration:.6,ease:'power3'});
  ST.create({onUpdate:s=>sk(G.utils.clamp(-8,8,s.getVelocity()/-280))});ST.addEventListener('scrollEnd',()=>sk(0));
@@ -549,13 +573,17 @@ if(!anim){startTyping(.6)}else{
   $$('.mag').forEach(b=>{const mx=G.quickTo(b,'x',{duration:.6,ease:'elastic.out(1,.4)'}),my=G.quickTo(b,'y',{duration:.6,ease:'elastic.out(1,.4)'});
    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();mx((e.clientX-r.left-r.width/2)*.3);my((e.clientY-r.top-r.height/2)*.4)});
    b.addEventListener('pointerleave',()=>{mx(0);my(0)})});
+  // the orb drifts gently against the mouse for depth
+  const ox=G.quickTo('.orb-in','x',{duration:1.4,ease:'power3'}),oy=G.quickTo('.orb-in','y',{duration:1.4,ease:'power3'});
+  hero.addEventListener('pointermove',e=>{ox((e.clientX/innerWidth-.5)*-48);oy((e.clientY/innerHeight-.5)*-36)});
+  hero.addEventListener('pointerleave',()=>{ox(0);oy(0)});
  }
 
  // intro: loader on first visit, then the name rises letter by letter
  const intro=()=>{const tl=G.timeline({defaults:{ease:'expo.out'}});
   G.set(['nav','.name'],{autoAlpha:1});
   tl.from(splitChars($('#name')),{yPercent:120,duration:1.3,stagger:.04},0)
-   .from('#net',{opacity:0,duration:1.8,ease:'power2.out'},0)
+   .from('.orb-in',{opacity:0,scale:.8,duration:2.6,ease:'expo.out'},.15)
    .fromTo('.hero [data-i]',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:1.1,stagger:.08},.4)
    .from('nav',{yPercent:-100,duration:1,clearProps:'transform'},.5);
   startTyping(1.1)};
