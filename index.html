@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azim Abdulla — Portfolio</title>
+<meta name="claude:search" content="A dark, animated personal portfolio for a computer science student and software developer. A live flowing node network fills the hero, followed by experience, projects, skills and contact sections that reveal as you scroll. Resembles a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, technical, quiet — an engineer's portfolio, not a sales page.
+   IDEA: a live water-distribution digital twin — pipes, junctions and pressure pulses (from HydroTwin).
+   PICTURE: full-bleed canvas network that flows and bends toward the cursor; pulses travel the pipes.
+   COLOUR and TYPE: deep ink-green night #070d0c, water aqua #3fd0c9, sharp lime #c8f560 accent; Space Grotesk + Inter.
+   LAYOUT: hero poster, stats strip, timeline, project grid with spotlight cards, skills marquee, contact band. */
+:root{color-scheme:dark;--bg:#070d0c;--bg2:#0c1615;--card:#0f1b1a;--line:#1d2e2c;--ink:#e8f1ef;--mute:#8fa5a1;--aqua:#3fd0c9;--lime:#c8f560}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:12px}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:60ch;margin:0 0 40px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(7,13,12,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:700 20px "Space Grotesk";text-decoration:none;margin-right:auto}
+.logo span{color:var(--aqua)}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
+.links a:hover{color:var(--ink)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px max(5vw,16px) 60px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 55%,rgba(7,13,12,.85),rgba(7,13,12,.2) 60%,transparent),linear-gradient(transparent 70%,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hi{color:var(--aqua);font:500 18px "Space Grotesk";margin:0 0 14px}
+.name{font-size:clamp(56px,11vw,148px);font-weight:700;letter-spacing:-.03em;line-height:.95}
+.name .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.role{font:500 clamp(20px,2.6vw,30px) "Space Grotesk";margin:22px 0 0;color:var(--mute);min-height:1.3em}
+.role b{color:var(--ink);font-weight:600}
+.caret{display:inline-block;width:2px;height:1em;background:var(--lime);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:transform .25s,background .25s,border-color .25s;will-change:transform}
+.btn.main{background:var(--lime);color:#0a1406;border-color:var(--lime)}
+.btn:hover{border-color:var(--aqua)}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.scrollhint{position:absolute;bottom:28px;left:50%;z-index:2;width:26px;height:42px;border:2px solid var(--mute);border-radius:14px;translate:-50%}
+.scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--aqua);translate:-50%;animation:drop 1.8s infinite}
+@keyframes drop{70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+/* case study */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin:8px 0 56px}
+.stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;animation:lit 4s infinite}
+.stage:nth-child(2){animation-delay:1s}.stage:nth-child(3){animation-delay:2s}.stage:nth-child(4){animation-delay:3s}
+@keyframes lit{0%,18%{border-color:var(--aqua);box-shadow:0 0 30px rgba(63,208,201,.18)}35%,100%{border-color:var(--line);box-shadow:none}}
+.stage small{display:block;color:var(--lime);font-size:13px;margin-bottom:6px}
+.stage h3{font-size:20px;margin-bottom:8px}
+.stage p{margin:0;color:var(--mute);font-size:15px}
+.stage:not(:last-child)::after{content:"";position:absolute;top:50%;right:-35px;width:34px;height:2px;background:repeating-linear-gradient(90deg,var(--aqua) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:24px 0}}
+@keyframes flowv{to{background-position:0 24px}}
+.cs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.cs h3{font-size:20px;color:var(--aqua);margin:0 0 8px}
+.cs p,.cs ul{margin:0 0 28px;color:#c3d3d0}
+.cs ul{padding-left:20px}.cs li+li{margin-top:8px}
+.res{display:grid;gap:14px;align-content:start}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.res b{display:block;font:700 clamp(32px,3.6vw,44px) "Space Grotesk";color:var(--aqua);white-space:nowrap}
+.res span{color:var(--mute);font-size:15px}
+@media(max-width:1000px){.flow{grid-template-columns:minmax(0,1fr)}.stage:not(:last-child)::after{top:auto;bottom:-35px;right:auto;left:40px;width:2px;height:34px;background:repeating-linear-gradient(180deg,var(--aqua) 0 6px,transparent 6px 12px);background-size:2px 24px;animation-name:flowv}}
+@media(max-width:860px){.cs{grid-template-columns:minmax(0,1fr)}}
+/* timeline */
+.tl{position:relative;display:grid;gap:28px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:7px;top:6px;width:2px;height:0;background:linear-gradient(var(--aqua),var(--lime));transition:height .1s linear}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.job::before{content:"";position:absolute;left:-34px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--aqua);box-shadow:0 0 0 6px rgba(63,208,201,.12)}
+.job h3{font-size:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:15px;margin:6px 0 14px}
+.meta em{font-style:normal;color:var(--lime)}
+.job ul{margin:0;padding-left:20px;color:#c3d3d0}
+.job li+li{margin-top:6px}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;text-decoration:none}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(63,208,201,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(63,208,201,.5)}
+.card:hover::before{opacity:1}
+.card.big{grid-column:1/-1}
+.card .tag{align-self:flex-start;font-size:13px;color:var(--lime);border:1px solid rgba(200,245,96,.35);border-radius:999px;padding:3px 12px;margin-bottom:18px}
+.card h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:10px}
+.card p{color:var(--mute);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{font-size:13px;background:#13221f;border-radius:8px;padding:4px 10px;color:#b7cbc7}
+.go{position:absolute;top:24px;right:24px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s}
+.card:hover .go{transform:rotate(-45deg);background:var(--aqua);color:#071010;border-color:var(--aqua)}
+/* skills */
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-bottom:14px}
+.track{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+.track span{font:600 clamp(18px,2vw,24px) "Space Grotesk";padding:14px 26px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;background:var(--card)}
+.track span:nth-child(3n){color:var(--aqua)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:44px}
+.cols div{border-top:2px solid var(--line);padding-top:16px}
+.cols h3{font-size:18px;color:var(--aqua);margin-bottom:8px}
+.cols p{margin:0;color:#c3d3d0}
+/* edu + award */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.award{background:linear-gradient(135deg,#16260f,var(--card) 60%);border-color:rgba(200,245,96,.3)}
+/* contact */
+.contact{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(63,208,201,.18),transparent 60%)}
+.contact h2{font-size:clamp(40px,8vw,96px);margin-bottom:18px}
+.contact .lede{margin:0 auto 34px}
+.contact .cta{justify-content:center}
+.mail{display:block;margin-top:22px;color:var(--mute);font-size:15px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--aqua),var(--lime))}
+@media(max-width:760px){.links{display:none}.job{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.name .ch{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav">
+  <a class="logo" href="#top">azim<span>.</span></a>
+  <div class="links"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#hydrotwin">Case study</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="https://github.com/AzimAbdulla10" target="_blank" rel="noopener" style="min-height:40px;padding:0 18px">GitHub ↗</a>
+  <a class="btn main" href="resume.pdf" target="_blank" rel="noopener" style="min-height:40px;padding:0 18px">Resume</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="hi">Hi, I'm</p>
+    <h1 class="name" id="name">Azim Abdulla</h1>
+    <p class="role">I build <b id="typed"></b><span class="caret"></span></p>
+    <p class="lede" style="margin-top:22px;color:#b7cbc7">Final-year Computer Science student at VIT who builds software that automates repetitive work. I've shipped attendance and approval systems across two internships, and built an ML digital twin that locates leaks in water networks.</p>
+    <div class="cta">
+      <a class="btn main mag" href="#projects">See my work →</a>
+      <a class="btn mag" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2 class="rv">Experience</h2>
+    <p class="lede rv">Two internships shipping production software for real HR and operations teams.</p>
+    <div class="tl" id="tl"><div class="fill" id="fill"></div>
+      <article class="job rv">
+        <h3>Software Developer Intern · Soxo</h3>
+        <div class="meta"><em>May – Jun 2026</em><span>Calicut, India</span></div>
+        <ul>
+          <li>Built a cross-platform Python/PySide6 WFH attendance client integrated with ERPNext.</li>
+          <li>Piped eSSL biometric data into ERPNext check-ins, replacing manual month-end calculation with automated daily processing — ~97% faster, attendance up 30%.</li>
+          <li>Customised production ERPNext HRMS with custom DocTypes, Frappe Script Reports and dashboards for trends and rankings.</li>
+        </ul>
+      </article>
+      <article class="job rv">
+        <h3>Software Development Intern · Alpha Data</h3>
+        <div class="meta"><em>May – Jul 2025</em><span>Abu Dhabi, UAE</span></div>
+        <ul>
+          <li>Developed and maintained a full-stack internal web app (Flask, MySQL, HTML/CSS, JS) to streamline workflows.</li>
+          <li>Implemented authentication, role-based access control and approval workflows with Gmail API notifications.</li>
+          <li>Built frontend validation logic to improve usability and data accuracy.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="rv">Selected projects</h2>
+    <p class="lede rv">From digital twins and ML to Android and network security.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="hydrotwin">
+  <div class="wrap">
+    <h2 class="rv">Case study: HydroTwin AI</h2>
+    <p class="lede rv">A digital twin of a water distribution network. It simulates leaks, finds them from pressure readings alone, forecasts demand, and explains what is happening to the people running the network.</p>
+    <div class="flow rv" aria-label="System architecture">
+      <div class="stage"><small>Simulate</small><h3>EPANET + WNTR</h3><p>24-hour pressure-dependent simulations of the network, with leaks injected at known points.</p></div>
+      <div class="stage"><small>Serve</small><h3>FastAPI service</h3><p>Runs simulations on demand and keeps a SQLite audit log of what the system reports.</p></div>
+      <div class="stage"><small>Learn</small><h3>ML models</h3><p>Random Forest leak localizer on 18 pressure features; HistGradientBoosting demand forecaster on weather, time and lag features.</p></div>
+      <div class="stage"><small>Act</small><h3>Operator layer</h3><p>React/TypeScript dashboard with an SVG network map, a Gemini 2.5 Flash copilot fed live telemetry, and Telegram alerts.</p></div>
+    </div>
+    <div class="cs">
+      <div class="rv">
+        <h3>The challenge</h3>
+        <p>A leak shows up only as small pressure changes spread across many junctions, and labelled leak data from real networks is rare. The goal was to say <em>where</em> a leak is from pressure readings, and to give operators an explanation they can act on.</p>
+        <h3>Key decisions</h3>
+        <ul>
+          <li><b>Train on simulation.</b> Generated 4,992 leak scenarios with WNTR, giving the model labelled data a real network can't provide.</li>
+          <li><b>Never depend on the LLM.</b> The Gemini copilot has a rule-based offline fallback, so operators still get guidance if the API is unavailable.</li>
+          <li><b>Make it auditable.</b> Copilot activity is logged to SQLite, and the logs were audited after testing.</li>
+        </ul>
+        <h3>How it was validated</h3>
+        <p>Service tests, a sensor-noise study to check the models hold up with imperfect readings, an audit of the LLM's logs, and a fresh 729-trial sweep the model never saw in training.</p>
+        <a class="btn mag" href="https://github.com/AzimAbdulla10/digital-twin-wdn-genai" target="_blank" rel="noopener">View the code ↗</a>
+      </div>
+      <div class="res">
+        <div class="rv"><b>93.1%</b><span>Ten-class leak localization, held-out set</span></div>
+        <div class="rv"><b>96.3%</b><span>Detection of burst-scale leaks, fresh 729-trial sweep</span></div>
+        <div class="rv"><b>90.5%</b><span>Localization of burst-scale leaks, same sweep</span></div>
+        <div class="rv"><b>R² 0.982</b><span>Demand forecast accuracy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="padding-inline:0;background:var(--bg2)">
+  <div class="wrap" style="padding-inline:max(5vw,16px)"><h2 class="rv">Toolkit</h2><p class="lede rv">Languages, frameworks and tools I reach for.</p></div>
+  <div class="marquee"><div class="track" id="m1"></div></div>
+  <div class="marquee rev"><div class="track" id="m2"></div></div>
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <div class="cols">
+      <div class="rv"><h3>Languages</h3><p>Java, Python, SQL, JavaScript, TypeScript, C</p></div>
+      <div class="rv"><h3>Frameworks</h3><p>Flask, FastAPI, React, Scikit-learn, Pandas, NumPy, Frappe, PySide6</p></div>
+      <div class="rv"><h3>Data &amp; tools</h3><p>MySQL, MongoDB, SQLite, Git, Linux, ERPNext, Puppeteer, WNTR/EPANET, Gemini API</p></div>
+      <div class="rv"><h3>Core concepts</h3><p>DSA, OOP, DBMS, Operating Systems, Computer Networks, Machine Learning</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv" style="margin-bottom:36px">Education &amp; recognition</h2>
+    <div class="two">
+      <article class="job rv"><h3>Vellore Institute of Technology</h3><div class="meta"><em>2023 – 2027</em><span>Vellore, India</span></div><p style="margin:0;color:#c3d3d0">B.Tech, Computer Science Core · CGPA 8.94 / 10</p></article>
+      <article class="job rv award"><h3>Merit Scholarship · 2× recipient</h3><div class="meta"><em>2023–24, 2025–26</em><span>VIT</span></div><p style="margin:0;color:#c3d3d0">Awarded twice for academic performance — among the top 10 students in the B.Tech CSE program.</p></article>
+      <article class="job rv"><h3>Abu Dhabi Indian School</h3><div class="meta"><em>2021 – 2023</em><span>Abu Dhabi, UAE</span></div><p style="margin:0;color:#c3d3d0">AISSCE (Class 12), Computer Science · 90%</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's build<br>something.</h2>
+    <div class="cta rv">
+      <a class="btn main mag" href="mailto:azim.abdulla.me@gmail.com">Email me</a>
+      <a class="btn mag" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+      <a class="btn mag" href="https://www.linkedin.com/in/azim-abdulla-92b4b6279" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn mag" href="https://github.com/AzimAbdulla10" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="btn" id="copy" style="background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer">Copy email</button>
+    </div>
+    <span class="mail rv">azim.abdulla.me@gmail.com</span>
+  </div>
+</section>
+<footer><span>© 2026 Azim Abdulla</span><span>Abu Dhabi, UAE</span></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gh='https://github.com/AzimAbdulla10/';
+const projects=[
+ {big:1,href:'#hydrotwin',tag:'Digital twin · ML · GenAI',t:'HydroTwin AI',d:'A digital twin of a water distribution network that simulates leaks, locates them from pressure readings, forecasts demand, and briefs operators through an AI copilot. Read the case study below.',c:['Python','FastAPI','WNTR/EPANET','Scikit-learn','React','TypeScript','Gemini API','SQLite']},
+ {tag:'Workforce analytics',t:'Attendance Analytics System',repo:'wfh-agent',d:'Clustered, greedy matching turns raw eSSL IN/OUT punches into attendance sessions, handling duplicates and missing checkouts. Monthly punctuality scores, rankings and a PySide6 WFH client.',c:['Python','Frappe','ERPNext','SQL','PySide6']},
+ {tag:'Full-stack',t:'Role-Based Leave Management',repo:'leave-management-system',d:'Multi-level role-based approvals, holiday-aware leave validation and automated accrual, with Gmail notifications and a Gemini chatbot for natural-language leave queries.',c:['Flask','MySQL','JavaScript','Gemini API']},
+ {tag:'Automation · Android',t:'Placement Watch',repo:'shortlist-tracker',d:'A Flutter app that checks my Gmail in the background every 15 minutes for VIT placement shortlist emails, matches them to my placement ID, and sends a notification the moment a new result is published. Keeps a searchable history with links back to each email.',c:['Flutter','Dart','Gmail API','Google OAuth','WorkManager','SQLite']},
+ {tag:'Android',t:'Spendly',repo:'Spendly',d:'A native Android personal expense tracker built with Jetpack Compose, Material 3 and Room.',c:['Kotlin','Jetpack Compose','Material 3','Room']},
+ {tag:'Network security',t:'Live Packet NIDS',repo:'live-packet-nids',d:'A network intrusion detection system that inspects live packet traffic to flag suspicious activity.',c:['Python','Networking','Security']},
+ {tag:'Medical imaging · ML',t:'OCT Retinal Disease Prediction',repo:'OCT-Retinal-Disease-Prediction',d:'A machine-learning notebook for predicting retinal diseases from optical coherence tomography (OCT) scans.',c:['Python','Jupyter','Deep Learning']}
+];
+document.getElementById('grid').innerHTML=projects.map(p=>`<a class="card rv${p.big?' big':''}" href="${p.href||gh+p.repo}"${p.href?'':' target="_blank" rel="noopener"'}>
+ <span class="go" aria-hidden="true">${p.href?'↓':'→'}</span><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p>
+ <div class="chips">${p.c.map(x=>`<span>${x}</span>`).join('')}</div></a>`).join('');
+
+const sk1=['Python','Java','TypeScript','React','FastAPI','Flask','Scikit-learn','Pandas','NumPy','SQL'];
+const sk2=['ERPNext','Frappe','PySide6','MySQL','MongoDB','SQLite','Git','Linux','Gemini API','WNTR / EPANET','Puppeteer','C'];
+const fill=(id,a)=>{document.getElementById(id).innerHTML=[...a,...a].map(s=>`<span>${s}</span>`).join('')};
+fill('m1',sk1);fill('m2',sk2);
+
+// name letters
+const nm=document.getElementById('name');
+nm.innerHTML=[...nm.textContent].map((c,i)=>c===' '?' ':`<span class="ch" style="animation-delay:${.15+i*.05}s">${c}</span>`).join('');
+
+// typewriter
+const words=['automation tools.','digital twins.','ML pipelines.','full-stack apps.','mobile apps.','things that work.'];
+const ty=document.getElementById('typed');
+if(reduce)ty.textContent=words[0];else{let w=0,i=0,del=false;
+ const tick=()=>{const s=words[w];ty.textContent=s.slice(0,i);
+  if(!del&&i===s.length){del=true;return setTimeout(tick,1600)}
+  if(del&&i===0){del=false;w=(w+1)%words.length}
+  i+=del?-1:1;setTimeout(tick,del?35:75)};setTimeout(tick,1200)}
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+ const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.max(0,sib.indexOf(el))*80+'ms';
+ el.classList.add('in');io.unobserve(el)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// nav, progress, timeline fill
+const nav=document.getElementById('nav'),bar=document.getElementById('bar'),tl=document.getElementById('tl'),fl=document.getElementById('fill');
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ nav.classList.toggle('solid',y>40);bar.style.width=(h>0?y/h*100:0)+'%';
+ const r=tl.getBoundingClientRect();fl.style.height=Math.max(0,Math.min(r.height-12,innerHeight*.6-r.top))+'px'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// card tilt + spotlight
+if(!reduce&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');
+   c.style.transform=`perspective(900px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*6}deg)`});
+  c.addEventListener('mouseleave',()=>{c.style.transform=''})});
+ document.querySelectorAll('.mag').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('mouseleave',()=>{b.style.transform=''})});
+}
+
+// copy email
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('azim.abdulla.me@gmail.com');cp.textContent='Copied ✓'}catch(e){cp.textContent='Select the address below'}setTimeout(()=>cp.textContent='Copy email',2000)});
+
+// hero network: pipes, junctions, pressure pulses
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let W=0,H=0,nodes=[],edges=[],pulses=[],mouse={x:-999,y:-999};
+const build=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const gap=W<600?70:90;nodes=[];
+ for(let y=gap/2;y<H+gap;y+=gap)for(let x=gap/2;x<W+gap;x+=gap){if(Math.random()<.22)continue;
+  const ox=x+(Math.random()-.5)*gap*.6,oy=y+(Math.random()-.5)*gap*.6;nodes.push({ox,oy,x:ox,y:oy,r:1.5+Math.random()*2.2,ph:Math.random()*6.28})}
+ edges=[];nodes.forEach((a,i)=>{nodes.forEach((b,j)=>{if(j<=i)return;const d=Math.hypot(a.ox-b.ox,a.oy-b.oy);if(d<gap*1.25&&Math.random()<.7)edges.push([a,b])})});
+ pulses=[];if(reduce)requestAnimationFrame(frame)};
+const ro=new ResizeObserver(build);ro.observe(cv);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+let last=0;
+const frame=t=>{ctx.clearRect(0,0,W,H);const tt=t/1000;
+ for(const n of nodes){const dx=n.ox-mouse.x,dy=n.oy-mouse.y,d=Math.hypot(dx,dy),f=d<180?(1-d/180)*28:0;
+  n.x+=((n.ox+Math.sin(tt*.6+n.ph)*4+(d?dx/d*f:0))-n.x)*.08;n.y+=((n.oy+Math.cos(tt*.5+n.ph)*4+(d?dy/d*f:0))-n.y)*.08}
+ ctx.lineWidth=1;
+ for(const [a,b] of edges){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,near=Math.max(0,1-Math.hypot(mx-mouse.x,my-mouse.y)/220);
+  ctx.strokeStyle=`rgba(63,208,201,${.10+near*.45})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+ if(!reduce&&edges.length&&pulses.length<(W<600?14:34)&&t-last>90){last=t;pulses.push({e:edges[Math.random()*edges.length|0],k:0,v:.006+Math.random()*.012,lime:Math.random()<.18})}
+ pulses=pulses.filter(p=>{p.k+=p.v;if(p.k>=1)return false;const [a,b]=p.e,x=a.x+(b.x-a.x)*p.k,y=a.y+(b.y-a.y)*p.k;
+  const g=ctx.createRadialGradient(x,y,0,x,y,10);const c=p.lime?'200,245,96':'63,208,201';g.addColorStop(0,`rgba(${c},.95)`);g.addColorStop(1,`rgba(${c},0)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,10,0,6.28);ctx.fill();return true});
+ for(const n of nodes){const near=Math.max(0,1-Math.hypot(n.x-mouse.x,n.y-mouse.y)/160);
+  ctx.fillStyle=near>.05?`rgba(200,245,96,${.4+near*.6})`:'rgba(143,165,161,.55)';ctx.beginPath();ctx.arc(n.x,n.y,n.r+near*2.5,0,6.28);ctx.fill()}
+ if(!reduce)requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
