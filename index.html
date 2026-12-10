@@ -7,6 +7,16 @@
 <meta name="description" content="Azim Abdulla, final-year Computer Science student at VIT. Software engineering, automation, ML and full-stack projects.">
 <meta name="claude:search" content="A dark, animated personal portfolio for a computer science student and software developer. A live flowing node network fills the hero, followed by experience, a sideways-scrolling project gallery, a case study, skills and contact, all revealed with smooth scroll animations. Resembles an award-style developer portfolio.">
 <meta name="theme-color" content="#070b0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Azim Abdulla | Portfolio">
+<meta property="og:description" content="Final-year Computer Science student at VIT. Software engineering, automation, ML and full-stack projects.">
+<meta property="og:image" content="https://azim.men/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azim Abdulla, software engineering, ML and automation">
+<meta name="twitter:card" content="summary_large_image">
 <script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('anim');try{if(!sessionStorage.getItem('az-seen')){d.classList.add('pre');sessionStorage.setItem('az-seen','1')}}catch(e){}setTimeout(function(){if(!d.classList.contains('ready'))d.classList.remove('anim','pre')},4500)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +47,8 @@ h2{font-size:clamp(30px,5.4vw,68px);margin-bottom:14px}
 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .wi{display:inline-block}
 /* hidden until GSAP reveals them (only when animation is on) */
-html.anim [data-r],html.anim [data-split],html.anim .name,html.anim .hero [data-i],html.anim nav{visibility:hidden}
+html.anim [data-r],html.anim [data-split]{opacity:0}
+html.anim .name,html.anim .hero [data-i],html.anim nav{visibility:hidden}
 /* loader */
 .loader{display:none}
 html.pre .loader{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:space-between;padding:var(--gut);background:#050808}
@@ -64,6 +75,8 @@ nav.hide{transform:translateY(-100%)}
 .btn .tx span{display:block;position:relative;transition:transform .55s var(--ease)}
 .btn .tx span::after{content:attr(data-t);position:absolute;left:0;top:100%}
 @media(hover:hover){.btn:hover{color:#071010;border-color:var(--ink)}.btn:hover::before{transform:none}.btn:hover .tx span{transform:translateY(-100%)}}
+.skip{position:fixed;left:12px;top:-64px;z-index:90;padding:10px 16px;border-radius:999px;background:var(--lime);color:#0a1406;font:500 14px var(--sans);text-decoration:none;transition:top .2s}.skip:focus{top:12px;outline:2px solid var(--aqua);outline-offset:3px}
+#main:focus{outline:none}
 .btn:focus-visible,.links a:focus-visible,.card:focus-visible,.menu:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px var(--gut) 128px;overflow:hidden}
@@ -132,6 +145,8 @@ html:not(.anim) .tl .job::before,.tl .job.on::before{border:3px solid var(--aqua
 .hz .card.big{flex-basis:760px}
 .hz .hzbar{display:block;margin:28px var(--gut) 0;height:2px;background:var(--line);max-width:1240px}
 .hz .hzbar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--lime));transform:scaleX(0);transform-origin:left}
+/* shorter laptop screens: tighter spacing so the whole card row and its progress bar fit */
+@media(max-height:900px){#projects.hz{padding-block:78px 22px}.hz .head h2{font-size:clamp(30px,4vw,52px);margin-bottom:8px}.hz .lede{margin-bottom:18px}.hz .thumb{aspect-ratio:3/1}.hz .card.big{flex-basis:900px}.hz .card.big .thumb{min-height:0}.hz .cb{padding:20px 22px}.hz .hzbar{margin-top:18px}}
 .thumb .pz{transform-box:fill-box;transform-origin:center;animation:pz 2.6s ease-out infinite}
 @keyframes pz{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.8);opacity:0}}
 .thumb .fd{stroke-dasharray:4 6;animation:fd 1s linear infinite}
@@ -241,6 +256,7 @@ body.open{overflow:hidden}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="loader" id="loader" aria-hidden="true"><span class="ln">Azim Abdulla · Portfolio</span><span class="lc" id="lc">0</span><i class="lb"></i></div>
 <div id="bar"></div>
 <div class="cur" aria-hidden="true"></div><div class="ring" aria-hidden="true"><span>View</span></div>
@@ -252,7 +268,7 @@ body.open{overflow:hidden}
   <a class="btn sm main" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
   <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
 </nav>
-<div class="sheet" id="sheet">
+<div class="sheet" id="sheet" role="dialog" aria-label="Site menu">
   <a href="#work" style="--i:0">Experience</a>
   <a href="#projects" style="--i:1">Projects</a>
   <a href="#hydrotwin" style="--i:2">Case study</a>
@@ -261,6 +277,7 @@ body.open{overflow:hidden}
   <div class="row" style="--i:5"><a class="btn main" href="resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="https://github.com/AzimAbdulla10" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/azim-abdulla-92b4b6279" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </div>
 
+<main id="main" tabindex="-1">
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="hero-in wrap">
@@ -398,14 +415,15 @@ body.open{overflow:hidden}
     <span class="mail" data-r>azim.abdulla.me@gmail.com</span>
   </div>
 </section>
+</main>
 <footer>
   <div class="huge" aria-hidden="true">Azim <em>Abdulla</em></div>
-  <div class="fr"><span>© 2026 Azim Abdulla</span><span>Abu Dhabi, UAE</span><a href="#top">Back to top ↑</a></div>
+  <div class="fr"><span>© <span id="yr">2026</span> Azim Abdulla</span><span>Abu Dhabi, UAE</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 {
 const D=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -458,10 +476,10 @@ const projects=[
  {art:'nids',tag:'Network security · ML',t:'Live Packet NIDS',repo:'live-packet-nids',k:'99.9% accuracy on CIC-IDS2017 · 1.5 ms per flow',d:'Flags attacks on live traffic in real time. Packets become two-way flows with streaming stats, checked by three engines: signature rules for port scans and SYN floods, a Random Forest, and an Isolation Forest for anomalies. Alerts that agree merge into one incident.',c:['Python','Scapy','Scikit-learn','Streamlit','SQLite']},
  {art:'oct',tag:'Medical imaging · Deep learning',t:'OCT Retinal Disease Prediction',repo:'OCT-Retinal-Disease-Prediction',k:'94.8% accuracy on 10,934 unseen scans',d:'Classifies retinal OCT scans as CNV, DME, drusen or normal. A MobileNetV3-Large model fine-tuned on 76,000 labelled scans powers a Streamlit app that returns the condition, a confidence score and what it means for next steps.',c:['Python','TensorFlow','Keras','MobileNetV3','Streamlit']}
 ];
-$('#grid').innerHTML=projects.map(p=>`<a class="card${p.big?' big':''}" data-r data-cur="view" href="${p.href||gh+p.repo}"${p.href?'':' target="_blank" rel="noopener"'}>
+$('#grid').innerHTML=projects.map((p,i)=>`<a class="card${p.big?' big':''}" data-r data-cur="view" aria-labelledby="pt${i}"${p.k?` aria-describedby="pk${i}"`:''} href="${p.href||gh+p.repo}"${p.href?'':' target="_blank" rel="noopener"'}>
  <div class="thumb">${svg(art[p.art]())}</div>
  <div class="cb"><div class="ct"><span class="tag">${esc(p.tag)}</span><span class="go" aria-hidden="true">${p.href?'↓':'→'}</span></div>
- <h3>${esc(p.t)}${p.st?` <small>${esc(p.st)}</small>`:''}</h3>${p.k?`<p class="k">${esc(p.k)}</p>`:''}<p>${esc(p.d)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></a>`).join('');
+ <h3 id="pt${i}">${esc(p.t)}${p.st?` <small>${esc(p.st)}</small>`:''}</h3>${p.k?`<p class="k" id="pk${i}">${esc(p.k)}</p>`:''}<p>${esc(p.d)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></a>`).join('');
 
 const sk1=['Python','Java','TypeScript','React','FastAPI','Flask','Scikit-learn','Pandas','NumPy','SQL'];
 const sk2=['ERPNext','Frappe','PySide6','MySQL','MongoDB','SQLite','Git','Linux','Gemini API','WNTR / EPANET','Puppeteer','C'];
@@ -484,14 +502,18 @@ const splitChars=el=>{const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{
 // smooth scroll, menu and in-page links
 let lenis=null;
 const nav=$('#nav'),mb=$('#menu');
-const setMenu=o=>{document.body.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');nav.classList.remove('hide');if(lenis)o?lenis.stop():lenis.start()};
+const sheet=$('#sheet'),behind=[$('#main'),$('footer')];
+// while the menu is open the page behind it can't be reached; focus goes into the menu and comes back to the button
+const setMenu=(o,restore=true)=>{const was=document.body.classList.contains('open');document.body.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');nav.classList.remove('hide');behind.forEach(el=>el.inert=o);if(lenis)o?lenis.stop():lenis.start();
+ if(o&&!was)sheet.querySelector('a').focus({preventScroll:true});else if(!o&&was&&restore&&sheet.contains(document.activeElement))mb.focus({preventScroll:true})};
 mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('open')));
-addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))setMenu(false)});
 matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');let t=id.length>1&&document.querySelector(id);
  // a pinned section sits inside a spacer; aim at the spacer so we land at the start of the pin
  if(t&&t.parentElement&&t.parentElement.classList.contains('pin-spacer'))t=t.parentElement;
- if(document.body.classList.contains('open'))setMenu(false);if(!t)return;e.preventDefault();
+ if(document.body.classList.contains('open'))setMenu(false,false);if(!t)return;e.preventDefault();
+ if(a.classList.contains('skip')){t.focus({preventScroll:true});if(lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0);return}
  if(lenis)lenis.scrollTo(t,{offset:id==='#top'?0:-8,duration:1.5});else t.scrollIntoView({behavior:reduce?'auto':'smooth'});
  try{history.replaceState(null,'',id)}catch(err){}});
 
@@ -500,6 +522,8 @@ const bar=$('#bar');let ly=0;
 const onScroll=()=>{const y=scrollY,h=D.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;
  nav.classList.toggle('solid',y>40);if(!document.body.classList.contains('open'))nav.classList.toggle('hide',y>ly&&y>320);ly=y};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+$('#yr').textContent=new Date().getFullYear();
 
 // local time
 const ck=$('#clock');const tick=()=>{try{ck.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'}).format(new Date())+' GST'}catch(e){}};tick();setInterval(tick,30000);
@@ -556,6 +580,9 @@ if(!anim){startTyping(.6)}else{
  G.registerPlugin(ST);
  // measure every scroll animation from the top, then jump to a #section link once ready
  const startHash=location.hash;try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
+ let reloadY=0;try{const nv=performance.getEntriesByType('navigation')[0];if(!startHash&&nv&&nv.type==='reload')reloadY=+sessionStorage.getItem('az-y')||0}catch(e){}
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem('az-y',Math.round(scrollY))}catch(e){}});
+ const goBack=()=>{ST.refresh();if(lenis)lenis.scrollTo(reloadY,{immediate:true});else scrollTo(0,reloadY)};
  if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ST.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
 
  // projects slide sideways on large screens (created first so later triggers account for the pin)
@@ -569,11 +596,12 @@ if(!anim){startTyping(.6)}else{
   return()=>sec.classList.remove('hz')});
 
  // headings: words rise out of a mask
- $$('[data-split]').forEach(el=>{const w=splitWords(el);G.set(el,{autoAlpha:1});
+ $$('[data-split]').forEach(el=>{const w=splitWords(el);G.set(el,{opacity:1});
   G.from(w,{yPercent:118,rotate:5,duration:1.2,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:el,start:'top 88%'}})});
  // everything else fades up in small groups
- G.set('[data-r]',{autoAlpha:0,y:48});
- ST.batch('[data-r]',{start:'top 90%',once:true,onEnter:b=>G.to(b,{autoAlpha:1,y:0,duration:1.15,ease:'expo.out',stagger:.09,overwrite:true,onComplete:()=>G.set(b,{clearProps:'transform'})})});
+ G.set('[data-r]',{opacity:0,y:48});
+ document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('[data-r],[data-split]');if(r&&+getComputedStyle(r).opacity<1)G.to(r,{opacity:1,y:0,duration:.4,overwrite:true})});
+ ST.batch('[data-r]',{start:'top 90%',once:true,onEnter:b=>G.to(b,{opacity:1,y:0,duration:1.15,ease:'expo.out',stagger:.09,overwrite:true,onComplete:()=>G.set(b,{clearProps:'transform'})})});
  // case study sentence lights up word by word as you scroll
  $$('[data-fill]').forEach(el=>{const w=splitWords(el);G.fromTo(w,{opacity:.14},{opacity:1,ease:'none',stagger:.08,scrollTrigger:{trigger:el,start:'top 82%',end:'bottom 50%',scrub:true}})});
  // timeline line draws with scroll and lights each dot
@@ -623,8 +651,8 @@ if(!anim){startTyping(.6)}else{
    .to('.lb',{scaleX:1,duration:1.1,ease:'power2.inOut'},0)
    .to('#loader',{yPercent:-100,duration:.95,ease:'expo.inOut'},'+=.1')
    .add(intro,'-=.5')
-   .add(()=>{D.classList.remove('pre');if(lenis)lenis.start();ST.refresh();goHash()});
- }else{intro();if(startHash)setTimeout(goHash,350)}
+   .add(()=>{D.classList.remove('pre');if(lenis)lenis.start();ST.refresh();if(reloadY)goBack();else goHash()});
+ }else{intro();if(startHash)setTimeout(goHash,350);else if(reloadY)setTimeout(goBack,350)}
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ST.refresh());
 }
 }
