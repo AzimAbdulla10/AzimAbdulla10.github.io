@@ -116,6 +116,7 @@ html:not(.anim) .tl .job::before,.tl .job.on::before{border:3px solid var(--aqua
 .card:hover .go{transform:rotate(-45deg);background:var(--aqua);color:#071010;border-color:var(--aqua)}
 .card h3{font-size:clamp(20px,1.9vw,25px);margin-bottom:8px}
 .card p{color:var(--mute);margin:0 0 18px;font-size:clamp(14.5px,1.05vw,15.5px)}
+.card p.k{font:500 12.5px/1.5 var(--mono);color:var(--aqua);margin:-2px 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .chips span{font:400 11.5px var(--mono);background:#132120;border-radius:7px;padding:4px 9px;color:#b2c6c2}
 .card.big{grid-column:1/-1}
@@ -124,8 +125,8 @@ html:not(.anim) .tl .job::before,.tl .job.on::before{border:3px solid var(--aqua
 /* sideways gallery on large screens */
 #projects.hz{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:96px 40px}
 .hz .track{display:flex;width:max-content;max-width:none;margin:0;gap:20px}
-.hz .card{flex:0 0 400px}
-.hz .thumb{aspect-ratio:2/1}
+.hz .card{flex:0 0 440px}
+.hz .thumb{aspect-ratio:2.5/1}
 .hz .lede{margin-bottom:28px}
 .hz .card.big{flex-basis:760px}
 .hz .hzbar{display:block;margin:28px var(--gut) 0;height:2px;background:var(--line);max-width:1240px}
@@ -440,18 +441,18 @@ const art={
 
 const gh='https://github.com/AzimAbdulla10/';
 const projects=[
- {big:1,art:'hydro',href:'#hydrotwin',tag:'Digital twin · ML · GenAI',t:'HydroTwin AI',d:'A digital twin of a water distribution network that simulates leaks, locates them from pressure readings, forecasts demand, and briefs operators through an AI copilot. Read the case study below.',c:['Python','FastAPI','WNTR/EPANET','Scikit-learn','React','TypeScript','Gemini API','SQLite']},
- {art:'attendance',tag:'Workforce analytics',t:'Attendance Analytics System',repo:'wfh-agent',d:'Clustered, greedy matching turns raw eSSL IN/OUT punches into attendance sessions, handling duplicates and missing checkouts. Monthly punctuality scores, rankings and a PySide6 WFH client.',c:['Python','Frappe','ERPNext','SQL','PySide6']},
- {art:'leave',tag:'Full-stack',t:'Role-Based Leave Management',repo:'leave-management-system',d:'Multi-level role-based approvals, holiday-aware leave validation and automated accrual, with Gmail notifications and a Gemini chatbot for natural-language leave queries.',c:['Flask','MySQL','JavaScript','Gemini API']},
- {art:'placement',tag:'Automation · Android',t:'Placement Watch',repo:'shortlist-tracker',d:'A Flutter app that checks my Gmail in the background every 15 minutes for VIT placement shortlist emails, matches them to my placement ID, and sends a notification the moment a new result is published. Keeps a searchable history with links back to each email.',c:['Flutter','Dart','Gmail API','Google OAuth','WorkManager','SQLite']},
- {art:'spendly',tag:'Android',t:'Spendly',repo:'Spendly',d:'A native Android personal expense tracker built with Jetpack Compose, Material 3 and Room.',c:['Kotlin','Jetpack Compose','Material 3','Room']},
- {art:'nids',tag:'Network security',t:'Live Packet NIDS',repo:'live-packet-nids',d:'A network intrusion detection system that inspects live packet traffic to flag suspicious activity.',c:['Python','Networking','Security']},
- {art:'oct',tag:'Medical imaging · ML',t:'OCT Retinal Disease Prediction',repo:'OCT-Retinal-Disease-Prediction',d:'A machine-learning notebook for predicting retinal diseases from optical coherence tomography (OCT) scans.',c:['Python','Jupyter','Deep Learning']}
+ {big:1,art:'hydro',href:'#hydrotwin',tag:'Digital twin · ML · GenAI',t:'HydroTwin AI',k:'93.1% leak localization · R² 0.982 forecast',d:'A digital twin of a city water network. It simulates leaks, pinpoints them from pressure readings alone, forecasts demand, and has an AI copilot explain what is happening to operators, with a rule-based fallback if the API is down. Read the case study below.',c:['Python','FastAPI','WNTR/EPANET','Scikit-learn','React','TypeScript','Gemini API','SQLite']},
+ {art:'attendance',tag:'Workforce analytics · ERPNext',t:'Attendance Analytics System',repo:'wfh-agent',k:'Month-end processing now daily, ~97% faster',d:'Built at Soxo on a live ERPNext HRMS. Biometric punches are paired into sessions by clustered, greedy IN/OUT matching that survives duplicate scans and missed checkouts, then scored for monthly punctuality rankings. A PySide6 tray app covers remote days with a 30-second heartbeat.',c:['Python','Frappe','ERPNext','SQL','PySide6','PyInstaller']},
+ {art:'leave',tag:'Full-stack',t:'Role-Based Leave Management',repo:'leave-management-system',k:'3-level approvals · Gemini text-to-SQL',d:'Requests flow from employee to manager to admin. Leave days skip weekends and holidays, and a holiday added later credits days back to approved leave. Monthly accrual with advance leave, Gmail notifications, and a chatbot that answers leave questions by writing its own SQL.',c:['Flask','MySQL','bcrypt','Gmail API','Gemini API','JavaScript']},
+ {art:'placement',tag:'Automation · Android',t:'Placement Watch',repo:'shortlist-tracker',k:'Checks every 15 min · read-only Gmail',d:'Shortlist emails from VIT are easy to miss. This Flutter app searches my Gmail in the background for my placement ID, works out the company and stage (test, interview or offer), and notifies me instantly, keeping a searchable history linked to each email.',c:['Flutter','Dart','Gmail API','Google OAuth','WorkManager','SQLite']},
+ {art:'spendly',tag:'Android',t:'Spendly',repo:'Spendly',k:'No accounts, no cloud · 5 home-screen widgets',d:'An expense tracker that never leaves the phone. It turns bank debit SMS into categorized expenses on the device, learns from corrections, and handles split bills, money owed back and foreign currencies at each day\'s rate. Plus a spending calendar, insights and CSV backup.',c:['Kotlin','Jetpack Compose','Material 3','Room','Glance','GitHub Actions']},
+ {art:'nids',tag:'Network security · ML',t:'Live Packet NIDS',repo:'live-packet-nids',k:'99.9% accuracy on CIC-IDS2017 · 1.5 ms per flow',d:'Flags attacks on live traffic in real time. Packets become two-way flows with streaming stats, checked by three engines: signature rules for port scans and SYN floods, a Random Forest, and an Isolation Forest for anomalies. Alerts that agree merge into one incident.',c:['Python','Scapy','Scikit-learn','Streamlit','SQLite']},
+ {art:'oct',tag:'Medical imaging · Deep learning',t:'OCT Retinal Disease Prediction',repo:'OCT-Retinal-Disease-Prediction',k:'94.8% accuracy on 10,934 unseen scans',d:'Classifies retinal OCT scans as CNV, DME, drusen or normal. A MobileNetV3-Large model fine-tuned on 76,000 labelled scans powers a Streamlit app that returns the condition, a confidence score and what it means for next steps.',c:['Python','TensorFlow','Keras','MobileNetV3','Streamlit']}
 ];
 $('#grid').innerHTML=projects.map(p=>`<a class="card${p.big?' big':''}" data-r data-cur="view" href="${p.href||gh+p.repo}"${p.href?'':' target="_blank" rel="noopener"'}>
  <div class="thumb">${svg(art[p.art]())}</div>
  <div class="cb"><div class="ct"><span class="tag">${esc(p.tag)}</span><span class="go" aria-hidden="true">${p.href?'↓':'→'}</span></div>
- <h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></a>`).join('');
+ <h3>${esc(p.t)}</h3>${p.k?`<p class="k">${esc(p.k)}</p>`:''}<p>${esc(p.d)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></a>`).join('');
 
 const sk1=['Python','Java','TypeScript','React','FastAPI','Flask','Scikit-learn','Pandas','NumPy','SQL'];
 const sk2=['ERPNext','Frappe','PySide6','MySQL','MongoDB','SQLite','Git','Linux','Gemini API','WNTR / EPANET','Puppeteer','C'];
