@@ -21,7 +21,10 @@ const setMenu=(o,restore=true)=>{const was=document.body.classList.contains('ope
 mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('open')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))setMenu(false)});
 matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
-const goTo=(t,now)=>{const y=t.id==='top'?0:t.getBoundingClientRect().top+scrollY;if(lenis)lenis.scrollTo(y,now?{immediate:true,force:true}:{duration:1.4});else scrollTo({top:y,behavior:now||reduce?'auto':'smooth'})};
+// sections hold still while others pass, so a place inside one is measured from its holder, which doesn't
+const goTo=(t,now)=>{const s=t.closest('.sec'),top=e=>e.getBoundingClientRect().top;let y=0;
+ if(t.tagName==='DETAILS'){const m=t.parentElement;m.classList.add('jump');t.open=true;t.offsetHeight;y=-70;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.remove('jump')))}
+ if(t.id!=='top')y+=(s?top(s.parentElement)+top(t)-top(s):top(t))+scrollY;if(lenis)lenis.scrollTo(y,now?{immediate:true,force:true}:{duration:1.4});else scrollTo({top:y,behavior:now||reduce?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href'),t=id.length>1&&$(id);
  if(document.body.classList.contains('open'))setMenu(false,false);if(!t)return;e.preventDefault();
  if(a.classList.contains('skip')){t.focus({preventScroll:true});goTo($('#top'),true);return}
@@ -32,9 +35,10 @@ let ly=0;
 addEventListener('scroll',()=>{const y=scrollY;if(!document.body.classList.contains('open'))nav.classList.toggle('hide',y>ly&&y>200);ly=y},{passive:true});
 
 // nav spotlight: the glow rests on the section you're in and follows the mouse along the links
-const caps=$('.links'),capA=$$('.links a'),secs=capA.map(a=>{const h=a.getAttribute('href');return h[0]==='#'?$(h):null});let spy=-2,capHot=false;
+const caps=$('.links'),capA=$$('.links a');let spy=-2,capHot=false;
 const restGlow=()=>{if(capHot)return;const a=capA[spy];if(a){caps.style.setProperty('--gx',(a.offsetLeft+a.offsetWidth/2)+'px');caps.style.setProperty('--ga','1')}else caps.style.setProperty('--ga','0')};
-const spyUpd=()=>{let cur=-1;secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=innerHeight*.4)cur=i});
+const part={sony:'projects',noise:'projects',spendly:'projects',timbr:'projects',more:'projects'};   // sections without a link of their own
+const spyUpd=()=>{let id='';$$('.hold').forEach(h=>{if(h.getBoundingClientRect().top<=innerHeight*.4)id=h.id});const cur=capA.findIndex(a=>a.getAttribute('href')==='#'+(part[id]||id));
  if(cur!==spy){spy=cur;capA.forEach((a,i)=>a.classList.toggle('on',i===spy));restGlow()}};
 addEventListener('scroll',spyUpd,{passive:true});spyUpd();
 caps.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;capHot=true;caps.classList.add('hot');caps.style.setProperty('--gx',(e.clientX-caps.getBoundingClientRect().left)+'px');caps.style.setProperty('--ga','1')});
@@ -76,6 +80,8 @@ class Line{
  // letters ease towards 0 plus a bump at x; returns true while anything is still moving
  ease(x,amp,sig,k){let m=0;for(const l of this.let){const g=x==null?0:amp*Math.exp(-(((l.cx-x)/sig)**2)),d=g-l.w;l.w+=d*k;m=Math.max(m,Math.abs(d))}return m>.4}
 }
+// screen readers and find-in-page get the plain text; the letters are only for looking at
+const lay=(el,text,lines)=>{const v=document.createElement('span');v.className='vh';v.textContent=text;el.replaceChildren(v,...lines.map(l=>l.el))};
 const live=new Set();let ticking=false;
 const tick=()=>{let go=false;live.forEach(s=>{if(s.vis&&s.step())go=true});if(go)requestAnimationFrame(tick);else ticking=false};
 const wake=()=>{if(!ticking&&!reduce){ticking=true;requestAnimationFrame(tick)}};
@@ -83,11 +89,11 @@ const visIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target.fx)e.target
 
 // a heading whose lines each fill the width. data-rows="A|B", data-rows-s for phones, data-w = resting letter width, data-max = tallest line in vh
 class Stretch{
- constructor(el){this.el=el;this.text=el.textContent.trim();el.setAttribute('aria-label',this.text);el.classList.add('fx');el.fx=this;this.px=null;this.bump=null;this.vis=true;this.build();
+ constructor(el){this.el=el;this.text=el.textContent.trim();el.classList.add('fx');el.fx=this;this.px=null;this.bump=null;this.vis=true;this.build();
   live.add(this);visIO.observe(el);new ResizeObserver(()=>{if(el.clientWidth!==this.W)this.build()}).observe(el);
   if(mouse){el.addEventListener('pointermove',e=>{this.px=e.clientX-el.getBoundingClientRect().left;wake()});el.addEventListener('pointerleave',()=>{this.px=null;wake()})}}
  build(){const d=this.el.dataset,rows=((innerWidth<760&&d.rowsS)||d.rows||this.text).split('|');this.W=this.el.clientWidth;if(!this.W)return;
-  this.lines=rows.map(t=>new Line(t));this.el.replaceChildren(...this.lines.map(l=>l.el));
+  this.lines=rows.map(t=>new Line(t));lay(this.el,this.text,this.lines);
   const cap=(+d.max||60)*innerHeight/100;
   this.fs=this.lines.map(l=>clamp(l.size(this.W,+d.w||96),l.size(this.W,MAX-4),Math.max(l.size(this.W,MAX-4),cap/ROW)));this.lines.forEach((l,i)=>{l.let.forEach(x=>x.w=0);l.fit(this.fs[i],this.W)})}
  step(){if(!this.lines)return false;const r=this.el.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
@@ -99,14 +105,14 @@ addEventListener('scroll',wake,{passive:true});
 
 // the name: two lines share one height, and the line under the pointer takes more of it
 class Name{
- constructor(el){this.el=el;el.setAttribute('aria-label',el.textContent);el.classList.add('fx');el.fx=this;this.r=0;this.px=null;this.row=0;this.kick=0;this.kx=0;this.vis=true;live.add(this);visIO.observe(el);this.build()}
+ constructor(el){this.el=el;this.text=el.textContent;el.classList.add('fx');el.fx=this;this.r=0;this.px=null;this.row=0;this.kick=0;this.kx=0;this.vis=true;live.add(this);visIO.observe(el);this.build()}
  build(){this.el.style.height='0';const hero=$('.hero'),cs=getComputedStyle(hero),W=this.W=this.el.clientWidth,phone=innerWidth<760;
   const room=Math.max(hero.clientHeight,0)-$('#copybox').offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(phone?90:36);
   let ls=[new Line('Azim'),new Line('Abdulla')];const lo=ls.map(l=>l.size(W,146)),hi=ls.map(l=>l.size(W,62));
   this.F=room/ROW;this.one=this.F<lo[0]+lo[1];
   if(this.one){ls=[new Line('Azim Abdulla')];this.lo=[ls[0].size(W,146)];this.hi=[ls[0].size(W,58)];this.F=clamp(this.F,this.lo[0],this.hi[0])}
   else{this.lo=lo;this.hi=hi;this.F=Math.min(this.F,hi[0]+hi[1])}
-  this.lines=ls;this.el.replaceChildren(...ls.map(l=>l.el));ls.forEach(l=>l.let.forEach(x=>x.w=0));this.draw()}
+  this.lines=ls;lay(this.el,this.text,ls);ls.forEach(l=>l.let.forEach(x=>x.w=0));this.draw()}
  sizes(){if(this.one)return[this.F];const f=clamp(this.F*(.55+.13*this.r),Math.max(this.lo[0],this.F-this.hi[1]),Math.min(this.hi[0],this.F-this.lo[1]));return[f,this.F-f]}
  draw(){const s=this.sizes();this.el.style.height=(this.F*ROW)+'px';this.lines.forEach((l,i)=>l.fit(s[i],this.W))}
  point(x,y){const r=this.el.getBoundingClientRect();this.px=x-r.left;const ly=(y-r.top)/r.height;this.near=clamp(1+ly*2.2,0,1);this.row=ly<-.45?0:ly<this.sizes()[0]/this.F?1:-1;wake()}
@@ -204,6 +210,20 @@ const art={
   s+=`<path d="${d}" fill="none" stroke="${i===3?P:I}" stroke-opacity="${i===3?1:.9-i*.1}" stroke-width="${[14,5,9,9,6,12,5][i]}"/>`}return s+`<circle class="pz" cx="300" cy="${(95+hill(300)).toFixed(0)}" r="13" fill="none" stroke="${P}" stroke-width="4"/>`}
 };
 $$('[data-art]').forEach(s=>{s.innerHTML=art[s.dataset.art]()});
+
+// opening one closes another; if that pulls the opened title off the top, bring it back
+$$('.more summary').forEach(s=>s.addEventListener('click',()=>setTimeout(()=>{if(s.parentElement.open&&s.getBoundingClientRect().top<0)goTo(s.parentElement)},600)));
+
+const cp=$('#copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('azim.abdulla.me@gmail.com');setLabel(cp,'Copied ✓')}catch(e){setLabel(cp,'Select it above')}setTimeout(()=>setLabel(cp,'Copy email'),2000)});
+
+// ---------- skills ----------
+const places={sony:'Sony Headphone Control',hydrotwin:'HydroTwin AI',spendly:'Spendly',timbr:'Timbr',attendance:'Attendance Analytics',leave:'Leave Management',placement:'Placement Watch',nids:'Live Packet NIDS',oct:'Retinal Disease Prediction',work:'my internships'};
+const wall=$('#wall'),used=$('#used');
+const pickSkill=b=>{$$('button',wall).forEach(x=>x.setAttribute('aria-pressed',x===b));wall.classList.add('sel');
+ const l=b.dataset.p.split(' ').map(p=>`<a href="#${p}">${places[p]}</a>`);used.innerHTML=`I used <b>${esc(b.textContent)}</b> in ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.`};
+wall.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickSkill(b)});
+if(mouse)wall.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)pickSkill(b)});
 
 // ---------- the pipe network ----------
 // A small water network solved for pressure. Bursting a junction lowers the pressure everywhere by a different amount;
