@@ -344,7 +344,8 @@ if(anim&&window.Lenis){lenis=new Lenis({lerp:.11});const raf=t=>{lenis.raf(t);re
 const go=()=>{document.body.append(lab);
  const nm=new Name($('#name'));Net.name=nm;Net.build();
  $$('[data-fx]').forEach(el=>new Stretch(el));
- let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<120)return;rw=innerWidth;rh=innerHeight;nm.build();Net.build()});
+ let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<(mouse?1:120))return;   // a phone hiding its address bar is not a resize
+ rw=innerWidth;rh=innerHeight;nm.build();Net.build()});
  D.classList.add('ready');
  if(anim)setTimeout(()=>nm.shock(innerWidth*.3),500);
  Net.demo();
