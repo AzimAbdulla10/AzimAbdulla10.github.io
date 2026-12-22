@@ -143,6 +143,10 @@ const film=f=>{const n=f.dataset.film;
 $$('.film').forEach(film);
 addEventListener('scroll',()=>films.forEach(o=>{if(o.seen)o.upd()}),{passive:true});
 
+// ---------- noise demo ----------
+const says={off:'A normal street. The headphones are on, but nothing is being blocked.',nc:'The street goes flat. In the app this is one click, or ⌃⌥⌘1 from anywhere on your Mac.',amb:'The street stays down and voices come through, so you still hear your stop.'};
+$$('.modes input').forEach(i=>i.addEventListener('change',()=>{$('.noise').dataset.mode=i.value;$('.noise .st').textContent=says[i.value]}));
+
 // ---------- the pipe network ----------
 // A small water network solved for pressure. Bursting a junction lowers the pressure everywhere by a different amount;
 // comparing what a few sensors read with every possible burst gives away which junction it was. HydroTwin's idea in miniature.
