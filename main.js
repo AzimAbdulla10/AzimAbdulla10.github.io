@@ -61,7 +61,7 @@ probe.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:90
 const adv=c=>{if(glyph[c])return glyph[c];const at=w=>{probe.style.fontVariationSettings=`"wdth" ${w}`;return probe.getBoundingClientRect().width/1000};
  probe.textContent=c;const a=at(MIN);return glyph[c]=[a,(at(MAX)-a)/(MAX-MIN)]};
 // empty space beside the first and last letter (em at width 100), so lines end flush on their ink
-const side=(c,right)=>/[ATVWXYJ]/.test(c)?.032:/[CGOQS]/.test(c)?.038:right&&/[LEFPRK.!]/.test(c)?.03:.062;
+const side=(c,right)=>c==="Y"?.008:/[ATVWXYJ]/.test(c)?.032:/[CGOQS]/.test(c)?.038:right&&/[LEFPRK.!]/.test(c)?.03:.062;
 class Line{
  constructor(text){this.el=document.createElement('span');this.el.className='ln';this.el.setAttribute('aria-hidden','true');
   this.let=[...text.toUpperCase()].map(c=>{const s=document.createElement('span');s.textContent=c;this.el.append(s);const [a,b]=adv(c);return{s,a,b,w:90,cx:0}});
@@ -149,6 +149,13 @@ const film=f=>{const n=f.dataset.film;
  new IntersectionObserver(([e])=>{o.seen=e.isIntersecting;o.upd()},{threshold:.3}).observe(f)};
 $$('.film').forEach(film);
 addEventListener('scroll',()=>films.forEach(o=>{if(o.seen)o.upd()}),{passive:true});
+
+// a film on its own, with sound
+const cine=$('#cinema'),cv=$('video',cine);
+$$('[data-watch]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.watch;films.forEach(o=>o.v.muted=true);cv.poster=`media/${n}.webp`;cv.src=`media/${n}.mp4`;if(lenis)lenis.stop();cine.showModal();cv.play().catch(()=>{})}));
+$('button',cine).addEventListener('click',()=>cine.close());
+cine.addEventListener('click',e=>{if(e.target===cine)cine.close()});
+cine.addEventListener('close',()=>{cv.pause();if(lenis)lenis.start()});
 
 // ---------- noise demo ----------
 const says={off:'A normal street. The headphones are on, but nothing is being blocked.',nc:'The street goes flat. In the app this is one click, or ⌃⌥⌘1 from anywhere on your Mac.',amb:'The street stays down and voices come through, so you still hear your stop.'};
