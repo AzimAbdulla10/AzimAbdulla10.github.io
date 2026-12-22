@@ -93,6 +93,8 @@ html.anim .hold:not(:last-child)::after{content:"";display:block;height:100svh}
 .name{position:relative;z-index:1;pointer-events:none;font-size:clamp(60px,17vw,250px);contain:layout style}
 .name .ln{overflow:visible}
 html.anim:not(.ready) .name{visibility:hidden}
+html.anim.ready .name .ln{animation:rise 1.2s var(--ease) both}html.anim.ready .name .ln:nth-child(2){animation-delay:.09s}
+@keyframes rise{from{transform:translateY(115%)}}
 
 /* projects */
 .built{padding-block:clamp(90px,16vh,170px)}
@@ -123,6 +125,31 @@ html.anim:not(.ready) .name{visibility:hidden}
 .modes label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:9px}
 .noise .st{margin-top:16px;max-width:44ch;min-height:3.1em;font-weight:500}
 @media(max-width:760px){.noise .w{left:var(--mx);top:var(--my);font-size:calc(var(--s)*17vw)}.noise .w.nop{display:none}.modes label{padding:0 13px;font-size:14px}}
+/* HydroTwin: deep water */
+.hydro{--bg:#03142a;--fg:#e9f4ff}
+.film.edge{margin-inline:calc(var(--gut)*-1);max-height:92svh}
+.hydro .fill{font-size:clamp(24px,3.5vw,54px);line-height:1.14;max-width:24em;margin-block:clamp(28px,5vh,52px) clamp(40px,8vh,84px)}
+.fill span{transition:opacity .35s}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(20px,3vw,48px);margin-top:clamp(40px,8vh,84px)}
+.res dt{font:900 clamp(56px,6.9vw,118px)/.8 var(--display);font-stretch:50%;color:#58b7ff;white-space:nowrap}
+.res dd{margin-top:16px;max-width:26ch}
+.hydro h3{font-size:clamp(30px,4.4vw,66px);text-transform:uppercase;margin-top:clamp(64px,12vh,120px)}
+.sec h4{margin:0;font:800 clamp(20px,1.7vw,25px)/1.1 var(--display)}
+.pipe{list-style:none;margin:clamp(26px,5vh,46px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);position:relative}
+.pipe::before,.pipe::after{content:"";position:absolute;left:calc(var(--gut)*-1);right:calc(var(--gut)*-1);top:10px;height:14px;background:#0f4a80}
+.pipe::after{background:radial-gradient(circle,#bfe4ff 0 2.6px,transparent 3.2px) 0 50%/22px 14px repeat-x;animation:flow .8s linear infinite}
+@keyframes flow{to{background-position:22px 50%}}
+.pipe li{position:relative;z-index:1;padding-top:58px}
+.pipe li::before{content:"";position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#58b7ff;border:6px solid var(--bg);box-sizing:border-box}
+.pipe p,.study p{margin-top:9px;color:#c2d8ee}.study b{color:var(--fg)}
+.study{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:clamp(24px,4vw,72px);align-items:start;margin-top:clamp(64px,12vh,120px)}
+.study img{display:block;width:100%;height:auto;position:sticky;top:12vh}
+.study h4:not(:first-child){margin-top:30px}
+.study .cta{margin-top:28px}
+.sec:not(.live) *,.sec:not(.live) *::after{animation-play-state:paused!important}
+@media(max-width:980px){.res{grid-template-columns:1fr 1fr}.study{grid-template-columns:1fr}.study img{position:static;width:calc(100% + var(--gut)*2);max-width:none;margin-inline:calc(var(--gut)*-1)}
+ .pipe{grid-template-columns:1fr;gap:26px}.pipe::before,.pipe::after{left:10px;right:auto;top:0;bottom:0;width:14px;height:auto}.pipe::after{background:radial-gradient(circle,#bfe4ff 0 2.6px,transparent 3.2px) 50% 0/14px 22px repeat-y;animation-name:flowy}.pipe li{padding:4px 0 0 54px}}
+@keyframes flowy{to{background-position:50% 22px}}
 @media(max-width:980px){.show{grid-template-columns:1fr}.show .film{margin-inline:calc(var(--gut)*-1)}}
 @media(max-width:600px){body{font-size:16px}.hero .lede{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,8 +1,6 @@
 {
 const D=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const G=window.gsap,ST=window.ScrollTrigger;
-const anim=D.classList.contains('anim')&&!!G&&!!ST;
-if(!anim)D.classList.remove('anim');else G.registerPlugin(ST);
+const anim=D.classList.contains('anim');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -125,6 +123,15 @@ const hRO=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--h',
 if(anim)$$('.sec').forEach(s=>hRO.observe(s));
 // true once the next section has slid over most of an element
 const covered=(el,part=.35)=>{const next=el.closest('.hold').nextElementSibling;if(!next)return false;const r=el.getBoundingClientRect();return next.getBoundingClientRect().top<r.top+r.height*part};
+
+// loops only run in sections on screen
+const liveIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)));
+$$('.sec').forEach(s=>liveIO.observe(s));
+
+// a sentence that fills in word by word as it scrolls up the screen
+if(anim)$$('.fill').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');const ws=$$('span',p);
+ const upd=()=>{const r=p.getBoundingClientRect(),k=clamp((innerHeight*.9-r.top)/(innerHeight*.45+r.height),0,1)*ws.length;ws.forEach((w,i)=>{w.style.opacity=i<k?1:.2})};
+ addEventListener('scroll',upd,{passive:true});upd()});
 
 // films: they play silently while you can see them; the buttons pause them or turn the sound on
 const icon=(a,b)=>`<svg class="a" viewBox="0 0 24 24" aria-hidden="true">${a}</svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
@@ -262,13 +269,13 @@ if(mouse&&!reduce){
 }
 
 // ---------- start, once the display face is in ----------
-if(anim&&window.Lenis){lenis=new Lenis({lerp:.11});lenis.on('scroll',ST.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
+if(anim&&window.Lenis){lenis=new Lenis({lerp:.11});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 const go=()=>{document.body.append(lab);
  const nm=new Name($('#name'));Net.name=nm;Net.build();
  $$('[data-fx]').forEach(el=>new Stretch(el));
  let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<120)return;rw=innerWidth;rh=innerHeight;nm.build();Net.build()});
  D.classList.add('ready');
- if(anim){G.from(nm.lines.map(l=>l.el),{yPercent:115,duration:1.2,ease:'expo.out',stagger:.09});setTimeout(()=>nm.shock(innerWidth*.3),500);ST.refresh()}
+ if(anim)setTimeout(()=>nm.shock(innerWidth*.3),500);
  Net.demo();
  if(location.hash.length>1){const t=$(location.hash);if(t)goTo(t,true)}};
 const face=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 100px Anybody'),document.fonts.load('500 16px "Hanken Grotesk"')]):Promise.resolve();

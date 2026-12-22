@@ -21,8 +21,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script defer src="main.js"></script>
 </head>
@@ -108,6 +106,39 @@
   </div>
   <p class="st" aria-live="polite">A normal street. The headphones are on, but nothing is being blocked.</p>
 </section></div>
+
+<div class="hold" id="hydrotwin"><article class="sec hydro">
+  <h2 data-fx data-rows="HydroTwin AI" data-rows-s="HydroTwin|AI" data-max="46">HydroTwin AI</h2>
+  <p class="big fill">A digital twin of a city's water network. It simulates leaks, finds them from pressure readings alone, forecasts demand, and explains what is happening to the people running the pipes.</p>
+  <figure class="film edge" data-film="hydrotwin" data-name="HydroTwin AI launch film"></figure>
+  <dl class="res">
+    <div><dt>93.1%</dt><dd>of leaks placed in the right one of ten classes, on data held back from training</dd></div>
+    <div><dt>96.3%</dt><dd>of burst-size leaks detected in a fresh sweep of 729 trials</dd></div>
+    <div><dt>90.5%</dt><dd>of those bursts traced to the right place, same sweep</dd></div>
+    <div><dt>R² 0.982</dt><dd>for the water demand forecast</dd></div>
+  </dl>
+  <h3>From pipe to phone</h3>
+  <ol class="pipe">
+    <li><h4>Simulate</h4><p>EPANET and WNTR run the network through 24 hours of pressure-dependent flow, with leaks opened at known points.</p></li>
+    <li><h4>Serve</h4><p>A FastAPI service runs simulations on demand and logs everything the system reports to SQLite.</p></li>
+    <li><h4>Learn</h4><p>A Random Forest locates leaks from 18 pressure features. Gradient boosting forecasts demand from weather, time and past use.</p></li>
+    <li><h4>Act</h4><p>Operators get a React and TypeScript dashboard with a live map, a Gemini copilot reading the telemetry, and Telegram alerts.</p></li>
+  </ol>
+  <div class="study">
+    <img src="media/hydro-map.webp" width="1440" height="900" loading="lazy" alt="HydroTwin dashboard: the pipe network on a map, with the AI summary, leak diagnosis and pressure profile beside it">
+    <div>
+      <h4>The hard part</h4>
+      <p>A leak shows up only as small pressure changes spread over many junctions, and labelled leak data from real networks is rare.</p>
+      <h4>What I decided</h4>
+      <p><b>Train on simulation.</b> 4,992 simulated leaks gave the model labels a real network can't provide.</p>
+      <p><b>Never depend on the LLM.</b> If the Gemini API is down, a rule-based fallback still tells operators what to do.</p>
+      <p><b>Make it auditable.</b> Everything the copilot says is logged, and I audited the logs after testing.</p>
+      <h4>How I checked it</h4>
+      <p>Service tests, a study with noisy sensors, and a 729-trial sweep the model never saw in training.</p>
+      <div class="cta"><a class="btn" href="https://github.com/AzimAbdulla10/digital-twin-wdn-genai" target="_blank" rel="noopener">View the code ↗</a></div>
+    </div>
+  </div>
+</article></div>
 </main>
 </body>
 </html>
