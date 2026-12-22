@@ -49,7 +49,7 @@ $('.logo').addEventListener('pointerenter',()=>{if(scr||reduce)return;const fin=
  scr=setInterval(()=>{lgT.textContent=[...fin].map((c,i)=>i<f/3?c:gl[Math.random()*gl.length|0]).join('');if(++f>fin.length*3){clearInterval(scr);scr=0;lgT.textContent=fin}},40)});
 
 // typewriter
-const words=['Mac apps.','digital twins.','Android apps.','ML models.','HR systems.'],typed=$('#typed');
+const words=['digital twins.','HR systems.','Mac apps.','Android apps.','ML models.'],typed=$('#typed');
 const startTyping=()=>{if(reduce)return;let w=0,i=words[0].length,del=true;
  const step=()=>{const s=words[w];typed.textContent=s.slice(0,i);if(!del&&i===s.length){del=true;return setTimeout(step,1700)}
   if(del&&i===0){del=false;w=(w+1)%words.length}i+=del?-1:1;setTimeout(step,del?32:70)};setTimeout(step,2600)};
