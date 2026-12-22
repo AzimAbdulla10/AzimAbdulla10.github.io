@@ -98,7 +98,7 @@ html.anim.ready .name .ln{animation:rise 1.2s var(--ease) both}html.anim.ready .
 @keyframes rise{from{transform:translateY(115%)}}
 
 /* projects */
-.built{padding-block:clamp(90px,16vh,170px)}
+.built{--bg:var(--light);--fg:var(--ink);padding-block:clamp(90px,16vh,170px)}
 .built .big{margin-top:clamp(24px,4vh,44px)}
 .sony{--bg:#b7c0ff;--fg:var(--ink)}
 .show{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.46fr);gap:clamp(24px,3.4vw,56px);align-items:end;margin-top:clamp(24px,4vh,44px)}
