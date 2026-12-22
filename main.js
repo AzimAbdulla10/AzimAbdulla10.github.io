@@ -89,7 +89,7 @@ const visIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target.fx)e.target
 
 // a heading whose lines each fill the width. data-rows="A|B", data-rows-s for phones, data-w = resting letter width, data-max = tallest line in vh
 class Stretch{
- constructor(el){this.el=el;this.text=el.textContent.trim();el.classList.add('fx');el.fx=this;this.px=null;this.bump=null;this.vis=true;this.build();
+ constructor(el){this.el=el;this.text=el.textContent.trim();el.classList.add('fx');el.fx=this;this.px=null;this.vis=true;this.build();
   live.add(this);visIO.observe(el);new ResizeObserver(()=>{if(el.clientWidth!==this.W)this.build()}).observe(el);
   if(mouse){el.addEventListener('pointermove',e=>{this.px=e.clientX-el.getBoundingClientRect().left;wake()});el.addEventListener('pointerleave',()=>{this.px=null;wake()})}}
  build(){const d=this.el.dataset,rows=((innerWidth<760&&d.rowsS)||d.rows||this.text).split('|');this.W=this.el.clientWidth;if(!this.W)return;
@@ -229,7 +229,7 @@ if(mouse)wall.addEventListener('pointerover',e=>{const b=e.target.closest('butto
 // A small water network solved for pressure. Bursting a junction lowers the pressure everywhere by a different amount;
 // comparing what a few sensors read with every possible burst gives away which junction it was. HydroTwin's idea in miniature.
 const Net=(()=>{
- const cv=$('#net'),c=cv.getContext('2d'),hero=$('.hero'),found=$('#found'),intro=found.textContent;
+ const cv=$('#net'),c=cv.getContext('2d'),hero=$('.hero'),found=$('#found');
  let W=0,H=0,N=[],E=[],free=[],S=[],inv=null,n=0,B=null,drops=[],on=true,looping=false,prev=0,ptr=null,auto=0,gap=90,pipe=10,name=null;
  const build=()=>{const nw=cv.clientWidth,nh=cv.clientHeight;if(!nw||(N.length&&nw===W&&Math.abs(nh-H)<120))return;W=nw;H=nh;
   const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
