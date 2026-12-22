@@ -1,0 +1,78 @@
+/* Azim's own sections are orange, ink and a warm light. Each big project brings its own colours.
+   Display type is Anybody, a variable face whose letters can stretch: main.js fits every big line to its width. */
+:root{--ink:#15110e;--light:#fff3e6;--orange:#ff5a1f;--water:#2a1fff;
+--display:"Anybody","Arial Black",system-ui,sans-serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--ease:cubic-bezier(.16,1,.3,1);--gut:clamp(16px,2.8vw,44px);--bg:var(--ink);--fg:var(--light)}
+*{box-sizing:border-box;min-width:0}
+@media(prefers-reduced-motion:no-preference){html:not(.anim){scroll-behavior:smooth}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--ink);color:var(--light);font:400 17px/1.55 var(--sans);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+::selection{background:var(--ink);color:var(--orange)}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:.86;text-wrap:balance}
+/* stretch type: one span per letter, one block per line (built in main.js) */
+.fx{text-transform:uppercase}
+.fx .ln{display:block;line-height:.72;padding-top:.04em;margin-bottom:-.035em;white-space:nowrap}
+.fx .ln:last-child{margin-bottom:-.075em}
+.fx .ln span{display:inline-block;white-space:pre}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;padding:0 24px;border:2px solid var(--fg);border-radius:999px;background:var(--fg);color:var(--bg);font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:color .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--bg);transform:translateY(102%);transition:transform .5s var(--ease)}
+.btn.line{background:transparent;color:var(--fg)}.btn.line::before{background:var(--fg)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn .tx{display:block;overflow:hidden;height:1.4em;line-height:1.4em}
+.btn .tx span{display:block;position:relative;transition:transform .5s var(--ease)}
+.btn .tx span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+@media(hover:hover){.btn:hover{color:var(--fg)}.btn.line:hover{color:var(--bg)}.btn:hover::before{transform:none}.btn:hover .tx span{transform:translateY(-100%)}}
+.btn:active{scale:.96}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:fixed;left:12px;top:-72px;z-index:90;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--light);font-weight:600;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+#main:focus{outline:none}
+
+/* nav: three ink pieces that read on every ground */
+nav{--bg:var(--light);--fg:var(--ink);position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:14px var(--gut);pointer-events:none;transition:transform .6s var(--ease)}
+nav>*{pointer-events:auto}
+nav.hide{transform:translateY(-110%)}
+.logo{display:grid;align-content:center;height:46px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--light);font:800 19px/1 var(--display);text-decoration:none;margin-right:auto;min-width:86px;text-align:center;grid-auto-flow:column}
+.logo span{color:var(--orange)}
+@property --gx{syntax:"<length>";inherits:false;initial-value:-200px}
+@property --ga{syntax:"<number>";inherits:false;initial-value:0}
+.links{position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:radial-gradient(80px 54px at var(--gx) 50%,rgba(255,90,31,calc(.85 * var(--ga))),transparent 72%),var(--ink);transition:--gx .45s var(--ease),--ga .3s}
+.links.hot{transition:--gx .08s linear,--ga .3s}
+.links a{padding:6px 15px;border-radius:999px;white-space:nowrap;text-decoration:none;color:#cdbfb2;font-size:15px;font-weight:500;transition:color .25s}
+.links a:hover,.links a.on{color:#fff}
+.menu{display:none;flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);position:relative;cursor:pointer;padding:0}
+.menu span{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--light);transition:transform .45s var(--ease),top .45s var(--ease)}
+.menu span:first-child{top:18px}.menu span:last-child{top:26px}
+body.open .menu span{top:22px}body.open .menu span:first-child{transform:rotate(45deg)}body.open .menu span:last-child{transform:rotate(-45deg)}
+.sheet{--bg:var(--ink);--fg:var(--light);position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) max(40px,env(safe-area-inset-bottom));background:var(--ink);color:var(--light);clip-path:circle(0 at calc(100% - 39px) 37px);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+body.open .sheet{clip-path:circle(150% at calc(100% - 39px) 37px);visibility:visible;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.sheet>a{font:900 clamp(40px,12vw,64px)/1.12 var(--display);font-stretch:70%;text-transform:uppercase;text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .6s var(--ease)}
+.sheet>a:active{color:var(--orange)}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;opacity:0;transition:opacity .4s}
+body.open .sheet>a,body.open .sheet .row{opacity:1;transform:none;transition-delay:calc(.2s + var(--i)*.06s)}
+body.open{overflow:hidden}
+@media(max-width:980px){.links{display:none}.menu{display:block}}
+
+/* hero: a pipe network behind, the name filling the floor */
+.hero{--bg:var(--orange);--fg:var(--ink);position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:max(100svh,600px);padding:clamp(84px,11vh,108px) var(--gut) clamp(18px,3vh,30px);background:var(--orange);color:var(--ink);overflow:hidden;cursor:crosshair}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:relative;z-index:2;align-self:flex-start;max-width:560px}
+.role{font:800 clamp(25px,2.7vw,40px)/1.05 var(--display);white-space:nowrap;min-height:1.05em}
+.role b{font-weight:800;color:#fff}
+.caret{display:inline-block;width:.1em;height:.82em;background:var(--ink);vertical-align:-.06em;margin-left:.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lede{margin-top:14px;font-weight:500;font-size:clamp(16px,1.25vw,18px);line-height:1.5}
+.cta{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta .btn{z-index:1}
+.hero .cta .line{background:var(--orange)}
+#workbtn::before{display:none}#workbtn:hover{color:var(--light)}#workbtn{color:var(--light)}
+#venom{display:none;position:absolute;left:-170px;top:-170px;width:calc(100% + 340px);height:calc(100% + 340px);pointer-events:none;z-index:0;filter:url(#goo)}
+.has-mouse #venom{display:block}
+.hint{margin-top:16px;font-size:15.5px;font-weight:500;min-height:3.1em}
+.hint button{padding:6px 0;margin:-6px 0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.name{position:relative;z-index:1;pointer-events:none;font-size:clamp(60px,17vw,250px);contain:layout style}
+.name .ln{overflow:visible}
+html.anim:not(.ready) .name{visibility:hidden}
+@media(max-width:600px){body{font-size:16px}.hero .lede{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
