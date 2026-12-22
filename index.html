@@ -157,6 +157,34 @@
     </div>
   </div>
 </article></div>
+
+<div class="hold" id="timbr"><article class="sec timbr">
+  <h2 data-fx data-rows="Timbr" data-max="34">Timbr</h2>
+  <div class="duo flip">
+    <div class="phones">
+      <img src="media/timbr-teak.webp" width="480" height="1069" loading="lazy" alt="Timbr new order screen in its teak theme: customer, wood, logs, charges and bill">
+      <img src="media/timbr-leaf.webp" width="480" height="1069" loading="lazy" alt="Timbr settings in its leaf theme, with backup, export and colour choices">
+      <img src="media/timbr-ledger-blue.webp" width="480" height="1069" loading="lazy" alt="Timbr new order screen in its ledger blue theme">
+    </div>
+    <div class="say">
+      <p class="big">A billing app for a wooden mill.</p>
+      <p>Enter each log's length and girth and Timbr works out the timber in it, prices it by wood, adds cutting charges and discounts, and prints a PDF invoice.</p>
+      <p>It keeps unfinished orders as drafts and works with no internet at all. Flutter, Dart and SQLite.</p>
+      <div class="cta"><a class="btn" href="https://github.com/AzimAbdulla10/wooden-mill-app" target="_blank" rel="noopener">View the code ↗</a></div>
+    </div>
+  </div>
+  <div class="log">
+    <h3>Price a log</h3>
+    <p>Mills sell timber by the cubic foot. Run a tape around the log, take a quarter of that girth, square it, and multiply by the length. This is the sum Timbr does for every log.</p>
+    <canvas id="log" role="img" aria-label="A log that changes size with the sliders, with the quarter-girth square drawn on its end"></canvas>
+    <div class="meas">
+      <label>Length <output id="lo">10 ft</output><input type="range" id="ll" min="4" max="20" step="1" value="10"></label>
+      <label>Girth <output id="go">5 ft</output><input type="range" id="lg" min="2" max="8" step=".5" value="5"></label>
+      <div class="modes" role="radiogroup" aria-label="Wood"><label><input type="radio" name="wood" value="teak" checked>Teak</label><label><input type="radio" name="wood" value="coconut">Coconut</label><label><input type="radio" name="wood" value="others">Others</label></div>
+      <p class="sum" aria-live="polite"><b id="cft"></b> <span id="rs"></span></p>
+    </div>
+  </div>
+</article></div>
 </main>
 <dialog id="cinema" aria-label="Film"><video controls playsinline preload="none"></video><button class="rb" type="button" aria-label="Close film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></dialog>
 </body>

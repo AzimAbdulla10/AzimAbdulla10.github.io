@@ -121,7 +121,7 @@ html.anim.ready .name .ln{animation:rise 1.2s var(--ease) both}html.anim.ready .
 .modes{display:flex;margin-top:20px;padding:6px;border-radius:999px;background:var(--ink)}
 .modes label{position:relative;display:grid;place-items:center;min-height:48px;padding:0 22px;border-radius:999px;color:var(--light);font-weight:600;cursor:pointer;transition:background .3s,color .3s}
 .modes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.modes label:has(:checked){background:var(--bg);color:var(--ink)}
+.modes label:has(:checked){background:var(--on,var(--bg));color:var(--ink)}
 .modes label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:9px}
 .noise .st{margin-top:16px;max-width:44ch;min-height:3.1em;font-weight:500}
 @media(max-width:760px){.noise .w{left:var(--mx);top:var(--my);font-size:calc(var(--s)*17vw)}.noise .w.nop{display:none}.modes label{padding:0 13px;font-size:14px}}
@@ -158,11 +158,27 @@ html.anim.ready .name .ln{animation:rise 1.2s var(--ease) both}html.anim.ready .
 .phones img{display:block;flex:1 1 0;width:0;max-width:min(236px,29vh);height:auto;border:clamp(4px,.45vw,7px) solid #060606;border-radius:clamp(18px,2vw,32px);background:#060606;transition:translate .6s var(--ease)}
 .phones img:nth-child(odd){translate:0 -7vh}.phones img:nth-child(even){translate:0 -1vh}
 @media(hover:hover){.phones img:hover{translate:0 -10vh}.phones img:nth-child(even):hover{translate:0 -4vh}}
+.timbr{--on:#eab26a;--bg:#6e3a14;--fg:#ffe9cf}
+.duo.flip{grid-template-columns:minmax(0,1fr) minmax(290px,.8fr)}.flip .phones{justify-content:flex-start}
+.log{margin-top:clamp(56px,11vh,110px)}
+.log h3{font-size:clamp(30px,4.4vw,66px);text-transform:uppercase}.log h3+p{margin-top:16px}
+#log{display:block;width:calc(100% + var(--gut)*2);margin-inline:calc(var(--gut)*-1);height:clamp(230px,46vh,440px)}
+.meas{display:grid;grid-template-columns:1fr 1fr auto;gap:22px clamp(20px,3vw,48px);align-items:end}
+.meas>label{display:block;font-weight:600}.meas output{float:right;font:800 20px/1.3 var(--display)}
+.meas .modes{margin:0}
+.sum{grid-column:1/-1;max-width:none!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font-weight:600;font-size:clamp(18px,1.6vw,24px)}
+.sum b{font:900 clamp(56px,8.4vw,132px)/.8 var(--display);font-stretch:60%;text-transform:uppercase;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;border:0;background:var(--orange)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:var(--orange)}
 #cinema{width:min(1280px,100vw - 32px,(100svh - 110px)*16/9);max-width:none;max-height:none;padding:0;border:0;background:#000;overflow:visible}
 #cinema::backdrop{background:rgba(10,8,7,.9)}
 #cinema video{display:block;width:100%;aspect-ratio:16/9}
 #cinema .rb{position:absolute;right:0;top:-56px;background:var(--light);color:var(--ink)}
-@media(max-width:980px){.duo{grid-template-columns:1fr}.duo .phones{order:-1;justify-content:flex-start;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--gut);scrollbar-width:none;margin-top:18px}.phones::-webkit-scrollbar{display:none}
+@media(max-width:980px){.duo,.duo.flip{grid-template-columns:1fr}.meas{grid-template-columns:1fr 1fr}.meas .modes{grid-column:1/-1;justify-self:start}.duo .phones{order:-1;justify-content:flex-start;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--gut);scrollbar-width:none;margin-top:18px}.phones::-webkit-scrollbar{display:none}
  .phones img,.phones img:nth-child(n){flex:0 0 min(52vw,240px);width:auto;max-width:none;translate:none;scroll-snap-align:start}}
 @media(max-width:980px){.show{grid-template-columns:1fr}.show .film{margin-inline:calc(var(--gut)*-1)}}
 @media(max-width:600px){body{font-size:16px}.hero .lede{font-size:16px}}

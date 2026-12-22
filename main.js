@@ -159,7 +159,34 @@ cine.addEventListener('close',()=>{cv.pause();if(lenis)lenis.start()});
 
 // ---------- noise demo ----------
 const says={off:'A normal street. The headphones are on, but nothing is being blocked.',nc:'The street goes flat. In the app this is one click, or ⌃⌥⌘1 from anywhere on your Mac.',amb:'The street stays down and voices come through, so you still hear your stop.'};
-$$('.modes input').forEach(i=>i.addEventListener('change',()=>{$('.noise').dataset.mode=i.value;$('.noise .st').textContent=says[i.value]}));
+$$('.noise input').forEach(i=>i.addEventListener('change',()=>{$('.noise').dataset.mode=i.value;$('.noise .st').textContent=says[i.value]}));
+
+// ---------- the log ----------
+// Timbr's own sum: length x girth x girth / 16, in feet, at the app's default rates per cubic foot
+(()=>{const cv=$('#log'),c=cv.getContext('2d'),ll=$('#ll'),lg=$('#lg');
+ const woods={teak:{r:4800,face:'#eab26a',ring:'#b87434',bark:'#2f1607',grain:'#4a2710'},coconut:{r:4500,face:'#dcc7a4',ring:'#8d7252',bark:'#4d3f33',grain:'#6b5a4a'},others:{r:4000,face:'#f2cf9b',ring:'#cf9a5c',bark:'#5a3a1e',grain:'#7b5430'}};
+ let wood='teak',L=10,g=5,W=0,H=0,on=false;
+ // rings wobble a little, the same way every time
+ const wob=(a,k)=>1+.03*Math.sin(a*3+k)+.018*Math.sin(a*5-k*2);
+ const draw=()=>{if(!W)return;const w=woods[wood],small=W<700,R=g/(2*Math.PI)*Math.min(H*.36,W*.2),x=W*(small?.27:.2),y=H*.54,len=L/20*(W*(small?.6:.7)),ex=x+len,ey=y-len*.07;
+  c.clearRect(0,0,W,H);c.lineCap='round';
+  c.strokeStyle=w.bark;c.lineWidth=R*2;c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);c.stroke();
+  c.save();c.beginPath();c.lineWidth=2;c.strokeStyle=w.grain;for(let i=1;i<8;i++){const t=-1+i*.25,o=Math.sqrt(Math.max(0,1-t*t))*R,s=(i*37%11)/11*len*.25;c.moveTo(x+o+s,y+t*R);c.lineTo(ex+o-(i*53%13)/13*len*.3,ey+t*R)}c.stroke();c.restore();
+  // the tape round the log
+  const tx=x+len*.55,ty=y-len*.55*.07;c.strokeStyle='#ff5a1f';c.lineCap='butt';c.lineWidth=Math.max(9,R*.13);c.beginPath();c.arc(tx,ty,R-c.lineWidth*.3,-Math.PI/2,Math.PI/2);c.stroke();
+  // the sawn end
+  c.fillStyle=w.bark;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.fillStyle=w.face;c.beginPath();c.arc(x,y,R*.93,0,7);c.fill();
+  c.strokeStyle=c.fillStyle=w.ring;c.lineWidth=2;
+  if(wood==='coconut'){for(let i=0;i<150;i++){const a=i*2.4,d=R*.88*Math.sqrt(i/150);c.beginPath();c.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,1+1.6*i/150,0,7);c.fill()}}
+  else for(let q=R*.09,k=0;q<R*.88;q+=Math.max(7,R*.085),k++){c.beginPath();for(let a=0;a<=6.4;a+=.1){const d=q*wob(a,k*.4);c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}c.stroke()}
+  // a square whose side is a quarter of the girth
+  const s=R*Math.PI/2;c.strokeStyle='#15110e';c.lineWidth=4;c.lineJoin='miter';c.strokeRect(x-s/2,y-s/2,s,s);
+  c.fillStyle='#15110e';c.font=`800 ${clamp(R*.26,15,34)}px Anybody,sans-serif`;c.textAlign='center';c.textBaseline='middle';const t=(+lg.value/4).toFixed(2).replace(/0$/,'')+' ft';const tw=c.measureText(t).width+14;c.fillStyle=w.face;c.fillRect(x-tw/2,y-R*.2,tw,R*.4);c.fillStyle='#15110e';c.fillText(t,x,y+1)};
+ const step=()=>{const a=+ll.value-L,b=+lg.value-g;L+=a*.16;g+=b*.16;if(reduce||Math.abs(a)+Math.abs(b)<.01){L=+ll.value;g=+lg.value;on=false;draw();return}draw();requestAnimationFrame(step)};
+ const say=()=>{const l=+ll.value,q=+lg.value,v=l*q*q/16;$('#lo').textContent=l+' ft';$('#go').textContent=q+' ft';$('#cft').textContent=v.toFixed(1)+' cft';$('#rs').textContent=`₹${Math.round(v*woods[wood].r).toLocaleString('en-IN')} at Timbr's default rate of ₹${woods[wood].r.toLocaleString('en-IN')} a cubic foot`;if(!on){on=true;requestAnimationFrame(step)}};
+ ll.addEventListener('input',say);lg.addEventListener('input',say);$$('[name=wood]').forEach(i=>i.addEventListener('change',()=>{wood=i.value;say()}));
+ new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);draw()}).observe(cv);say();
+ if(document.fonts)document.fonts.ready.then(draw)})();
 
 // ---------- the pipe network ----------
 // A small water network solved for pressure. Bursting a junction lowers the pressure everywhere by a different amount;
