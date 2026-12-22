@@ -61,7 +61,7 @@ probe.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:90
 const adv=c=>{if(glyph[c])return glyph[c];const at=w=>{probe.style.fontVariationSettings=`"wdth" ${w}`;return probe.getBoundingClientRect().width/1000};
  probe.textContent=c;const a=at(MIN);return glyph[c]=[a,(at(MAX)-a)/(MAX-MIN)]};
 // empty space beside the first and last letter (em at width 100), so lines end flush on their ink
-const side=(c,right)=>c==="Y"?.008:/[ATVWXYJ]/.test(c)?.032:/[CGOQS]/.test(c)?.038:right&&/[LEFPRK.!]/.test(c)?.03:.062;
+const side=(c,right)=>c==="Y"?.008:/[ATVWXYJ]/.test(c)?.032:/[CGOQS]/.test(c)?.038:right?(/[LEFPRK.!]/.test(c)?.03:.056):.045;
 class Line{
  constructor(text){this.el=document.createElement('span');this.el.className='ln';this.el.setAttribute('aria-hidden','true');
   this.let=[...text.toUpperCase()].map(c=>{const s=document.createElement('span');s.textContent=c;this.el.append(s);const [a,b]=adv(c);return{s,a,b,w:90,cx:0}});
@@ -187,6 +187,23 @@ $$('.noise input').forEach(i=>i.addEventListener('change',()=>{$('.noise').datas
  ll.addEventListener('input',say);lg.addEventListener('input',say);$$('[name=wood]').forEach(i=>i.addEventListener('change',()=>{wood=i.value;say()}));
  new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);draw()}).observe(cv);say();
  if(document.fonts)document.fonts.ready.then(draw)})();
+
+// ---------- drawings for the other five projects ----------
+// two colours each: currentColor from the panel, --pop for the part that matters
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647,P='var(--pop)',I='currentColor';
+const art={
+ attendance(){const r=rng(5);let s='';for(let c=0;c<14;c++)for(let w=0;w<7;w++){const v=r(),late=v>.92;s+=`<rect x="${12+c*27}" y="${26+w*27}" width="23" height="23" fill="${late?P:I}" fill-opacity="${late?1:[.12,.3,.6,1][Math.floor(v*4.3)]}"/>`}return s},
+ leave(){let s='';[14,150,286].forEach((x,i)=>{const done=i===2;s+=`<rect x="${x}" y="52" width="100" height="136" fill="${done?P:I}"/><rect x="${x+16}" y="74" width="46" height="9" fill="#fff"/><rect x="${x+16}" y="93" width="66" height="9" fill="#fff" fill-opacity=".45"/>`;
+  s+=done?`<path d="M${x+28} 148l16 16 30-32" fill="none" stroke="#fff" stroke-width="9"/>`:`<circle cx="${x+50}" cy="148" r="16" fill="none" stroke="#fff" stroke-width="5"/>`;
+  if(!done)s+=`<line class="fd" x1="${x+103}" y1="120" x2="${x+136}" y2="120" stroke="${I}" stroke-width="6"/>`});return s},
+ placement(){const row=(y,w1,w2,o)=>`<rect x="140" y="${y}" width="120" height="44" fill="${I}" fill-opacity="${o}"/><rect x="152" y="${y+12}" width="${w1}" height="6" fill="${I}"/><rect x="152" y="${y+25}" width="${w2}" height="6" fill="${I}" fill-opacity=".5"/>`;
+  return `<rect x="122" y="6" width="156" height="260" rx="24" fill="none" stroke="${I}" stroke-width="7"/><rect x="104" y="44" width="192" height="58" fill="${P}"/><rect x="120" y="60" width="86" height="9" fill="#15110e"/><rect x="120" y="78" width="136" height="9" fill="#15110e" fill-opacity=".5"/><circle class="pz" cx="296" cy="44" r="11" fill="none" stroke="${P}" stroke-width="4"/><circle cx="296" cy="44" r="11" fill="${I}"/>${row(118,62,40,.18)}${row(172,74,34,.12)}`},
+ nids(){const r=rng(3),line=(a,b,f)=>{let s='';for(let x=a;x<=b;x+=8)s+=`${x},${f(x).toFixed(1)} `;return s},calm=()=>150+(r()-.5)*26,burst=x=>150-Math.sin((x-232)/56*Math.PI)*118+(r()-.5)*14,ln=(p,c,w)=>`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return `<line class="fd" x1="0" y1="84" x2="400" y2="84" stroke="${I}" stroke-opacity=".5" stroke-width="2"/>${ln(line(0,232,calm),I,4)}${ln(line(288,400,calm),I,4)}${ln(line(232,288,burst),P,8)}<circle class="pz" cx="260" cy="32" r="13" fill="none" stroke="${P}" stroke-width="4"/>`},
+ oct(){const hill=x=>30*Math.exp(-(((x-200)/72)**2));let s='';for(let i=0;i<7;i++){let d='';for(let x=0;x<=400;x+=8){let y=40+i*25+hill(x)+3*Math.sin(x/26+i);if(i===3)y-=20*Math.exp(-(((x-300)/16)**2));d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="${i===3?P:I}" stroke-opacity="${i===3?1:.9-i*.1}" stroke-width="${[14,5,9,9,6,12,5][i]}"/>`}return s+`<circle class="pz" cx="300" cy="${(95+hill(300)).toFixed(0)}" r="13" fill="none" stroke="${P}" stroke-width="4"/>`}
+};
+$$('[data-art]').forEach(s=>{s.innerHTML=art[s.dataset.art]()});
 
 // ---------- the pipe network ----------
 // A small water network solved for pressure. Bursting a junction lowers the pressure everywhere by a different amount;
