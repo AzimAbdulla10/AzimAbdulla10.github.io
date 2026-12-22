@@ -54,6 +54,25 @@ body.open .sheet>a,body.open .sheet .row{opacity:1;transform:none;transition-del
 body.open{overflow:hidden}
 @media(max-width:980px){.links{display:none}.menu{display:block}}
 
+/* sections: hard-edged colour blocks. Each one holds still while the next slides over it (--h is set in main.js) */
+.hold{position:relative}
+.sec{display:flex;flex-direction:column;justify-content:center;min-height:100svh;position:relative;isolation:isolate;overflow:clip;background:var(--bg);color:var(--fg);padding:clamp(76px,11vh,128px) var(--gut)}
+html.anim .sec{position:sticky;top:min(0px,calc(100svh - var(--h,100svh)))}
+html.anim .hold:not(:last-child){margin-bottom:-100svh}
+html.anim .hold:not(:last-child)::after{content:"";display:block;height:100svh}
+.sec p{max-width:62ch;text-wrap:pretty}
+.big{font-weight:600;font-size:clamp(21px,2vw,31px);line-height:1.25;letter-spacing:-.01em}
+.sec .big{text-wrap:balance}
+.sec .cta .line{background:var(--bg)}
+.film{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film .fc{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.rb{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--light);cursor:pointer;transition:background .25s,color .25s}
+.rb svg{width:20px;height:20px;fill:currentColor}
+.rb .b,.rb.on .a{display:none}.rb.on .b{display:block}
+.rb:active{scale:.94}
+@media(hover:hover){.rb:hover{background:var(--light);color:var(--ink)}}
+
 /* hero: a pipe network behind, the name filling the floor */
 .hero{--bg:var(--orange);--fg:var(--ink);position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:max(100svh,600px);padding:clamp(84px,11vh,108px) var(--gut) clamp(18px,3vh,30px);background:var(--orange);color:var(--ink);overflow:hidden;cursor:crosshair}
 #net{position:absolute;inset:0;width:100%;height:100%}
@@ -74,5 +93,14 @@ body.open{overflow:hidden}
 .name{position:relative;z-index:1;pointer-events:none;font-size:clamp(60px,17vw,250px);contain:layout style}
 .name .ln{overflow:visible}
 html.anim:not(.ready) .name{visibility:hidden}
+
+/* projects */
+.built{padding-block:clamp(90px,16vh,170px)}
+.built .big{margin-top:clamp(24px,4vh,44px)}
+.sony{--bg:#b7c0ff;--fg:var(--ink)}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.46fr);gap:clamp(24px,3.4vw,56px);align-items:end;margin-top:clamp(24px,4vh,44px)}
+.say{display:grid;gap:16px}
+.say .cta{margin-top:8px}
+@media(max-width:980px){.show{grid-template-columns:1fr}.show .film{margin-inline:calc(var(--gut)*-1)}}
 @media(max-width:600px){body{font-size:16px}.hero .lede{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

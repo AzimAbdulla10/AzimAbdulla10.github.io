@@ -45,7 +45,7 @@
 </div>
 
 <main id="main" tabindex="-1">
-<header class="hero" id="top">
+<div class="hold" id="top"><header class="sec hero">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="hero-copy" id="copybox">
     <p class="role">I build <b id="typed">Mac apps.</b><span class="caret" aria-hidden="true"></span></p>
@@ -65,7 +65,25 @@
     <p class="hint"><button type="button" id="burst">Burst a pipe</button> <span id="found">and this page will find the leak from its pressure sensors.</span></p>
   </div>
   <h1 class="name" id="name">Azim Abdulla</h1>
-</header>
+</header></div>
+
+<div class="hold" id="projects"><section class="sec built">
+  <h2 data-fx data-rows="Things|I've built" data-w="84" data-max="40">Things I've built</h2>
+  <p class="big">A Mac app, a digital twin, Android apps, ML and network security.</p>
+</section></div>
+
+<div class="hold" id="sony"><article class="sec sony">
+  <h2 data-fx data-rows="Sony headphone control" data-rows-s="Sony|headphone|control">Sony headphone control</h2>
+  <div class="show">
+    <figure class="film" data-film="sony" data-name="Sony headphone control launch film"></figure>
+    <div class="say">
+      <p class="big">Sony never made a Mac app for its headphones, so I did.</p>
+      <p>Battery, noise control, a drag-to-edit equalizer and device switching, right in the menu bar. It speaks the headphones' own Bluetooth protocol, asks your model which features it has, and shows only those.</p>
+      <p>Built with Swift, SwiftUI and IOBluetooth. It recognises 49 Sony models, and it's free and open source for macOS 13 or later. Unofficial, not made by Sony.</p>
+      <div class="cta"><a class="btn" href="https://github.com/AzimAbdulla10/sony-headphones-macos/releases/latest" target="_blank" rel="noopener">Download for Mac ↓</a><a class="btn line" href="https://github.com/AzimAbdulla10/sony-headphones-macos" target="_blank" rel="noopener">View the code ↗</a></div>
+    </div>
+  </div>
+</article></div>
 </main>
 </body>
 </html>

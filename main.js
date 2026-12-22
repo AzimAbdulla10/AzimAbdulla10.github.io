@@ -63,7 +63,7 @@ probe.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:90
 const adv=c=>{if(glyph[c])return glyph[c];const at=w=>{probe.style.fontVariationSettings=`"wdth" ${w}`;return probe.getBoundingClientRect().width/1000};
  probe.textContent=c;const a=at(MIN);return glyph[c]=[a,(at(MAX)-a)/(MAX-MIN)]};
 // empty space beside the first and last letter (em at width 100), so lines end flush on their ink
-const side=(c,right)=>/[AVWXYJ]/.test(c)?.035:/[CGOQS]/.test(c)?.045:right&&/[LEFTPRK.!]/.test(c)?.03:.065;
+const side=(c,right)=>/[ATVWXYJ]/.test(c)?.032:/[CGOQS]/.test(c)?.038:right&&/[LEFPRK.!]/.test(c)?.03:.062;
 class Line{
  constructor(text){this.el=document.createElement('span');this.el.className='ln';this.el.setAttribute('aria-hidden','true');
   this.let=[...text.toUpperCase()].map(c=>{const s=document.createElement('span');s.textContent=c;this.el.append(s);const [a,b]=adv(c);return{s,a,b,w:90,cx:0}});
@@ -118,6 +118,30 @@ class Name{
   this.lines.forEach(l=>{const k=this.kick?this.kick*Math.cos((1-this.kick)*16)*70:0;
    if(this.kick){if(l.ease(this.kx,k,this.W*.16,.3))m=true}else if(l.ease(this.px,95*(this.near||0),this.W*.13,.13))m=true});this.draw();return m}
 }
+
+// ---------- sections ----------
+// a section taller than the screen scrolls to its end before it holds still, so it needs its own height
+const hRO=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--h',e.target.offsetHeight+'px')));
+if(anim)$$('.sec').forEach(s=>hRO.observe(s));
+// true once the next section has slid over most of an element
+const covered=(el,part=.35)=>{const next=el.closest('.hold').nextElementSibling;if(!next)return false;const r=el.getBoundingClientRect();return next.getBoundingClientRect().top<r.top+r.height*part};
+
+// films: they play silently while you can see them; the buttons pause them or turn the sound on
+const icon=(a,b)=>`<svg class="a" viewBox="0 0 24 24" aria-hidden="true">${a}</svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
+const wave=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,speaker='<path d="M4 9v6h4l5 4.5v-15L8 9z"/>';
+const iPlay=icon('<path d="M7 4.5v15l12-7.5z"/>','<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'),iSound=icon(speaker+wave('M16 9l5 6m0-6l-5 6'),speaker+wave('M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12'));
+const films=[];
+const film=f=>{const n=f.dataset.film;
+ f.innerHTML=`<video src="media/${n}.mp4" poster="media/${n}.webp" muted loop playsinline preload="none" aria-label="${esc(f.dataset.name)}"></video><div class="fc"><button class="rb" type="button">${iPlay}</button><button class="rb" type="button">${iSound}</button></div>`;
+ const v=$('video',f),[pb,sb]=$$('button',f),o={v,want:!reduce,seen:false};films.push(o);
+ const ui=()=>{pb.classList.toggle('on',!v.paused);pb.setAttribute('aria-label',v.paused?'Play film':'Pause film');sb.classList.toggle('on',!v.muted);sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')};
+ o.upd=()=>{const show=o.want&&o.seen&&!covered(f);if(show&&v.paused)v.play().catch(()=>{});else if(!show&&!v.paused)v.pause()};
+ pb.addEventListener('click',()=>{o.want=v.paused;o.upd()});
+ sb.addEventListener('click',()=>{const on=v.muted;films.forEach(x=>x.v.muted=true);v.muted=!on;if(on){o.want=true;o.upd()}});
+ ['play','pause','volumechange'].forEach(e=>v.addEventListener(e,ui));ui();
+ new IntersectionObserver(([e])=>{o.seen=e.isIntersecting;o.upd()},{threshold:.3}).observe(f)};
+$$('.film').forEach(film);
+addEventListener('scroll',()=>films.forEach(o=>{if(o.seen)o.upd()}),{passive:true});
 
 // ---------- the pipe network ----------
 // A small water network solved for pressure. Bursting a junction lowers the pressure everywhere by a different amount;
