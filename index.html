@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -99,6 +99,19 @@
       <h4>How I checked it</h4>
       <p>Service tests, a study with noisy sensors, and a 729-trial sweep the model never saw in training.</p>
       <div class="cta"><a class="btn" href="https://github.com/AzimAbdulla10/digital-twin-wdn-genai" target="_blank" rel="noopener">View the code ↗</a></div>
+    </div>
+  </div>
+</article></div>
+
+<div class="hold" id="attendance"><article class="sec att">
+  <h2 data-fx data-rows="Attendance analytics" data-rows-s="Attendance|analytics">Attendance analytics</h2>
+  <div class="show">
+    <svg data-art="attendance" viewBox="12 26 374 185" aria-hidden="true"></svg>
+    <div class="say">
+      <p class="big">Month-end attendance now runs daily, about 97% faster.</p>
+      <p>Built at Soxo on a live ERPNext HR system. Biometric punches are paired into work sessions even when people scan twice or forget to check out, then scored for monthly punctuality rankings. A tray app covers remote days with a heartbeat every 30 seconds.</p>
+      <p>Python, Frappe, ERPNext, SQL and PySide6.</p>
+      <div class="cta"><a class="btn" href="https://github.com/AzimAbdulla10/wfh-agent" target="_blank" rel="noopener">View the code ↗</a></div>
     </div>
   </div>
 </article></div>
@@ -187,16 +200,8 @@
 </article></div>
 
 <div class="hold" id="more"><section class="sec more">
-  <h2>And five more</h2>
-  <details name="more" id="attendance" open style="--c:#ffc53d;--t:#15110e;--pop:#e0340b">
-    <summary><h3 data-fx data-rows="Attendance analytics" data-rows-s="Attendance|analytics" data-w="76">Attendance analytics</h3></summary>
-    <div class="pan"><svg data-art="attendance" viewBox="0 0 400 240" aria-hidden="true"></svg><div>
-      <p class="big">Month-end attendance now runs daily, about 97% faster.</p>
-      <p>Built at Soxo on a live ERPNext HR system. Biometric punches are paired into work sessions even when people scan twice or forget to check out, then scored for monthly punctuality rankings. A tray app covers remote days with a heartbeat every 30 seconds.</p>
-      <p>Python, Frappe, ERPNext, SQL and PySide6.</p>
-      <a class="btn" href="https://github.com/AzimAbdulla10/wfh-agent" target="_blank" rel="noopener">View the code ↗</a></div></div>
-  </details>
-  <details name="more" id="leave" style="--c:#ff9ec4;--t:#15110e;--pop:#2a1fff">
+  <h2>And four more</h2>
+  <details name="more" id="leave" open style="--c:#ff9ec4;--t:#15110e;--pop:#2a1fff">
     <summary><h3 data-fx data-rows="Leave management" data-rows-s="Leave|management" data-w="76">Leave management</h3></summary>
     <div class="pan"><svg data-art="leave" viewBox="0 0 400 240" aria-hidden="true"></svg><div>
       <p class="big">Leave requests that go from employee to manager to admin.</p>

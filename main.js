@@ -37,7 +37,7 @@ addEventListener('scroll',()=>{const y=scrollY;if(!document.body.classList.conta
 // nav spotlight: the glow rests on the section you're in and follows the mouse along the links
 const caps=$('.links'),capA=$$('.links a');let spy=-2,capHot=false;
 const restGlow=()=>{if(capHot)return;const a=capA[spy];if(a){caps.style.setProperty('--gx',(a.offsetLeft+a.offsetWidth/2)+'px');caps.style.setProperty('--ga','1')}else caps.style.setProperty('--ga','0')};
-const part={sony:'projects',noise:'projects',spendly:'projects',timbr:'projects',more:'projects'};   // sections without a link of their own
+const part={attendance:'projects',sony:'projects',noise:'projects',spendly:'projects',timbr:'projects',more:'projects'};   // sections without a link of their own
 const spyUpd=()=>{let id='';$$('.hold').forEach(h=>{if(h.getBoundingClientRect().top<=innerHeight*.4)id=h.id});const cur=capA.findIndex(a=>a.getAttribute('href')==='#'+(part[id]||id));
  if(cur!==spy){spy=cur;capA.forEach((a,i)=>a.classList.toggle('on',i===spy));restGlow()}};
 addEventListener('scroll',spyUpd,{passive:true});spyUpd();
@@ -194,11 +194,11 @@ $$('.noise input').forEach(i=>i.addEventListener('change',()=>{$('.noise').datas
  new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);draw()}).observe(cv);say();
  if(document.fonts)document.fonts.ready.then(draw)})();
 
-// ---------- drawings for the other five projects ----------
+// ---------- drawings for attendance and the other four projects ----------
 // two colours each: currentColor from the panel, --pop for the part that matters
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647,P='var(--pop)',I='currentColor';
 const art={
- attendance(){const r=rng(5);let s='';for(let c=0;c<14;c++)for(let w=0;w<7;w++){const v=r(),late=v>.92;s+=`<rect x="${12+c*27}" y="${26+w*27}" width="23" height="23" fill="${late?P:I}" fill-opacity="${late?1:[.12,.3,.6,1][Math.floor(v*4.3)]}"/>`}return s},
+ attendance(){const r=rng(5);let s='';for(let c=0;c<14;c++){s+=`<g style="--i:${c}">`;for(let w=0;w<7;w++){const v=r(),late=v>.92;s+=`<rect x="${12+c*27}" y="${26+w*27}" width="23" height="23" fill="${late?P:I}" fill-opacity="${late?1:[.12,.3,.6,1][Math.floor(v*4.3)]}"/>`}s+='</g>'}return s},
  leave(){let s='';[14,150,286].forEach((x,i)=>{const done=i===2;s+=`<rect x="${x}" y="52" width="100" height="136" fill="${done?P:I}"/><rect x="${x+16}" y="74" width="46" height="9" fill="#fff"/><rect x="${x+16}" y="93" width="66" height="9" fill="#fff" fill-opacity=".45"/>`;
   s+=done?`<path d="M${x+28} 148l16 16 30-32" fill="none" stroke="#fff" stroke-width="9"/>`:`<circle cx="${x+50}" cy="148" r="16" fill="none" stroke="#fff" stroke-width="5"/>`;
   if(!done)s+=`<line class="fd" x1="${x+103}" y1="120" x2="${x+136}" y2="120" stroke="${I}" stroke-width="6"/>`});return s},
