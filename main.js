@@ -5,7 +5,6 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(mouse&&!reduce)document.body.classList.add('has-mouse');
 
 // ---------- buttons, menu, links ----------
 // labels that roll on hover
@@ -299,45 +298,8 @@ const Net=(()=>{
  return{build,demo(){auto=setTimeout(()=>{if(on&&!B&&scrollY<80)burst(pick())},2600)},set name(v){name=v}}})();
 
 // ---------- venom ----------
-// "See my work" is a living liquid: it swells toward a nearby cursor, then tendrils shoot out and close around it.
-// Everything is drawn as round blobs and melted together by the #goo filter, so tendrils flow out of the button edge.
-if(mouse&&!reduce){
- const vc=$('#venom'),vx=vc.getContext('2d'),vb=$('#workbtn'),REACH=150;
- const tend=[-.95,-.48,0,.48,.95].map((a,i)=>({a,ext:0,tx:0,ty:0,vx:0,vy:0,k:.05+(i*3%5)*.01,ph:i*1.9,w:i===2?7:6}));
- let vp={x:-1e4,y:-1e4},vOn=false,vOther=false,prox=0;
- const vStart=()=>{if(!vOn){vOn=true;requestAnimationFrame(vFrame)}};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;vp.x=e.clientX;vp.y=e.clientY;const ob=e.target.closest&&e.target.closest('a,button');vOther=!!ob&&ob!==vb;
-  const r=vb.getBoundingClientRect();if(e.clientX>r.left-REACH-80&&e.clientX<r.right+REACH+80&&e.clientY>r.top-REACH-80&&e.clientY<r.bottom+REACH+80)vStart()},{passive:true});
- const blob=(x,y,r)=>{vx.moveTo(x+r,y);vx.arc(x,y,r,0,6.2832)};
- const vFrame=t=>{const cr=vc.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
-  if(vc.width!==Math.round(cr.width*dpr)||vc.height!==Math.round(cr.height*dpr)){vc.width=Math.round(cr.width*dpr);vc.height=Math.round(cr.height*dpr)}
-  vx.setTransform(dpr,0,0,dpr,0,0);vx.clearRect(0,0,cr.width,cr.height);
-  const r=vb.getBoundingClientRect(),ox=r.left-cr.left,oy=r.top-cr.top,hh=r.height/2,cy=oy+hh,px=vp.x-cr.left,py=vp.y-cr.top,tt=t/1000;
-  // nearest point on the button's centre line; the pill is that line plus its radius
-  const sx=Math.min(Math.max(px,ox+hh),ox+r.width-hh),dx0=px-sx,dy0=py-cy,dd=Math.hypot(dx0,dy0)||1,a0=Math.atan2(dy0,dx0),gap=dd-hh;
-  const inside=px>=ox&&px<=ox+r.width&&py>=oy&&py<=oy+r.height,free=!inside&&!vOther,near=free&&gap<REACH;
-  prox+=((free?Math.min(1,Math.max(0,1-gap/(REACH+70))):0)-prox)*.12;
-  const c0=Math.cos(a0),s0=Math.sin(a0);let busy=prox>.01;
-  vx.fillStyle='#15110e';vx.beginPath();
-  // the button's own body, a little smaller so the real button covers it; tendrils melt into its edge
-  vx.roundRect(ox+3,oy+3,r.width-6,r.height-6,hh-3);vx.globalAlpha=Math.min(1,prox*2.5);vx.fill();vx.globalAlpha=1;vx.beginPath();
-  // the surface swells toward the cursor before anything reaches out
-  if(prox>.01){const sw=prox*prox;blob(sx+c0*(hh-2+sw*9),cy+s0*(hh-2+sw*9),7+sw*7)}
-  for(const d of tend){const ang=a0+d.a*(.7+.5*prox),ax=sx+Math.cos(ang)*(hh-6),ay=cy+Math.sin(ang)*(hh-6);
-   d.ext+=((near?1:0)-d.ext)*(near?d.k:.1);
-   // tips close round the cursor from different sides, like fingers
-   const ga=a0+Math.PI+d.a*2.5+Math.sin(tt*2+d.ph)*.25,gx=near?px+Math.cos(ga)*13:ax,gy=near?py+Math.sin(ga)*13:ay;
-   if(!d.tx){d.tx=ax;d.ty=ay}d.vx=(d.vx+(gx-d.tx)*d.k)*.8;d.vy=(d.vy+(gy-d.ty)*d.k)*.8;d.tx+=d.vx;d.ty+=d.vy;
-   if(d.ext>.01||Math.hypot(d.vx,d.vy)>.05)busy=true;
-   const ex=ax+(d.tx-ax)*d.ext,ey=ay+(d.ty-ay)*d.ext,len=Math.hypot(ex-ax,ey-ay);if(d.ext<.02||len<4)continue;
-   const nx=-(ey-ay)/len,ny=(ex-ax)/len,bow=d.a*len*.32,b1=bow+Math.sin(tt*2.3+d.ph)*len*.08,b2=bow*.7+Math.sin(tt*2.9+d.ph+1.4)*len*.07,
-    c1x=ax+(ex-ax)*.33+nx*b1,c1y=ay+(ey-ay)*.33+ny*b1,c2x=ax+(ex-ax)*.66+nx*b2,c2y=ay+(ey-ay)*.66+ny*b2,m=Math.max(8,len/2.5|0),grow=Math.min(1,.45+d.ext*.8);
-   for(let i=0;i<=m;i++){const u=i/m,iu=1-u,x=iu*iu*iu*ax+3*iu*iu*u*c1x+3*iu*u*u*c2x+u*u*u*ex,y=iu*iu*iu*ay+3*iu*iu*u*c1y+3*iu*u*u*c2y+u*u*u*ey;
-    blob(x,y,(3.2+(d.w-3.2)*Math.pow(iu,1.3)+Math.pow(iu,7)*7)*grow)}
-   blob(ex,ey,5+d.ext*1.5)}
-  vx.fill();
-  if(busy||near)requestAnimationFrame(vFrame);else{vOn=false;prox=0;vx.clearRect(0,0,cr.width,cr.height)}};
-}
+// "See my work" is a living goo that grabs the cursor. It's a big script, so only a mouse gets it, once the page has settled.
+const venom=()=>{if(!mouse||reduce)return;const s=document.createElement('script');s.src='venom.js?v=1';document.head.append(s)};
 
 // ---------- start, once the display face is in ----------
 if(anim&&window.Lenis){lenis=new Lenis({lerp:.11});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
@@ -349,6 +311,7 @@ const go=()=>{document.body.append(lab);
  D.classList.add('ready');
  if(anim)setTimeout(()=>nm.shock(innerWidth*.3),500);
  Net.demo();
+ setTimeout(venom,1200);
  if(location.hash.length>1){const t=$(location.hash);if(t)goTo(t,true)}};
 const face=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 100px Anybody'),document.fonts.load('500 16px "Hanken Grotesk"')]):Promise.resolve();
 Promise.race([face,new Promise(r=>setTimeout(r,3000))]).then(go,go);

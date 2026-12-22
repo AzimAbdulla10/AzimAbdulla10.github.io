@@ -89,8 +89,10 @@ html.anim .hold:not(:last-child)::after{content:"";display:block;height:100svh}
 .cta .btn{z-index:1}
 .hero .cta .line{background:var(--orange)}
 #workbtn::before{display:none}#workbtn:hover{color:var(--light)}#workbtn{color:var(--light)}
-#venom{display:none;position:absolute;left:-170px;top:-170px;width:calc(100% + 340px);height:calc(100% + 340px);pointer-events:none;z-index:0;filter:url(#goo)}
-.has-mouse #venom{display:block}
+/* venom.js draws the button as goo on this canvas; until then, and wherever it can't run, the plain button shows */
+#venom{position:absolute;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}.goo #venom{opacity:1}
+.goo #workbtn{background:none;border-color:transparent;transition:background 0s .4s,border-color 0s .4s}.goo #workbtn:focus-visible{outline-color:var(--ink)}
+.hero.grip,.hero.grip *{cursor:none}
 .hint{margin-top:16px;font-size:15.5px;font-weight:500;min-height:3.1em}
 .hint button{padding:6px 0;margin:-6px 0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
 .name{position:relative;z-index:1;pointer-events:none;font-size:clamp(60px,17vw,250px);contain:layout style}
