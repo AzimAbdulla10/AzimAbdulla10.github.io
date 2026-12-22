@@ -124,8 +124,8 @@ html:not(.anim) .tl .job::before,.tl .job.on::before{border:3px solid var(--aqua
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:border-color .4s}
 .card:hover{border-color:rgba(63,208,201,.45)}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(120% 100% at 15% 0%,rgba(63,208,201,.12),transparent 60%),#0a1313}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.4s var(--ease)}
-.card:hover .thumb svg{transform:scale(1.06)}
+.thumb svg,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card:hover .thumb :is(svg,video){transform:scale(1.06)}
 .cb{display:flex;flex-direction:column;flex:1;padding:clamp(18px,2.2vw,26px)}
 .ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .tag{font:500 11.5px var(--mono);color:var(--lime);border:1px solid rgba(200,245,96,.3);border-radius:999px;padding:3px 10px}
@@ -335,7 +335,7 @@ body.open{overflow:hidden}
 <section class="band" id="projects">
   <div class="wrap head">
     <h2 data-split>Things I've <em>built</em></h2>
-    <p class="lede" data-r>From digital twins and ML to Android and network security</p>
+    <p class="lede" data-r>A Mac app, a digital twin, Android apps, ML and network security</p>
   </div>
   <div class="track" id="grid"></div>
   <div class="hzbar" aria-hidden="true"><i id="hzbar"></i></div>
@@ -479,19 +479,23 @@ const art={
 
 const gh='https://github.com/AzimAbdulla10/';
 const projects=[
- {big:1,art:'hydro',href:'#hydrotwin',tag:'Digital twin · ML · GenAI',t:'HydroTwin AI',k:'93.1% leak localization · R² 0.982 forecast',d:'A digital twin of a city water network. It simulates leaks, pinpoints them from pressure readings alone, forecasts demand, and has an AI copilot explain what is happening to operators, with a rule-based fallback if the API is down. Read the case study below.',c:['Python','FastAPI','WNTR/EPANET','Scikit-learn','React','TypeScript','Gemini API','SQLite']},
+ {big:1,film:'sony',repo:'sony-headphones-macos',tag:'Mac app · Open source',t:'Sony Headphone Control',k:'49 Sony models recognised · Free for macOS 13+',d:'Sony never made a Mac app for its headphones, so I did. Battery, noise control, a drag-to-edit equalizer and device switching, right in the menu bar. It speaks the headphones\' own Bluetooth protocol, asks your model which features it has, and shows only those. Unofficial, and free.',c:['Swift','SwiftUI','IOBluetooth','macOS']},
+ {big:1,film:'hydrotwin',art:'hydro',href:'#hydrotwin',tag:'Digital twin · ML · GenAI',t:'HydroTwin AI',k:'93.1% leak localization · R² 0.982 forecast',d:'A digital twin of a city water network. It simulates leaks, pinpoints them from pressure readings alone, forecasts demand, and has an AI copilot explain what is happening to operators, with a rule-based fallback if the API is down. Read the case study below.',c:['Python','FastAPI','WNTR/EPANET','Scikit-learn','React','TypeScript','Gemini API','SQLite']},
  {art:'attendance',tag:'Workforce analytics · ERPNext',t:'Attendance Analytics System',repo:'wfh-agent',k:'Month-end processing now daily, ~97% faster',d:'Built at Soxo on a live ERPNext HRMS. Biometric punches are paired into sessions by clustered, greedy IN/OUT matching that survives duplicate scans and missed checkouts, then scored for monthly punctuality rankings. A PySide6 tray app covers remote days with a 30-second heartbeat.',c:['Python','Frappe','ERPNext','SQL','PySide6','PyInstaller']},
  {art:'leave',tag:'Full-stack',t:'Role-Based Leave Management',repo:'leave-management-system',k:'3-level approvals · Gemini text-to-SQL',d:'Requests flow from employee to manager to admin. Leave days skip weekends and holidays, and a holiday added later credits days back to approved leave. Monthly accrual with advance leave, Gmail notifications, and a chatbot that answers leave questions by writing its own SQL.',c:['Flask','MySQL','bcrypt','Gmail API','Gemini API','JavaScript']},
  {art:'placement',tag:'Automation · Android',t:'Placement Watch',repo:'shortlist-tracker',k:'Checks every 15 min · read-only Gmail',d:'Shortlist emails from VIT are easy to miss. This Flutter app searches my Gmail in the background for my placement ID, works out the company and stage (test, interview or offer), and notifies me instantly, keeping a searchable history linked to each email.',c:['Flutter','Dart','Gmail API','Google OAuth','WorkManager','SQLite']},
- {art:'spendly',tag:'Android',t:'Spendly',st:'Personal Expense Tracker',repo:'Spendly',k:'No accounts, no cloud · 5 home-screen widgets',d:'An expense tracker that never leaves the phone. It turns bank debit SMS into categorized expenses on the device, learns from corrections, and handles split bills, money owed back and foreign currencies at each day\'s rate. Plus a spending calendar, insights and CSV backup.',c:['Kotlin','Jetpack Compose','Material 3','Room','Glance','GitHub Actions']},
+ {film:'spendly',art:'spendly',tag:'Android',t:'Spendly',st:'Personal Expense Tracker',repo:'Spendly',k:'No accounts, no cloud · 5 home-screen widgets',d:'An expense tracker that never leaves the phone. It turns bank debit SMS into categorized expenses on the device, learns from corrections, and handles split bills, money owed back and foreign currencies at each day\'s rate. Plus a spending calendar, insights and CSV backup.',c:['Kotlin','Jetpack Compose','Material 3','Room','Glance','GitHub Actions']},
  {art:'timbr',tag:'Business app · Flutter',t:'Timbr',st:'Wooden Mill Billing App',repo:'wooden-mill-app',k:'Log-by-log CFT pricing · instant PDF invoices',d:'A billing app for a timber sawmill. Enter each log\'s length and girth and it works out the volume in cubic feet with the quarter-girth formula the trade uses, priced at an editable rate per wood species. Adds cutting charges and discounts, keeps unfinished orders as drafts, and prints PDF invoices. Fully offline.',c:['Flutter','Dart','SQLite','go_router','PDF','Material 3']},
  {art:'nids',tag:'Network security · ML',t:'Live Packet NIDS',repo:'live-packet-nids',k:'99.9% accuracy on CIC-IDS2017 · 1.5 ms per flow',d:'Flags attacks on live traffic in real time. Packets become two-way flows with streaming stats, checked by three engines: signature rules for port scans and SYN floods, a Random Forest, and an Isolation Forest for anomalies. Alerts that agree merge into one incident.',c:['Python','Scapy','Scikit-learn','Streamlit','SQLite']},
  {art:'oct',tag:'Medical imaging · Deep learning',t:'OCT Retinal Disease Prediction',repo:'OCT-Retinal-Disease-Prediction',k:'94.8% accuracy on 10,934 unseen scans',d:'Classifies retinal OCT scans as CNV, DME, drusen or normal. A MobileNetV3-Large model fine-tuned on 76,000 labelled scans powers a Streamlit app that returns the condition, a confidence score and what it means for next steps.',c:['Python','TensorFlow','Keras','MobileNetV3','Streamlit']}
 ];
 $('#grid').innerHTML=projects.map((p,i)=>`<a class="card${p.big?' big':''}" data-r data-cur="view" aria-labelledby="pt${i}"${p.k?` aria-describedby="pk${i}"`:''} href="${p.href||gh+p.repo}"${p.href?'':' target="_blank" rel="noopener"'}>
- <div class="thumb">${svg(art[p.art]())}</div>
+ <div class="thumb">${p.film?`<video src="media/${p.film}.mp4" poster="media/${p.film}.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`:svg(art[p.art]())}</div>
  <div class="cb"><div class="ct"><span class="tag">${esc(p.tag)}</span><span class="go" aria-hidden="true">${p.href?'↓':'→'}</span></div>
  <h3 id="pt${i}">${esc(p.t)}${p.st?` <small>${esc(p.st)}</small>`:''}</h3>${p.k?`<p class="k" id="pk${i}">${esc(p.k)}</p>`:''}<p>${esc(p.d)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></a>`).join('');
+
+// films play only while they're on screen, and stay on their poster with reduced motion
+if(!reduce){const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});$$('.thumb video').forEach(v=>vio.observe(v))}
 
 const sk1=['Python','Java','TypeScript','React','FastAPI','Flask','Scikit-learn','Pandas','NumPy','SQL'];
 const sk2=['ERPNext','Frappe','PySide6','MySQL','MongoDB','SQLite','Git','Linux','Gemini API','WNTR / EPANET','Puppeteer','C'];
@@ -611,8 +615,8 @@ if(!anim){startTyping(.6)}else{
  if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ST.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
 
  // project art opens out of a thin slit as each card arrives; the drawing settles from a slight zoom
- const openArt=t=>G.timeline().to(t,{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'expo.inOut'}).to(t.querySelector('svg'),{scale:1,duration:1.6,ease:'expo.out',clearProps:'transform'},.15);
- const revealArt=slide=>$$('.card .thumb').forEach(t=>{G.set(t,{clipPath:'inset(48% 0% 48% 0%)'});G.set(t.querySelector('svg'),{scale:1.3});
+ const openArt=t=>G.timeline().to(t,{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'expo.inOut'}).to(t.firstElementChild,{scale:1,duration:1.6,ease:'expo.out',clearProps:'transform'},.15);
+ const revealArt=slide=>$$('.card .thumb').forEach(t=>{G.set(t,{clipPath:'inset(48% 0% 48% 0%)'});G.set(t.firstElementChild,{scale:1.3});
   const sideways=slide&&t.closest('.card').offsetLeft>innerWidth*.8;
   ST.create({trigger:t,once:true,onEnter:()=>openArt(t),...(sideways?{containerAnimation:slide,start:'left 92%'}:{start:'top 85%'})})});
  // projects slide sideways on large screens (created first so later triggers account for the pin)
@@ -632,7 +636,7 @@ if(!anim){startTyping(.6)}else{
   G.from(w,{yPercent:118,rotate:5,duration:1.2,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:el,start:'top 88%'}})});
  // everything else fades up in small groups
  G.set('[data-r]',{opacity:0,y:48});
- document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('[data-r],[data-split]');if(r&&+getComputedStyle(r).opacity<1)G.to(r,{opacity:1,y:0,duration:.4,overwrite:true});const th=e.target.closest&&e.target.closest('.card')&&e.target.closest('.card').querySelector('.thumb');if(th)G.set([th,th.querySelector('svg')],{clipPath:'none',scale:1})});
+ document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('[data-r],[data-split]');if(r&&+getComputedStyle(r).opacity<1)G.to(r,{opacity:1,y:0,duration:.4,overwrite:true});const th=e.target.closest&&e.target.closest('.card')&&e.target.closest('.card').querySelector('.thumb');if(th)G.set([th,th.firstElementChild],{clipPath:'none',scale:1})});
  ST.batch('[data-r]',{start:'top 90%',once:true,onEnter:b=>G.to(b,{opacity:1,y:0,duration:1.15,ease:'expo.out',stagger:.09,overwrite:true,onComplete:()=>G.set(b,{clearProps:'transform'})})});
  // case study sentence lights up word by word as you scroll
  $$('[data-fill]').forEach(el=>{const w=splitWords(el);G.fromTo(w,{opacity:.14},{opacity:1,ease:'none',stagger:.08,scrollTrigger:{trigger:el,start:'top 82%',end:'bottom 50%',scrub:true}})});
