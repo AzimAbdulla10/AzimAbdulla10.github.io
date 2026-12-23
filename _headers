@@ -1,7 +1,8 @@
-# Cloudflare: browsers should ask if the page's own code has changed, so nobody gets a mix of old and new
+# Cloudflare: browsers should ask if these have changed, so nobody gets a mix of old and new.
+# "private" is there because the domain's own setting would otherwise make browsers keep them for four hours.
 /js/*
-  Cache-Control: no-cache
+  Cache-Control: private, no-cache
 /engine/*
-  Cache-Control: no-cache
+  Cache-Control: private, no-cache
 /style.css
-  Cache-Control: no-cache
+  Cache-Control: private, no-cache
