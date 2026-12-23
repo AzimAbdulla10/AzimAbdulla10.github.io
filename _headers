@@ -1,0 +1,7 @@
+# Cloudflare: browsers should ask if the page's own code has changed, so nobody gets a mix of old and new
+/js/*
+  Cache-Control: no-cache
+/engine/*
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
