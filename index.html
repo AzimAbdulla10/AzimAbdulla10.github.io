@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>/* the plain page until the scripts run, and again if one never arrives */ { const c = document.documentElement.classList; c.remove('still'); addEventListener('error', e => { if (!c.contains('up') && (e.error || e.target.type === 'module')) c.add('still'); }, true); }</script>
+<script>/* the plain page until the scripts run, and again if one of this site's own never arrives */ { const c = document.documentElement.classList; c.remove('still'); addEventListener('error', e => { const from = e.filename || e.target.src || ''; if (!c.contains('up') && from.startsWith(location.origin) && /\/(js|lib|engine)\//.test(from)) c.add('still'); }, true); }</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Shantell+Sans:wght@500..800&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="modulepreload" href="lib/three.core.js"><link rel="modulepreload" href="lib/three.module.js">
