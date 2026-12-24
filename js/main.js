@@ -36,7 +36,7 @@ const land = () => { if (performance.getEntriesByType('navigation')[0]?.type ===
 function measure() {
   const had = stay, words = $('.words'), tall = Math.max(...sections.map(s => { const k = $$('.words > *', s).filter(e => e.offsetHeight > 1), end = k.at(-1); return end.offsetTop + end.offsetHeight - k[0].offsetTop; }));
   stay = !stacked.matches && !root.classList.contains('still') && (innerHeight - 90) / tall > (had ? .83 : .84); root.classList.toggle('stay', stay); const fit = stay ? Math.min(1, (innerHeight - 90) / tall) : 1; root.style.setProperty('--fit', fit.toFixed(4));
-  const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; marks = sections.map(s => { const b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; }); middle = stacked.matches ? H + (innerHeight - H) * .45 : innerHeight * .5; step = marks[1][0] - marks[0][0];
+  const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; marks = sections.map((s, i) => { const b = s.getBoundingClientRect(); return [b.top + y + (i ? innerHeight * .2 : 0), b.bottom + y, b.top + y]; }); middle = stacked.matches ? H + (innerHeight - H) * .45 : innerHeight * .5; step = marks[1][2] - marks[0][2];      // the jeep stands from marks[i][0] to marks[i][1]. It arrives a little after the top of a stop, while the title comes up
   if (stacked.matches) { box = { x: 0, y: 56, w: W, h: H - 84 }; FADE.value.set(0, 0, .16, 0); } else { side = words.offsetLeft + words.offsetWidth * fit; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0, 0); }
   camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H) && p !== null) lens.draw(scene, camera, look); dirty = 3;
   if (stay !== had) p === null ? land() : hold(); if (p === null) show(Math.round(progress()[0]));
@@ -47,7 +47,7 @@ function progress() {
 }
 /** Goes back to the place of the last picture, after every height on the page has changed. */
 let place = [0, 0, 0, true]; const edge = () => stacked.matches ? H * .96 : 0;      // where a linked stop begins: scroll-padding-top in style.css
-function hold() { const [want, within, y, begun] = place, i = Math.floor(want), f = want - i, [a, b] = marks[i]; scrollTo({ top: y < 2 ? 0 : stay ? (f ? i + PARKED + f * (1 - 2 * PARKED) : i + (within - .5) * 2 * PARKED) * step : begun ? a - edge() : (f ? lerp(b, marks[i + 1][0], f) : lerp(a, b, within)) - middle, behavior: 'instant' }); }
+function hold() { const [want, within, y, begun] = place, i = Math.floor(want), f = want - i, [a, b, top] = marks[i]; scrollTo({ top: y < 2 ? 0 : stay ? (f ? i + PARKED + f * (1 - 2 * PARKED) : i + (within - .5) * 2 * PARKED) * step : begun ? top - edge() : (f ? lerp(b, marks[i + 1][0], f) : lerp(a, b, within)) - middle, behavior: 'instant' }); }
 
 const VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w);
 function aim(p, within) {
@@ -79,7 +79,7 @@ const name = i => { route.forEach((a, k) => k === i ? a.setAttribute('aria-curre
 // ---------- every frame ----------
 let p = null, last = 0, drawn = 0, dirty = 3, time = 0, count = 0; const unseen = [...stops], spot = new T.Vector3(), sway = new Spring(0, 8, 6), lift = new Spring(0, 8, 6);
 function frame(now) {
-  requestAnimationFrame(frame); const still = calm.matches, dt = still ? Math.min(1, (now - drawn) / 1000) : Math.min(.05, (now - last) / 1000); last = now; if (!marks.length || film.open) return; const [want, within] = progress(); place = [want, within, scrollY, stay ? want % 1 === 0 : Math.abs(marks[Math.floor(want)][0] - scrollY - edge()) < 40];
+  requestAnimationFrame(frame); const still = calm.matches, dt = still ? Math.min(1, (now - drawn) / 1000) : Math.min(.05, (now - last) / 1000); last = now; if (!marks.length || film.open) return; const [want, within] = progress(); place = [want, within, scrollY, stay ? want % 1 === 0 : Math.abs(marks[Math.floor(want)][2] - scrollY - edge()) < 40];
   if (p === null || still) { const to = still ? Math.round(want) : want; if (p !== to) dirty = 2; p = to; } else { const gap = want - p; p += Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 6)), dt * 9); if (Math.abs(want - p) < 1e-4) p = want; }
   if (still && !dirty && now - drawn < 800) return; drawn = now; time += dt; if (dirty) dirty--;       // with less motion: only after something changed, plus a slow heartbeat
   // while the page rests, each stop is drawn once behind this one, so that none has to be loaded on arrival
