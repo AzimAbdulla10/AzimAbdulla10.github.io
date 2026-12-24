@@ -102,6 +102,11 @@ function frame(now) {
 new ResizeObserver(measure).observe(document.body); addEventListener('resize', () => { const [, end] = marks[N - 1] || [0, 0]; measure(); if (p !== null && Math.abs(marks[N - 1][1] - end) > 1) hold(); }); addEventListener('scroll', () => { dirty = Math.max(dirty, 1); if (p === null) show(Math.round(progress()[0])); }, { passive: true }); stacked.addEventListener('change', measure);
 // the Tab key brings a stop's words along. A window that is looked at again gives the same control its focus once more: that moves nothing
 let held = null; addEventListener('focusin', e => { const s = stay && e.target !== held && e.target.closest('[data-stop]'); held = e.target; if (s && !s.classList.contains('on')) s.scrollIntoView(); }); $('main').addEventListener('transitionend', e => { if (e.target.matches('.words')) e.target.parentNode.classList.remove('off'); });
+// one press of Page Down, Page Up or Space is one stop: the browser's own jump is a little longer than a step, so it left some out
+let aimed = 0, pressed = -1e4; addEventListener('keydown', e => {
+  const way = e.key === 'PageDown' || e.key === ' ' && !e.shiftKey ? 1 : e.key === 'PageUp' || e.key === ' ' ? -1 : 0; if (!way || !stay || film.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(e.key === ' ' ? 'button, input, select, textarea' : 'input:not([type=radio]), select, textarea')) return;
+  e.preventDefault(); const now = performance.now(); if (e.repeat && now - pressed < 350) return; aimed = clamp((now - pressed < 900 ? aimed : nearest(scrollY / step)) + way, 0, N - 1); pressed = now; scrollTo({ top: aimed * step });
+});
 for (const e of ['input', 'click', 'submit']) addEventListener(e, () => { dirty = Math.max(dirty, 4); });
 // a phone short of memory can drop the model and give it back later: until then the page is plain, at the same stop
 const plain = on => { const s = sections[Math.max(0, here)]; root.classList.toggle('still', on); pointer.seen = false; measure(); s.scrollIntoView({ behavior: 'instant' }); };
