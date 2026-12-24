@@ -52,7 +52,7 @@
 
 <section id="hydrotwin" data-stop="water"><div class="words">
   <h2>HydroTwin AI</h2><p class="what">A digital twin of a water network</p>
-  <p>It's a computer copy of the network that finds leaks, predicts how much water people will need and tells the operators what to do. In simulation it caught 96% of burst pipes. I built it with two teammates at VIT.</p>
+  <p>I engineered this end to end, coupling EPANET hydraulic simulation with machine learning. A Random Forest detects 96% of simulated pipe bursts and localizes them, gradient boosting forecasts demand, and a Gemini copilot turns live telemetry into operator actions.</p>
   <p class="stack">Python, FastAPI, EPANET, Scikit-learn, React, TypeScript and Gemini API</p>
   <p class="links"><a href="https://github.com/AzimAbdulla10/digital-twin-wdn-genai"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button data-film="hydrotwin" data-title="HydroTwin AI, the launch film">Watch the film</button><button data-title="HydroTwin AI" data-shots='[["hydro-network","The water network on the real dashboard",802,438]]'>Dashboard</button></p>
   <div class="rig"><fieldset class="pick"><legend>Break a pipe at number</legend><div id="w-at"></div></fieldset>
