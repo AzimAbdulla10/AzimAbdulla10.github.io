@@ -21,7 +21,7 @@ export default function kites(s) {
   function choose(n) {
     if (n === picked) return; picked = n; const to = SKILLS[n].split(' '); ends = to.map(p => pegs.indexOf(p)).filter(i => i >= 0); down = 0; landed = false; note.say(n);
     names.forEach((k, i) => { near[i].to = k === n ? 1 : 0; dye(sails, i, k === n ? YELLOW : '#757c8a'); }); pegs.forEach((_, i) => dye(tops, i, WHITE)); list.querySelector(`[value="${n}"]`).checked = true;
-    say.textContent = `I used ${n} in `; to.forEach((p, i) => { const a = document.createElement('a'); a.href = '#' + PEGS[p][1]; a.textContent = PEGS[p][0]; say.append(i ? i === to.length - 1 ? ' and ' : ', ' : '', a); }); say.append('.');
+    say.textContent = `I used ${/API$/.test(n) ? 'the ' : ''}${n} in `; to.forEach((p, i) => { const a = document.createElement('a'); a.href = '#' + PEGS[p][1]; a.textContent = PEGS[p][0]; say.append(i ? i === to.length - 1 ? ' and ' : ', ' : '', a); }); say.append('.');
   }
   choose('Python');
   return {
