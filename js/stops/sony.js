@@ -43,6 +43,7 @@ export default function sony(s) {
   return {
     sun: [-70, 38], pool: 40, park: 6.6, view: { x: .8, y: 3, z: -3.4, yaw: -13, pitch: 27, w: 32.5, h: 20 },
     leave() { if (ears.on) music(false); },
+    busy: () => ears.on,
     step(dt, t) {
       if (calm.matches) t = 4; const heard = ears.levels(29), some = noise.step(dt), lit = front.step(dt);
       ORDER.forEach((band, i) => { high[i].to = vals[band] * .09 + (ears.on ? .7 + heard[[0, 9, 14, 19, 24, 28][i]] * (calm.matches ? 0 : 1.6 + i * .25) : 0); high[i].step(dt); });
