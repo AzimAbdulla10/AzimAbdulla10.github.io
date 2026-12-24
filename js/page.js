@@ -23,4 +23,4 @@ document.addEventListener('click', e => {
   const r = film.getBoundingClientRect(); if (e.target === film && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) film.close();
   if (stop) old ? menu.classList.remove('open') : menu.matches(':popover-open') && menu.hidePopover();
 });
-film.addEventListener('close', () => { $('video', hole)?.pause(); hole.replaceChildren(); });
+film.addEventListener('close', () => { $('video', hole)?.pause(); hole.replaceChildren(); }); addEventListener('popstate', () => film.close());
