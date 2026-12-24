@@ -2,7 +2,7 @@
 import { T, kit, board, WHITE, GREY, INK, YELLOW, FONT } from '../kit.js';
 import { clamp, Spring, calm } from '../base.js';
 
-const JOBS = [{ at: ['Soxo'], when: 'May to June 2026', built: ['Attendance', 'Check-ins', 'Reports', 'Dashboards'] }, { at: ['Alpha', 'Data'], when: 'May to June 2025', built: ['Web app', 'Sign-in', 'Approvals', 'Form checks'] }];
+const JOBS = [{ at: ['Soxo'], when: 'May to June 2026', built: ['Attendance', 'Check-ins', 'Reports', 'Dashboards'] }, { at: ['Alpha', 'Data'], when: 'May to June 2025', built: ['Leave system', 'Approvals', 'Gmail API', 'AI chatbot'] }];
 const W = 6.2, H = 8.7, Y = 13.4, Z = -5, HANG = 2.35, MOST = .2, UP = Math.PI / 2;
 const round = (w, h, r, y = 0) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([a, b], q) => Array.from({ length: 11 }, (_, i) => { const t = (q + i / 10) * UP; return [a * (w / 2 - r) + Math.cos(t) * r, y + b * (h / 2 - r) + Math.sin(t) * r]; }));
 
