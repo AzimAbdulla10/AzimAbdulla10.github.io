@@ -9,12 +9,13 @@ addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); 
 $$('.slide').forEach(l => { const i = $('input', l), o = $('output', l); if (!o) return; const tell = () => i.setAttribute('aria-valuetext', o.textContent); o.setAttribute('aria-live', 'off'); new MutationObserver(tell).observe(o, { childList: true }); tell(); });
 export const setSlide = (i, v) => { i.value = v; fill(i); };
 
+const menu = $('#route'), old = !menu.hidePopover; if (old) $('#where').addEventListener('click', () => menu.classList.toggle('open'));      // Safari 16 has no popover yet
 const film = $('#film'), hole = $('div', film), show = (title, ...nodes) => { $('#film-t').textContent = title; hole.replaceChildren(...nodes); film.showModal(); hole.scrollLeft = nodes[1] ? 0 : (hole.scrollWidth - hole.clientWidth) / 2; };
 document.addEventListener('click', e => {
   const reel = e.target.closest('[data-film]'), look = e.target.closest('[data-shots]'), stop = e.target.closest('#route a');
   if (reel) { const v = document.createElement('video'); Object.assign(v, { controls: true, playsInline: true, poster: `media/${reel.dataset.film}.webp`, src: `media/${reel.dataset.film}.mp4` }); show(reel.dataset.title, v); v.play().catch(() => {}); }
   if (look) show(look.dataset.title, ...JSON.parse(look.dataset.shots).map(([src, alt, w, h]) => Object.assign(new Image(w, h), { src: `media/${src}.webp`, alt, className: w > h * 1.5 ? 'wide' : '' })));
   const r = film.getBoundingClientRect(); if (e.target === film && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) film.close();
-  if (stop && $('#route').matches(':popover-open')) $('#route').hidePopover();
+  if (stop) old ? menu.classList.remove('open') : menu.matches(':popover-open') && menu.hidePopover();
 });
 film.addEventListener('close', () => { $('video', hole)?.pause(); hole.replaceChildren(); });
