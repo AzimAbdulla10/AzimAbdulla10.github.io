@@ -66,7 +66,7 @@ dialog { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px)
 /* ---------- smaller screens: the model stays on top, the words pass below ---------- */
 @media (max-width: 1240px) { .out span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 1400px) { #bar nav:hover #route a:not(:hover) span, #bar nav:focus-within #route a:not(:focus) span { opacity: 0; } }      /* no room for all the names: only the one you point at */
-@media (max-width: 1100px) { .words { width: 340px; margin-left: max(28px, env(safe-area-inset-left, 0px)); } #bar { padding-inline: max(28px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-right, 0px)); gap: 28px; } }
+@media (max-width: 1100px) { #k-say { min-height: 6.2em; } .words { width: 340px; margin-left: max(28px, env(safe-area-inset-left, 0px)); } #bar { padding-inline: max(28px, env(safe-area-inset-left, 0px)) max(28px, env(safe-area-inset-right, 0px)); gap: 28px; } }
 @media (max-width: 900px) and (max-aspect-ratio: 1/1), (max-width: 620px) {
   #model { bottom: auto; height: 50svh; z-index: 1; } #tags { bottom: auto; height: 50svh; z-index: 2; } .tag { font-size: .8125rem; }
   #bar { height: 56px; padding: 0 20px; gap: 0; justify-content: space-between; } #bar::before { content: none; } .me { display: none; } #where { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; height: 100%; padding: 0; border: 0; background: none; font-size: 1.0625rem; font-weight: 600; cursor: pointer; } #where::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; margin-top: -6px; } .out { order: 3; gap: 4px; margin-right: -13px; } .out a { padding: 13px; }
