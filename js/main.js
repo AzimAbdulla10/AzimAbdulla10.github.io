@@ -28,16 +28,16 @@ const stops = sections.map((node, i) => {
 });
 
 // ---------- where the page is, as a number: 2.5 is half way from stop 2 to stop 3 ----------
-// Beside the model the words stay in their place and only change (.stay in style.css). The page then has one short step from stop to stop, with the jeep parked at either end of it. On a phone or in a very low window the words scroll past, as on any page.
+// Beside the model the words stay in their place and only change (.stay in style.css). The page then has one short step from stop to stop, with the jeep parked at either end of it. In a low window they shrink a little for that, by a sixth at most. On a phone or in a lower window they scroll past, as on any page.
 const PARKED = .16; let marks = [], W = 0, H = 0, box = { x: 0, y: 0, w: 1, h: 1 }, middle = 0, side = 0, step = 1, stay = false;
 const show = i => sections.forEach((s, k) => { s.classList.toggle('off', k !== i && s.classList.contains('on')); s.classList.toggle('on', k === i); });
 /** The jump to a linked stop, on a first visit only: a page that is loaded again goes back to where it was by itself. */
 const land = () => { if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
 function measure() {
   const had = stay, words = $('.words'), tall = Math.max(...sections.map(s => { const k = $$('.words > *', s).filter(e => e.offsetHeight > 1), end = k.at(-1); return end.offsetTop + end.offsetHeight - k[0].offsetTop; }));
-  stay = !stacked.matches && !root.classList.contains('still') && tall < innerHeight - (had ? 88 : 90); root.classList.toggle('stay', stay);
+  stay = !stacked.matches && !root.classList.contains('still') && (innerHeight - 90) / tall > (had ? .83 : .84); root.classList.toggle('stay', stay); const fit = stay ? Math.min(1, (innerHeight - 90) / tall) : 1; root.style.setProperty('--fit', fit.toFixed(4));
   const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; marks = sections.map(s => { const b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; }); middle = stacked.matches ? H + (innerHeight - H) * .45 : innerHeight * .5; step = marks[1][0] - marks[0][0];
-  if (stacked.matches) { box = { x: 0, y: 56, w: W, h: H - 84 }; FADE.value.set(0, 0, .16, 0); } else { side = words.offsetLeft + words.offsetWidth; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0, 0); }
+  if (stacked.matches) { box = { x: 0, y: 56, w: W, h: H - 84 }; FADE.value.set(0, 0, .16, 0); } else { side = words.offsetLeft + words.offsetWidth * fit; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0, 0); }
   camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H) && p !== null) lens.draw(scene, camera, look); dirty = 3;
   if (stay !== had) p === null ? land() : hold(); if (p === null) show(Math.round(progress()[0]));
 }
