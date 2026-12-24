@@ -45,7 +45,7 @@ export default function office(s) {
     [...team.slice(1), me].forEach((p, i) => { n = Math.min(8, i * 2); for (let j = 0; j < (p === me ? 60 : 4); j += 2) { const a = p.day[j], b = Math.min(hour, p.day[j + 1] ?? 20), on = a < hour; put(bars, n++, on && { x: hourX(a), z: rowZ((i + 1) % 5), s: [hourX(b) - hourX(a), 1, 1] }); if (on && p === me) worked += b - a; } });
     const so = worked ? words(Math.floor(worked * 4) / 4) : ''; if (so !== total) { total = so; sum.redraw(); }
     for (const p of team) { const inside = p.day.filter(h => h <= hour).length % 2 === 1; if (inside === p.in) continue; p.in = inside; p.walk.to = +inside; }
-    const last = me.day.filter(h => h <= hour).at(-1), say = me.in ? `You came in at ${clockface(last)}.` : last ? `You left at ${clockface(last)}.` : 'You are not in yet.'; if (say !== said) { q('#p-say').textContent = said = say; q('#p-punch').textContent = me.in ? 'Punch out' : 'Punch in'; }
+    const last = me.day.filter(h => h <= hour).at(-1), say = me.in ? `You came in at ${clockface(last)}.` : last ? `You left at ${clockface(last)}${total && ` after ${total}`}.` : 'You are not in yet.'; if (say !== said) { q('#p-say').textContent = said = say; q('#p-punch').textContent = me.in ? 'Punch out' : 'Punch in'; }
   }
   show(); team.forEach(p => { p.walk.v = p.walk.to; }); shown = null;
   return {

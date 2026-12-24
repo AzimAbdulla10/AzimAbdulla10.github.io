@@ -86,7 +86,7 @@
   <p>I built a native Android app that logs expenses automatically, with no manual entry. An on-device parser reads each bank SMS and categorizes the expense, and nothing leaves the phone. It also handles multiple currencies, split bills, spending trends and home screen widgets.</p>
   <p class="stack">Kotlin, Jetpack Compose, Room and Glance</p>
   <p class="links"><a href="https://github.com/AzimAbdulla10/Spendly/releases/latest">Get it for Android</a><a href="https://github.com/AzimAbdulla10/Spendly"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button data-film="spendly" data-title="Spendly, the film">Watch the film</button><button data-title="Spendly" data-shots='[["spendly-home","Spendly&#39;s home screen",480,1068],["spendly-insights-weekly","Weekly insights",480,1068],["spendly-calendar","The spending calendar",480,1068],["spendly-activity","The activity list",480,1068],["spendly-widgets","Home-screen widgets",560,625]]'>See the screens</button></p>
-  <div class="rig"><p class="write">A message from the bank<span class="note" id="s-text"></span></p>
+  <div class="rig"><p class="write">A message from the bank<span class="note" id="s-text" aria-live="polite"></span></p>
     <p class="row"><button class="do" id="s-send">Sort it</button><button class="do plain" id="s-next">Another message</button></p><p class="say" id="s-say" aria-live="polite"></p>
     <label class="list" id="s-move" hidden>Move it to<select id="s-cat"></select></label></div>
 </div></section>

@@ -20,7 +20,7 @@ export default function light(s) {
 
   const q = s.$, text = q('#c-text'), say = q('#c-say'), copy = q('#c-copy');
   q('#c-form').addEventListener('submit', e => { e.preventDefault(); sail = 0; say.textContent = 'Your mail app should open now. If it doesn\'t, my address is below.'; setTimeout(() => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Hello from your website')}&body=${encodeURIComponent(text.value)}`; }, calm.matches ? 0 : 900); });
-  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(MAIL); copy.textContent = 'Copied'; } catch { say.textContent = MAIL; } setTimeout(() => { copy.textContent = 'Copy my email address'; }, 2200); });
+  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(MAIL); copy.textContent = 'Copied'; say.textContent = 'My email address is copied.'; } catch { say.textContent = MAIL; } setTimeout(() => { copy.textContent = 'Copy my email address'; }, 2200); });
   const lamp = new T.Vector3(x, TOP, z), to = new T.Vector3(-6.4, 0, -2.6), spot = to.clone(), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(); let glow = 0, held = 0;
   const hold = () => { held = 5; }; s.pick({ size: [90, .1, 60], at: [0, -.1, -20] }, { down: hold, drag: hold, plain: true }); s.pick({ size: [4, 3, 3], at: [REST[0], 1, REST[2]] }, { click: () => text.focus() });
   return {
