@@ -38,7 +38,7 @@ export default function harbour(s) {
   ask.addEventListener('click', fire); s.pick({ size: [29, .6, 19], at: [0, .3, -9] }, { click: fire }); s.pick({ size: [3, 8.6, 3], at: [TOWER[0], 4.3, TOWER[1]] }, { click: fire });
   [1, 6, 8].forEach((berth, i) => send({ berth, stay: 1 + i * 1.4, wait: -5 - i * .8 }));
   return {
-    sun: [-70, 34], pool: 46, park: 8, view: { x: .9, y: 3.4, z: -6.4, yaw: -13, pitch: 31, w: 33.5, h: 22 },
+    sun: [-70, 34], pool: 46, park: 8, view: { x: .9, y: 2.8, z: -6.4, yaw: -13, pitch: 31, w: 33.5, h: 22 },
     step(dt) {
       const still = calm.matches; if (!still && (gap -= dt) < 0) { gap = 1.7; const open = PORTS.map((_, i) => i).filter(i => i < 9 && !boats.some(b => b && (b.berth === i || b.out && b.berth === i - 1)) && !(job?.flood && i < 7)); if (open.length && boats.filter(b => b && !b.job).length < 6) send({ berth: open[Math.floor(any(0, open.length))], stay: any(1.5, 3.5) }); }
       boats.forEach((b, i) => {

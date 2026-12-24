@@ -34,7 +34,7 @@ export default function leave(s) {
   for (let n = 1; n < 32; n++) s.pick({ size: [3.2, 1.2, 3.5], at: [X(n), .6, Z(n) + .3] }, { click: () => { const one = first; first = one ? 0 : n; one ? choose(Math.min(one, n), Math.max(one, n)) : choose(n, n, `From ${n} December. Now tap the last day.`); } });
   choose(14, 18, START);
   return {
-    sun: [-66, 42], pool: 46, park: -9.2, view: { x: 1, y: 1, z: -4.4, yaw: 4, pitch: 37, w: 34.5, h: 22 },
+    sun: [-66, 42], pool: 46, park: -9.2, view: { x: 1, y: .4, z: -4.4, yaw: 4, pitch: 37, w: 34.5, h: 22 },
     step(dt) {
       clock += dt; const way = stage === 1 ? path : second, long = stage === 1 ? Math.max(1.6, path.getLength() / 9) : 1.3, u = stage > 2 ? 1 : ease(clamp((clock - (stage === 2 ? .8 : 0)) / long));
       ball.visible = stage > 0; if (stage) { way.getPointAt(u, P); ball.position.copy(P); ball.scale.setScalar(stage === 1 ? clamp(clock * 4) : 1); } if (stage && stage < 3 && u === 1) reach(stage + 1);

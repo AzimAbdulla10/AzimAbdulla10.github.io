@@ -56,7 +56,7 @@ export default function eye(s) {
   function wake() { tried = true; worker = new Worker(new URL('../eye-worker.js', import.meta.url), { type: 'module' }); worker.onmessage = hear; worker.onerror = () => { worker = null; busy = again = false; q('#e-say').textContent = 'The scan did not load. Pick an eye to try again.'; }; ask(); }
   choose('Vessels (CNV)');
   return {
-    sun: [46, 42], pool: 44, park: -7.5, view: { x: -1.7, y: 2.7, z: -2.5, yaw: 4, pitch: 26, w: 27, h: 17.5 },
+    sun: [46, 42], pool: 44, park: -7.5, view: { x: -1.7, y: 1.9, z: -2.5, yaw: 4, pitch: 26, w: 27, h: 17.5 },
     enter() { if (!worker) wake(); },
     step(dt, t) {
       const at = u.uAt, p = s.pointer, reading = at.value < 1; if (reading && (at.value = calm.matches ? 1 : Math.min(1, at.value + dt / 1.5)) === 1) answer();

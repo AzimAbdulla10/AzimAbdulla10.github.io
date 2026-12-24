@@ -38,7 +38,7 @@ export default function market(s) {
   const show = i => { at = i; dim.v = dim.to = drawn = 0; ready.to = 1; q('#s-text').textContent = MESSAGES[at][0]; glass.redraw(); };
   q('#s-send').addEventListener('click', send); q('#s-next').addEventListener('click', () => { if (fly) land(); rest(''); show((at + 1) % MESSAGES.length); }); pick.addEventListener('change', () => move(pick.value)); show(0); stack();
   return {
-    sun: [-36, 43], pool: 42, park: -10.5, view: { x: 1, y: 1.4, z: -4.4, yaw: -10, pitch: 31, w: 34, h: 21 },
+    sun: [-36, 43], pool: 42, park: -10.5, view: { x: 1, y: .3, z: -4.4, yaw: -10, pitch: 31, w: 34, h: 21 },
     leave() { if (fly) land(); },
     step(dt) {
       for (const m of trays) m.userData.off = !last;

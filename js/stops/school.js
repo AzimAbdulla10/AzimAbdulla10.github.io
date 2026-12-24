@@ -26,7 +26,7 @@ export default function school(s) {
 
   const lamp = Object.assign(new T.Vector3(-.75, .5, .35).normalize(), { on: 1 }), to = new T.Vector3();
   return {
-    sun: [-65, 30], pool: 44, park: -8, view: { x: 0, y: 2.6, z: -2.6, yaw: -12, pitch: 23, w: 26, h: 16 }, lamp,
+    sun: [-65, 30], pool: 44, park: -8, view: { x: 0, y: 1.4, z: -2.6, yaw: -12, pitch: 23, w: 26, h: 17 }, lamp,
     step(dt, t) {
       marks.forEach(({ m, up }, i) => { up.to = i === shown && marks[1 - i].up.v < .04 ? 1 : 0; const u = up.step(dt); m.position.y = (u - 1) * TALL; m.visible = u > .01; });
       const first = marks[0].up.v; discs.forEach(({ g, face, turn, hit }) => { const a = turn.step(dt), left = Math.min(1, (turn.to - a) / TURN); g.rotation.set(-.2 * Math.sin(left * Math.PI), face + a, 0, 'YXZ'); g.position.y = (first - 1) * 3; g.visible = first > .01; hit.userData.off = !g.visible; });

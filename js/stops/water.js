@@ -41,7 +41,7 @@ export default function water(s) {
   }
   setSize(0); solve();
   return {
-    sun: [-75, 34], pool: 44, park: -15.4, view: { x: -2.6, y: 1.6, z: -3.4, yaw: -15, pitch: 31, w: 37, h: 21 },
+    sun: [-75, 34], pool: 44, park: -15.4, view: { x: -2.6, y: .4, z: -3.4, yaw: -15, pitch: 31, w: 37, h: 24 },
     leave() { setRun(false); },
     step(dt, t) {
       if (run && (hour += dt * 2.2) >= 24) { hour = 23.99; setRun(false); }
