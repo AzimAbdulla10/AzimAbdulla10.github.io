@@ -99,7 +99,8 @@ function frame(now) {
   pin.style.setProperty('--p', p / (N - 1)); if (lens) { if (!still && time > 2 && document.hasFocus()) lens.watch(dt); lens.draw(scene, camera, look); }
 }
 new ResizeObserver(measure).observe(document.body); addEventListener('resize', () => { const [, end] = marks[N - 1] || [0, 0]; measure(); if (p !== null && Math.abs(marks[N - 1][1] - end) > 1) hold(); }); addEventListener('scroll', () => { dirty = Math.max(dirty, 1); if (p === null) show(Math.round(progress()[0])); }, { passive: true }); stacked.addEventListener('change', measure);
-addEventListener('focusin', e => { const s = stay && e.target.closest('[data-stop]'); if (s && !s.classList.contains('on')) s.scrollIntoView(); }); $('main').addEventListener('transitionend', e => { if (e.target.matches('.words')) e.target.parentNode.classList.remove('off'); });
+// the Tab key brings a stop's words along. A window that is looked at again gives the same control its focus once more: that moves nothing
+let held = null; addEventListener('focusin', e => { const s = stay && e.target !== held && e.target.closest('[data-stop]'); held = e.target; if (s && !s.classList.contains('on')) s.scrollIntoView(); }); $('main').addEventListener('transitionend', e => { if (e.target.matches('.words')) e.target.parentNode.classList.remove('off'); });
 for (const e of ['input', 'click', 'submit']) addEventListener(e, () => { dirty = Math.max(dirty, 4); });
 // a phone short of memory can drop the model and give it back later: until then the page is plain, at the same stop
 const plain = on => { const s = sections[Math.max(0, here)]; root.classList.toggle('still', on); pointer.seen = false; measure(); s.scrollIntoView({ behavior: 'instant' }); };
