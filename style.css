@@ -9,7 +9,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625r
 h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; border: 0; font: inherit; } ol, ul { list-style: none; } img, svg, canvas { display: block; }
 button, input, select, textarea { font: inherit; color: inherit; } a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; } :is(a, button, input, select, textarea) { scroll-margin-top: 84px; }
-.vh, .defs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vh, .defs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .whole { white-space: nowrap; }
 .skip { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 11px 16px; background: var(--ink); color: var(--paper); transform: translateY(calc(-100% - 10px)); } .skip:focus { transform: none; }
 
 /* ---------- the model, and the few words that hang over it ---------- */
