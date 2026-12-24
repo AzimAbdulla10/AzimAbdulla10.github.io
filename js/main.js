@@ -2,7 +2,7 @@
 import { T } from './kit.js';
 import { Lens, FADE, U } from './light.js';
 import { $, $$, clamp, lerp, ease, calm, stacked, Spring, el } from './base.js';
-import { GAP, stopX, road, ground, lamps, islands, light, jeep } from './world.js';
+import { GAP, BEND, stopX, road, ground, lamps, islands, light, jeep } from './world.js';
 import { STOPS } from './stops.js';
 import './page.js';
 
@@ -59,7 +59,7 @@ function aim(p, within) {
 
 // ---------- the jeep ----------
 const ride = jeep(); scene.add(ride.group); let faced = 1, was = null, gone = 0; const turn = new Spring(0, 60, 12);
-function drive(p, dt) { const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), x = lerp(stopX(i) + stops[i].park, stopX(j) + stops[j].park, ease(p - i)), v = was === null ? 0 : x - was; was = x; gone = v * gone < 0 ? v : gone + v; if (Math.abs(gone) > 2) faced = Math.sign(gone); turn.to = faced > 0 ? 0 : Math.PI; const g = ride.group; g.position.set(x, -.16, road(x) - 1.35); g.rotation.y = turn.step(dt) - .025 * Math.cos(x * .019 + .6); ride.wheels.forEach(w => { w.rotation.z -= Math.abs(v) / .57; }); const c = Math.cos(g.rotation.y), d = Math.sin(g.rotation.y); U.uHeadAt.value.set(g.position.x + c * 2.1, 1.1, g.position.z - d * 2.1); U.uHeadTo.value.set(c, -.13, -d).normalize(); }
+function drive(p, dt) { const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), x = lerp(stopX(i) + stops[i].park, stopX(j) + stops[j].park, ease(p - i)), v = was === null ? 0 : x - was; was = x; gone = v * gone < 0 ? v : gone + v; if (Math.abs(gone) > 2) faced = Math.sign(gone); turn.to = faced > 0 ? 0 : Math.PI; const g = ride.group; g.position.set(x, -.16, road(x) - 1.35); g.rotation.y = turn.step(dt) - 1.3 * BEND * Math.cos(x * BEND + .6); ride.wheels.forEach(w => { w.rotation.z -= Math.abs(v) / .57; }); const c = Math.cos(g.rotation.y), d = Math.sin(g.rotation.y); U.uHeadAt.value.set(g.position.x + c * 2.1, 1.1, g.position.z - d * 2.1); U.uHeadTo.value.set(c, -.13, -d).normalize(); }
 
 // ---------- pointing at things ----------
 const at = new T.Vector2(); let over = null, grip = null;
