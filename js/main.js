@@ -111,7 +111,7 @@ for (const e of ['input', 'click', 'submit']) addEventListener(e, () => { dirty 
 // a phone short of memory can drop the model and give it back later: until then the page is plain, at the same stop
 const plain = on => { const s = sections[Math.max(0, here)]; root.classList.toggle('still', on); pointer.seen = false; measure(); s.scrollIntoView({ behavior: 'instant' }); };
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); plain(true); }); canvas.addEventListener('webglcontextrestored', () => plain(false));
-measure(); document.fonts.ready.then(measure); (lens ? lens.warm(scene, camera) : Promise.resolve()).then(() => requestAnimationFrame(now => { measure(); last = now; frame(now); canvas.classList.add('on'); }));
+measure(); document.fonts.ready.then(measure); document.fonts.addEventListener('loadingdone', measure); (lens ? lens.warm(scene, camera) : Promise.resolve()).then(() => requestAnimationFrame(now => { measure(); last = now; frame(now); canvas.classList.add('on'); }));
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('up')));      // from the second frame on: things may fade now, and a lost script no longer brings the plain page
 addEventListener('load', () => { if (scrollY < 2) land(); });      // Safari can lose the jump to a linked stop on a first visit
 export { stops, scene, camera, lens };
