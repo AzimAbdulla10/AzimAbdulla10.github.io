@@ -32,15 +32,16 @@ const stops = sections.map((node, i) => {
 const PARKED = .16; let marks = [], W = 0, H = 0, box = { x: 0, y: 0, w: 1, h: 1 }, middle = 0, side = 0, step = 1, stay = false, fresh = true;
 const show = i => sections.forEach((s, k) => { s.classList.toggle('off', !calm.matches && k !== i && s.classList.contains('on')); s.classList.toggle('on', k === i); });
 /** The jump to a linked stop, on a first visit only: a page that is loaded again goes back to where it was by itself. */
-const land = () => { if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
+const newcomer = performance.getEntriesByType('navigation')[0]?.type === 'navigate', land = () => { if (newcomer) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
 function measure() {
+  const seen = p === null && newcomer && scrollY > 2 && sections.find(s => s.getBoundingClientRect().bottom > innerHeight / 2);      // on a slow line someone may have scrolled already, in the longer page without this script
   const had = stay, words = $('.words'), tall = Math.max(...sections.map(s => { const k = $$('.words > *', s).filter(e => e.offsetHeight > 1), end = k.at(-1); return end.offsetTop + end.offsetHeight - k[0].offsetTop; }));
   stay = !stacked.matches && !root.classList.contains('still') && (innerHeight - 90) / tall > (had ? .83 : .84); root.classList.toggle('stay', stay); const fit = stay ? Math.min(1, (innerHeight - 90) / tall) : 1; root.style.setProperty('--fit', fit.toFixed(4));
   const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; const high = stacked.matches && H ? H * 2 : innerHeight;      // on a phone the model takes half of the smallest window, so this stays the same when the address bar comes and goes
   marks = sections.map((s, i) => { const b = s.getBoundingClientRect(); return [b.top + y + (i ? high * .2 : 0), b.bottom + y, b.top + y]; }); middle = stacked.matches ? H + (high - H) * .45 : high * .5; step = marks[1][2] - marks[0][2];      // the jeep stands from marks[i][0] to marks[i][1]. It arrives a little after the top of a stop, while the title comes up
   if (stacked.matches) { box = { x: 0, y: 56, w: W, h: Math.max(H * .7, H - 84) }; FADE.value.set(0, 0, .16, 0); } else { side = words.offsetLeft + words.offsetWidth * fit; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0, 0); }
   camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H)) { fresh = true; if (p !== null) lens.draw(scene, camera, look); } dirty = 3;
-  if (stay !== had) p === null ? land() : hold(); if (p === null) show(Math.round(progress()[0]));
+  if (stay !== had) p !== null ? hold() : seen ? seen.scrollIntoView({ behavior: 'instant' }) : land(); if (p === null) show(Math.round(progress()[0]));
 }
 function progress() {
   if (stay) { const x = clamp(scrollY / step, 0, N - 1), i = Math.min(N - 2, Math.floor(x)), f = x - i, g = clamp((f - PARKED) / (1 - 2 * PARKED)); return [i + g, f < PARKED ? .5 + f / PARKED / 2 : f > 1 - PARKED ? .5 - (1 - f) / PARKED / 2 : 1 - g]; }
