@@ -32,7 +32,7 @@ export default function harbour(s) {
   /** Where a boat is, u of the way in from the sea: through the gap first, then to its berth. No two ways in cross, and on its way out it keeps to the right of them. */
   const spot = (b, u) => { const z = lerp(FAR, b.z, u), a = ease(clamp((z + 17.8) / (b.z + 15.5))); return [lerp(b.lane, b.x, a) + (b.out && !b.job ? lerp(.65, 1.4, a) * ease(clamp((1 - u) * 8)) : 0), z]; };
   function fire() {
-    if (job && !job.seen) return; ask.disabled = true; away(); const [list, need, name, words] = VISIT[q('[name="n-kind"]:checked').value]; job = { need, name, words, flood: list === VISIT.flood[0], got: 0, seen: 0 };
+    if (job && !job.seen) return; ask.setAttribute('aria-disabled', true); away(); const [list, need, name, words] = VISIT[q('[name="n-kind"]:checked').value]; job = { need, name, words, flood: list === VISIT.flood[0], got: 0, seen: 0 };
     const rank = PORTS.map((_, i) => at(i).length), clear = job.flood ? Math.max(0, ...boats.map(b => b?.out && !b.job ? 2 - b.t : 0)) : 0; list().forEach(o => send({ ...o, wait: (o.wait || 0) + clear, job }, DOCK - (rank[o.berth] + (o.row || 0)) * ROW - (o.odd ? .1 : 0))); say.textContent = `${name} is on its way.`;
   }
   ask.addEventListener('click', fire); s.pick({ size: [29, .6, 19], at: [0, .3, -9] }, { click: fire }); s.pick({ size: [3, 8.6, 3], at: [TOWER[0], 4.3, TOWER[1]] }, { click: fire });
@@ -48,7 +48,7 @@ export default function harbour(s) {
         const u = far(b), [x, z] = spot(b, u), [x2, z2] = spot(b, u + .01), turn = b.out && !b.job ? -Math.PI * ease(clamp((b.t / OUT - .16) * 3)) : 0; b.px = x; b.pz = z;
         put(b.odd ? drums : hulls, b.odd ? b.k : i, { x, y: lerp(-.72, .03, clamp((z + 33) / 6)) - (b.out && b.job ? ease(clamp(b.t / DOWN)) * 1.1 : 0), z, ry: Math.atan2(x2 - x, z2 - z) + turn, s: clamp(u * 9) });
       });
-      if (job && !job.seen && job.got >= job.need) { job.seen = 3; ask.disabled = false; note.say(job.words); say.textContent = `${job.name}, and the alarm went off.`; boats.forEach((b, i) => { if (b?.job === job) tint(b, i, YELLOW); }); }
+      if (job && !job.seen && job.got >= job.need) { job.seen = 3; ask.setAttribute('aria-disabled', false); note.say(job.words); say.textContent = `${job.name}, and the alarm went off.`; boats.forEach((b, i) => { if (b?.job === job) tint(b, i, YELLOW); }); }
       if (job?.seen > 0 && !still && (job.seen -= dt) <= 0) { away(); job.seen = -1; }
       if (job?.seen < 0 && !boats.some(b => b?.job)) { job = null; say.textContent = 'Only ordinary traffic again.'; }
       note.on = lit.visible = !!job?.seen; dim.visible = !lit.visible;

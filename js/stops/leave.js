@@ -25,12 +25,12 @@ export default function leave(s) {
   const second = line([DESK[0], LINE], [DESK[1], LINE]);
   /** Takes the request one step further and says so. */
   function reach(n, words) {
-    stage = n; clock = 0; ok.disabled = !!n; DESK.forEach((_, i) => dye(plates, i, n > i + 1 ? YELLOW : WHITE)); note.on = n > 1; if (n > 1) { note.say(n > 2 ? 'Approved' : 'The manager says yes'); note.at.x = DESK[n - 2]; }
+    stage = n; clock = 0; ok.setAttribute('aria-disabled', !!n); DESK.forEach((_, i) => dye(plates, i, n > i + 1 ? YELLOW : WHITE)); note.on = n > 1; if (n > 1) { note.say(n > 2 ? 'Approved' : 'The manager says yes'); note.at.x = DESK[n - 2]; }
     q('#l-say').textContent = words || [`${span()}. Now ask for leave.`, 'Sent to the manager.', 'The manager said yes. Now the admin.', `Approved. You're off ${a === b ? 'on' : 'from'} ${span()}.`][n];
   }
   function choose(x, y, words) { a = x; b = y; from.value = a; to.value = b; reach(0, words); }
   from.addEventListener('change', () => { first = 0; choose(+from.value, Math.max(+from.value, b)); }); to.addEventListener('change', () => { first = 0; choose(Math.min(a, +to.value), +to.value); });
-  ok.addEventListener('click', () => { first = 0; const z = Z(b) + UNDER; path = line([X(b), z], [SIDE, z], [SIDE, LINE], [DESK[0], LINE]); reach(calm.matches ? 3 : 1); }); q('#l-new').addEventListener('click', () => { first = 0; choose(14, 18, START); });
+  ok.addEventListener('click', () => { if (stage) return; first = 0; const z = Z(b) + UNDER; path = line([X(b), z], [SIDE, z], [SIDE, LINE], [DESK[0], LINE]); reach(calm.matches ? 3 : 1); }); q('#l-new').addEventListener('click', () => { first = 0; choose(14, 18, START); });
   for (let n = 1; n < 32; n++) s.pick({ size: [3.2, 1.2, 3.5], at: [X(n), .6, Z(n) + .3] }, { click: () => { const one = first; first = one ? 0 : n; one ? choose(Math.min(one, n), Math.max(one, n)) : choose(n, n, `From ${n} December. Now tap the last day.`); } });
   choose(14, 18, START);
   return {
