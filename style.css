@@ -82,6 +82,7 @@ dialog { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px)
 @supports not (height: 1svh) { @media (max-width: 900px) and (max-aspect-ratio: 1/1), (max-width: 620px) { #model, #tags, main::before { height: 50vh; } main { padding-top: 50vh; } :root { scroll-padding-top: calc(50vh - 12px); } } }
 
 /* On paper: the words, black on white, without the model and everything that only works on a screen */
+@page { margin: 16mm; }
 @media print {
   :root { --paper: #fff; --ink: #000; --quiet: #555; --line: #bbb; color-scheme: light; }
   .skip, #bar, #model, #tags, main::before, .rig, .names, .say, [data-film], [data-shots], #start .links, #start .fine, #skills .what, #contact h2 + p, #c-form, .staged { display: none !important; } .flat, .bare { display: block !important; }
