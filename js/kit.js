@@ -34,7 +34,7 @@ export class Kit {
   constructor() { this.p = []; this.n = []; this.c = []; this.i = []; this.u = []; this.at = [new T.Matrix4()]; }
   in(o) { this.at.push(this.at[this.at.length - 1].clone().multiply(place(o))); return this; }
   out() { this.at.pop(); return this; }
-  /** o: place and turn, plus glow (0 to 1: shines at night, 2: always shines) and tint (1 = takes the instance's colour). */
+  /** o: place and turn, plus glow (0 to 1: how much it shines by itself, whatever the lamp does) and tint (1 = takes the instance's colour). */
   add(geo, color = WHITE, o = {}) {
     const g = geo.index ? geo.toNonIndexed() : geo, m = this.at[this.at.length - 1].clone().multiply(place(o)), N = new T.Matrix3().getNormalMatrix(m), P = g.attributes.position, M = g.attributes.normal, W = g.attributes.uv, flip = m.determinant() < 0; C.set(color);
     for (let k = 0; k < P.count; k++) { const j = flip ? k - k % 3 + 2 - k % 3 : k; V.fromBufferAttribute(P, j).applyMatrix4(m); this.p.push(V.x, V.y, V.z); V.fromBufferAttribute(M, j).applyMatrix3(N).normalize(); this.n.push(V.x, V.y, V.z); this.c.push(C.r * 255, C.g * 255, C.b * 255); this.i.push(o.glow || 0, o.tint || 0); this.u.push(W ? W.getX(j) : 0, W ? W.getY(j) : 0); }

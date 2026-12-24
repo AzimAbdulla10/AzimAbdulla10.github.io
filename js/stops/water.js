@@ -29,7 +29,7 @@ export default function water(s) {
   const q = s.$, box = q('#w-at'), found = s.tag('', [0, 0, 0]), clock = s.tag('', [0, 0, RAIL + .5], 'under'); let spot = '22', size = 0, size0 = 0, now, hour = 9, run = false, was, open = null, hops = [], wait = 0; found.on = false;
   box.innerHTML = JUNCTIONS.map(j => `<label><input type="radio" name="w-at" value="${j}"><span>${j}</span></label>`).join('');
   const setSize = v => { size = v; setSlide(q('#w-size'), v); q('#w-size-t').textContent = !v ? 'None' : v < 70 ? 'Small' : v < 140 ? 'Medium' : 'Big'; };
-  const solve = () => { now = day(28, false, spot, size); box.querySelector(`[value="${spot}"]`).checked = !!size; const it = size && spot; if (it !== was) { was = it; open = null; } };
+  const solve = () => { now = day(spot, size); box.querySelector(`[value="${spot}"]`).checked = !!size; const it = size && spot; if (it !== was) { was = it; open = null; } };
   const breakIt = j => { spot = j; if (!size) setSize(110); solve(); }, setRun = on => { run = on; q('#w-run').textContent = on ? 'Stop' : 'Run the day'; };
   box.addEventListener('click', e => { if (e.target.value) breakIt(e.target.value); }); q('#w-size').addEventListener('input', e => { setSize(+e.target.value); solve(); }); q('#w-run').addEventListener('click', () => { if (!run) hour = 0; setRun(!run); });
   JUNCTIONS.forEach(j => s.pick({ size: [2.4, 5.6, 2.4], at: [at(j)[0], 2.8, at(j)[1]] }, { down: () => { size0 = size; }, click: () => breakIt(j), drag: (dx, dy) => { if (Math.abs(dy) > 6) { spot = j; setSize(clamp(Math.round((size0 + dy * .8) / 5) * 5, 0, 200)); solve(); } } }));

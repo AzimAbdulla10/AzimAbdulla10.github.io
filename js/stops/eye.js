@@ -3,9 +3,10 @@ import { T, Kit, kit, put, dye, word, WHITE, INK, YELLOW } from '../kit.js';
 import { paint, LIGHT } from '../light.js';
 import { clamp, Spring, calm } from '../base.js';
 import { setSlide } from '../page.js';
+import { SIZE as S } from '../../engine/retina.js';
 
 const NAMES = ['CNV', 'DME', 'Drusen', 'Normal'], SAYS = ['new blood vessels (CNV)', 'fluid (DME)', 'drusen', 'a healthy eye'], SICK = { Healthy: {}, Drusen: { drusen: .85 }, 'Fluid (DME)': { cysts: .85 }, 'Vessels (CNV)': { growth: .85 } };
-const S = 448, R = 4.2, EYE = [-9, 4.36, -4.4], barX = i => -1.8 + i * 3.3;
+const R = 4.2, EYE = [-9, 4.36, -4.4], barX = i => -1.8 + i * 3.3;
 
 /** The ball from its front pole outwards: pupil, iris, white. */
 const IRIS = LIGHT + /* glsl */`
