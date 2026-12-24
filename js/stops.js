@@ -11,6 +11,6 @@ import harbour from './stops/harbour.js';
 import eye from './stops/eye.js';
 import kites from './stops/kites.js';
 import badges from './stops/badges.js';
-import school from './stops/school.js';
+import school from './stops/school.js?v=2';      // Cloudflare kept an old copy under the plain name
 import light from './stops/light.js';
 export const STOPS = { home, water, office, sony, market, mill, leave, post, harbour, eye, kites, badges, school, light };
