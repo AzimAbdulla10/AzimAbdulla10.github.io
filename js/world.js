@@ -3,7 +3,7 @@ import { T, Kit, put, WHITE, GREY, INK, YELLOW } from './kit.js';
 import { U, LIGHT, paint } from './light.js';
 import { rnd } from './base.js';
 
-export const GAP = 72, stopX = i => i * GAP;
+export const GAP = 54, stopX = i => i * GAP;
 const coast = x => -17 + 2.2 * Math.sin(x * .023) + 1.2 * Math.sin(x * .061 + 1);
 export const road = x => 10 + 1.3 * Math.sin(x * .019 + .6);
 const ROAD = 2.9, SUNK = .16, SEA = -.72;
@@ -16,7 +16,7 @@ function sheet(length, y, from, to, drop, color) {
   const g = new T.BufferGeometry(), c = new T.Color(color); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('aC', new T.Float32BufferAttribute(p.map((_, i) => [c.r, c.g, c.b][i % 3]), 3)); g.setAttribute('aI', new T.Float32BufferAttribute(new Float32Array(p.length / 3 * 2), 2)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(p.length / 3 * 2), 2)); return g;
 }
 /** The land takes its colour from the page, so the model has no edge: the page is its table. Between the stops, street lamps light the road. */
-const LAMPS = 24, LAND = LIGHT + /* glsl */`uniform vec3 uLand; void main() {
+const LAMPS = GAP / 3, LAND = LIGHT + /* glsl */`uniform vec3 uLand; void main() {
   vec3 n = normalize(vN), base = vC * uLand, c = lit(base, n, 0.); float m = floor(vW.x / ${LAMPS}.), x = m * ${LAMPS}. + ${LAMPS / 2}., z = 10. + 1.3 * sin(x * .019 + .6) - 2.8, off = abs(x - floor(x / ${GAP}. + .5) * ${GAP}.);
   c += base * vec3(1., .84, .5) * step(20., off) * exp(-dot(vW.xz - vec2(x, z), vW.xz - vec2(x, z)) * .06) * 1.6 * max(0., n.y) * (1. - smoothstep(uFog.x, uFog.y, vZ)); oC = vec4(c, 1.);
 }`;
@@ -44,7 +44,7 @@ export function light([from, up], push = [0, 0], lean) { const a = (from + push[
 // ---------- lamps, islands ----------
 /** keep(x) says whether a lamp may stand there. */
 export function lamps(scene, length, keep) {
-  const m = new Kit().cyl(.07, .05, 4.6, WHITE, {}, 10).box(.12, .07, 1.5, WHITE, { y: 4.56, z: .7 }).box(.16, .05, .6, '#ffe2a0', { y: 4.51, z: 1.1, glow: 1 }).many(Math.ceil((length + 160) / LAMPS)); for (let i = 0; i < m.count; i++) { const x = (i - 3) * LAMPS + 12, z = road(x) - 4.2; put(m, i, keep(x) && { x, z }); } scene.add(m);
+  const m = new Kit().cyl(.07, .05, 4.6, WHITE, {}, 10).box(.12, .07, 1.5, WHITE, { y: 4.56, z: .7 }).box(.16, .05, .6, '#ffe2a0', { y: 4.51, z: 1.1, glow: 1 }).many(Math.ceil((length + 160) / LAMPS)); for (let i = 0; i < m.count; i++) { const x = (i - 3) * LAMPS + LAMPS / 2, z = road(x) - 4.2; put(m, i, keep(x) && { x, z }); } scene.add(m);
 }
 /** Far islands, cut in layers like the hills on a site model. */
 export function islands(scene, length) {
