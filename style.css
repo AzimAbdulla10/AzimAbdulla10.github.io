@@ -85,7 +85,8 @@ dialog { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px)
 @page { margin: 16mm; }
 @media print {
   :root { --paper: #fff; --ink: #000; --quiet: #555; --line: #bbb; color-scheme: light; }
-  .skip, #bar, #model, #tags, main::before, .rig, .names, .say, [data-film], [data-shots], #start .links, #start .fine, #skills .what, #contact h2 + p, #c-form, .staged { display: none !important; } .flat, .bare { display: block !important; }
+  .skip, #bar, #model, #tags, main::before, .rig, .names, .say, [data-film], [data-shots], #start .links, #start .fine, #skills .what, #contact h2 + p, #c-form, .staged { display: none !important; } .bare { display: block !important; }
+  .drawn h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 1.25rem; font-weight: 600; } .drawn h1 + h2 { margin-top: 8px; }
   main, .words, [data-stop] { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 1 !important; scale: none !important; } [data-stop] { padding-bottom: 28px !important; break-inside: avoid; }
 }
 
