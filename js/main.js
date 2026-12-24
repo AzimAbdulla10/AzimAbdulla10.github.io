@@ -85,8 +85,10 @@ const name = i => { route.forEach((a, k) => k === i ? a.setAttribute('aria-curre
 
 // ---------- every frame ----------
 const SPEED = 12; let p = null, last = 0, drawn = 0, dirty = 3, time = 0, count = 0; const unseen = [...stops], spot = new T.Vector3(), sway = new Spring(0, 8, 6), lift = new Spring(0, 8, 6);
+let awake = 0; for (const e of ['pointermove', 'pointerdown', 'touchmove', 'scroll', 'input', 'click', 'keydown', 'resize']) addEventListener(e, () => { awake = performance.now(); }, { passive: true, capture: true });
 function frame(now) {
-  requestAnimationFrame(frame); const still = calm.matches, dt = still ? Math.min(1, (now - drawn) / 1000) : Math.min(.05, (now - last) / 1000); last = now; if (!marks.length || film.open) return; const [want, within] = progress(); place = [want, within, scrollY, stay ? want % 1 === 0 : Math.abs(marks[Math.floor(want)][2] - scrollY - edge()) < 40];
+  requestAnimationFrame(frame); const rests = now - awake > 15000 && scrollY === place[2]; if (rests && now - last < 28) return;      // nobody has touched anything for a while: half as many pictures do, and spare the battery
+  const still = calm.matches, dt = still ? Math.min(1, (now - drawn) / 1000) : Math.min(.05, (now - last) / 1000); last = now; if (!marks.length || film.open) return; const [want, within] = progress(); place = [want, within, scrollY, stay ? want % 1 === 0 : Math.abs(marks[Math.floor(want)][2] - scrollY - edge()) < 40];
   const first = p === null;
   if (first || still) { const to = still ? Math.round(want) : want; if (p !== to) dirty = 2; p = to; pace = 0; } else { const gap = clamp(p - want, -1.5, 1.5), goal = p - gap, push = (pace + SPEED * gap) * dt, left = Math.exp(-SPEED * dt); p = goal + (gap + push) * left; pace = (pace - SPEED * push) * left; if (Math.abs(want - p) < 1e-4 && Math.abs(pace) < 1e-3) { p = want; pace = 0; } }      // it starts and stops softly, as a weight on a spring does
   if (still && !dirty && now - drawn < 800) return; drawn = now; time += dt; if (dirty) dirty--;       // with less motion: only after something changed, plus a slow heartbeat
@@ -97,7 +99,7 @@ function frame(now) {
   sway.to = pointer.seen ? pointer.x * 13 : 0; lift.to = pointer.seen ? pointer.y * 5 : 0; pointer.still += dt; U.uTime.value = still ? 1 : time; drive(p);
   stops.forEach((s, k) => { const near = Math.abs(p - k) < 1.05; if (s.g.visible && !near) s.gone?.(); s.g.visible = near; if (near) s.step?.(dt, time, Math.abs(p - k)); const show = k === shown && Math.abs(p - k) < .3; for (const n of s.notes) { const v = show && n.on; if (v !== n.seen) { n.seen = v; n.n.classList.toggle('on', v); } if (v) { spot.copy(n.at).add(s.g.position).project(camera); const half = n.n.offsetWidth / 2 + 8, x = clamp((spot.x * .5 + .5) * W, half, W - half), y = Math.max((.5 - spot.y * .5) * H, box.y + n.n.offsetHeight); n.n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${n.up}%)`; } } });
   const lead = stops.find(s => s.lamp && Math.abs(p - s.i) < 1); light([cam.from, cam.up], [sway.step(dt), lift.step(dt)], lead && Object.assign(lead.lamp, { k: lead.lamp.on * (1 - ease(clamp(Math.abs(p - lead.i) * 1.6))) }));
-  pin.style.setProperty('--p', p / (N - 1)); if (lens) { if (!still && time > 2 && document.hasFocus()) lens.watch(dt); lens.draw(scene, camera, look); }
+  pin.style.setProperty('--p', p / (N - 1)); if (lens) { if (!still && !rests && time > 2 && document.hasFocus()) lens.watch(dt); lens.draw(scene, camera, look); }
 }
 new ResizeObserver(measure).observe(document.body); addEventListener('resize', () => { const [, end] = marks[N - 1] || [0, 0]; measure(); if (p !== null && Math.abs(marks[N - 1][1] - end) > 1) hold(); }); addEventListener('scroll', () => { dirty = Math.max(dirty, 1); if (p === null) show(Math.round(progress()[0])); }, { passive: true }); stacked.addEventListener('change', measure);
 // the Tab key brings a stop's words along. A window that is looked at again gives the same control its focus once more: that moves nothing
