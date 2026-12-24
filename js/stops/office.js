@@ -50,7 +50,7 @@ export default function office(s) {
   show(); team.forEach(p => { p.walk.v = p.walk.to; }); shown = null;
   return {
     sun, pool: 46, park: 11.7, view: { x: 2, y: 1.4, z: -2.6, yaw: -14, pitch: 30, w: 33.5, h: 21 },
-    leave() { setRun(false); },
+    leave() { setRun(false); }, busy: () => run,
     step(dt) {
       if (run && (hour += dt * .75) >= 20) go(20); if (hour !== shown) show();
       team.forEach((p, i) => { const u = clamp(p.walk.step(dt)), on = u > .86; p.path.getPointAt(u, spot); if (i) put(crowd, i - 1, u < .99 && spot); else { you.visible = u < .99; you.position.copy(spot); } if (on !== p.lit) { p.lit = on; dye(glass, p.light, !on ? INK : i ? GREY : YELLOW); } });
