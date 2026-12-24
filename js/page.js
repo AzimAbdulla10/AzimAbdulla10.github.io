@@ -9,7 +9,7 @@ addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); 
 $$('.slide').forEach(l => { const i = $('input', l), o = $('output', l); if (!o) return; const tell = () => i.setAttribute('aria-valuetext', o.textContent); o.setAttribute('aria-live', 'off'); new MutationObserver(tell).observe(o, { childList: true }); tell(); });
 export const setSlide = (i, v) => { i.value = v; fill(i); };
 
-const film = $('#film'), hole = $('div', film), show = (title, ...nodes) => { $('#film-t').textContent = title; hole.replaceChildren(...nodes); film.showModal(); };
+const film = $('#film'), hole = $('div', film), show = (title, ...nodes) => { $('#film-t').textContent = title; hole.replaceChildren(...nodes); film.showModal(); hole.scrollLeft = nodes[1] ? 0 : (hole.scrollWidth - hole.clientWidth) / 2; };
 document.addEventListener('click', e => {
   const reel = e.target.closest('[data-film]'), look = e.target.closest('[data-shots]'), stop = e.target.closest('#route a');
   if (reel) { const v = document.createElement('video'); Object.assign(v, { controls: true, playsInline: true, poster: `media/${reel.dataset.film}.webp`, src: `media/${reel.dataset.film}.mp4` }); show(reel.dataset.title, v); v.play().catch(() => {}); }
