@@ -3,185 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Azim Abdulla, along the coast road</title>
-<meta name="description" content="Nine projects by Azim Abdulla, a final-year Computer Science student at VIT, set along a coast road you can drive. Every stop has something to move.">
-<meta property="og:title" content="Azim Abdulla, along the coast road">
-<meta property="og:description" content="Nine projects along a coast road you can drive. Every stop has something to move.">
+<title>Azim Abdulla</title>
+<meta name="description" content="Nine projects by Azim Abdulla, a final-year Computer Science student at VIT, set along a coast road. Every stop has something to move.">
+<meta property="og:title" content="Azim Abdulla">
+<meta property="og:description" content="Nine projects along a coast road. Every stop has something to move.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://azim.men/share.jpg">
+<meta property="og:image" content="https://azim.men/share-dark.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Azim Abdulla in big letters on a beach, with a yellow jeep driving past">
+<meta property="og:image:alt" content="Azim Abdulla in white letters under one lamp in the dark, with a yellow jeep on the road">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#101216">
 <link rel="icon" href="logo.png" type="image/png" sizes="96x96"><!-- for Safari before version 26 -->
 <link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>/* the plain page until the scripts run, and again if one of this site's own never arrives */ { const c = document.documentElement.classList; c.remove('still'); addEventListener('error', e => { const from = e.filename || e.target.src || ''; if (!c.contains('up') && from.startsWith(location.origin) && /\/(js|lib|engine)\//.test(from)) c.add('still'); }, true); }</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Shantell+Sans:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@300..700&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="modulepreload" href="lib/three.core.js"><link rel="modulepreload" href="lib/three.module.js">
 </head>
 <body>
 <a class="skip" href="#hydrotwin">Skip to the projects</a>
-<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol><symbol id="in" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="medal" viewBox="0 0 40 50"><path fill="#f0386b" d="M8 2h10l7 19H14z"/><path fill="#4aa8ec" d="M32 2H22l-7 19h11z"/><circle cx="20" cy="33" r="14.500" fill="#fff"/><path fill="#f0386b" d="m20 24.500 2.600 5.300 5.900.9-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.9z"/></symbol></svg>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol><symbol id="in" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol></svg>
 
-<canvas id="sea" aria-hidden="true"></canvas>
+<canvas id="model" aria-hidden="true"></canvas>
 <div id="tags" aria-hidden="true"></div>
 
-<header id="strip">
-  <button id="where" popovertarget="route">Start</button>
+<header id="bar">
+  <a class="me" href="#start">Azim Abdulla</a>
+  <button id="where" popovertarget="route">Start<span class="vh">, show all stops</span></button>
   <nav aria-label="Stops"><ol id="route" popover>
-    <li><a href="#start">Start</a></li><li><a href="#hydrotwin">HydroTwin</a></li><li><a href="#attendance">Attendance</a></li><li><a href="#sony">Headphones</a></li><li><a href="#spendly">Spendly</a></li><li><a href="#timbr">Timbr</a></li><li><a href="#leave">Leave</a></li><li><a href="#placement">Placement</a></li><li><a href="#nids">Packets</a></li><li><a href="#retina">Eye scans</a></li><li><a href="#skills">Skills</a></li><li><a href="#internships">Internships</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
-  </ol></nav>
-  <p id="me"><a href="https://github.com/AzimAbdulla10"><svg aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/azim-abdulla-92b4b6279"><svg aria-hidden="true"><use href="#in"/></svg><span>LinkedIn</span></a></p>
-  <svg id="pin" viewBox="0 10 64 45.5" aria-hidden="true"><path fill="none" d="M10 28V18q0-4 4-4h6q4 0 5 4l3 12"/><path class="glass" d="M38 28l-4-13h5l4 13z"/><path class="top" d="M5 28h17l5 7h7l5-7h16l5 4v13H5z"/><circle cx="17" cy="46" r="8"/><circle cx="48" cy="46" r="8"/></svg>
+    <li><a href="#start"><span>Start</span></a></li><li><a href="#hydrotwin"><span>HydroTwin</span></a></li><li><a href="#attendance"><span>Attendance</span></a></li><li><a href="#sony"><span>Headphones</span></a></li><li><a href="#spendly"><span>Spendly</span></a></li><li><a href="#timbr"><span>Timbr</span></a></li><li><a href="#leave"><span>Leave</span></a></li><li><a href="#placement"><span>Placement</span></a></li><li><a href="#nids"><span>Packets</span></a></li><li><a href="#retina"><span>Eye scans</span></a></li><li><a href="#skills"><span>Skills</span></a></li><li><a href="#internships"><span>Internships</span></a></li><li><a href="#education"><span>Education</span></a></li><li><a href="#contact"><span>Contact</span></a></li>
+  </ol>
+  <svg id="pin" viewBox="0 10 64 45.5" aria-hidden="true"><path fill="none" d="M10 28V18q0-4 4-4h6q4 0 5 4l3 12M38 28l-4-13"/><path class="top" d="M5 28h17l5 7h7l5-7h16l5 4v13H5z"/><circle cx="17" cy="46" r="7.5"/><circle cx="48" cy="46" r="7.5"/></svg></nav>
+  <p class="out"><a href="https://github.com/AzimAbdulla10"><svg aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/azim-abdulla-92b4b6279"><svg aria-hidden="true"><use href="#in"/></svg><span>LinkedIn</span></a></p>
 </header>
 
-<div id="dash" role="group" aria-label="Weather and time">
-  <label class="sky"><span class="vh">Hour of the day</span><input id="hour" type="range" min="0" max="23.75" step="0.25" value="7"></label><output id="hour-t" for="hour">07:00</output>
-  <button id="auto" hidden>Back to the trip</button>
-  <label class="icon" title="Rain"><input id="rain" type="checkbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 17 7.500a3.400 3.400 0 0 1 .6 6.500Z"/><path d="m8 17-1.500 4M13 17l-1.500 4M18 17l-1.500 4"/></svg><span class="vh">Rain</span></label>
-  <label class="icon" title="Sound"><input id="sound" type="checkbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500Z"/><path d="M16.500 9q2 3 0 6M19.300 6.500q4 5.500 0 11"/></svg><span class="vh">Sound</span></label>
-  <button id="horn" class="icon" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10.500 20 5v14L9 13.500Z"/><circle cx="6" cy="12" r="3.400"/></svg><span class="vh">Sound the horn</span></button>
-</div>
-
 <main>
-<section id="start" data-stop="home"><div class="caption">
-  <div class="panel title" style="--hue:#ffcf24"><h1>Azim Abdulla</h1>
-    <p class="hi">Hi, I'm Azim.</p>
-    <p>I'm in my final year of Computer Science at VIT, with an 8.94 CGPA, two merit scholarships and two internships so far.</p>
-    <p>Some of my projects started with something that bugged me. Sony never made a Mac app for my headphones, so I made one. This road runs past nine things I've built.</p>
-    <p class="links"><a class="do" href="#hydrotwin">See my work</a><a class="do plain" href="#contact">Get in touch</a></p></div>
-  <div class="panel small"><p class="road">Scroll to drive. Slide the sun to change the hour, and tap whatever looks tappable. The big letters jump. The scenes are staged, just to show the idea.</p><p class="flat">This browser can't draw the 3D road, so here it is as a page. <span class="live">The controls still work, and their answers are staged.</span></p></div>
+<section id="start" data-stop="home"><div class="words">
+  <h1>Azim Abdulla</h1>
+  <h2>Hi, I'm Azim.</h2>
+  <p>I'm in my final year of Computer Science at VIT, with an 8.94 CGPA, two merit scholarships and two internships so far.</p>
+  <p>Some of my projects started with something that bugged me. Sony never made a Mac app for my headphones, so I made one. This road runs past nine things I've built.</p>
+  <p class="links"><a class="do" href="#hydrotwin">See my work</a><a class="do plain" href="#contact">Get in touch</a></p>
+  <p class="fine model">Scroll to drive, and try things along the way.</p>
+  <p class="fine flat">This browser can't draw the model, so here it is as a page.</p>
 </div></section>
 
-<section id="hydrotwin" data-stop="water"><div class="caption">
-  <div class="panel title" style="--hue:#6cc9f0"><h2>HydroTwin AI</h2><p class="what">A digital twin of a water network</p>
-    <p>It's a computer copy of the network that finds leaks, predicts how much water people will need and tells the operators what to do. In simulation it caught 96% of burst pipes. I built it with two teammates at VIT.</p>
-    <p class="stack">Python, FastAPI, EPANET, Scikit-learn, React, TypeScript and Gemini API</p></div>
-  <div class="panel rig"><p class="road">Break a pipe, and most palms turn the colour of the broken fountain.</p><fieldset class="pick dots"><legend>Break the pipe at</legend><div id="w-at"></div></fieldset>
+<section id="hydrotwin" data-stop="water"><div class="words">
+  <h2>HydroTwin AI</h2><p class="what">A digital twin of a water network</p>
+  <p>It's a computer copy of the network that finds leaks, predicts how much water people will need and tells the operators what to do. In simulation it caught 96% of burst pipes. I built it with two teammates at VIT.</p>
+  <p class="stack">Python, FastAPI, EPANET, Scikit-learn, React, TypeScript and Gemini API</p>
+  <p class="links"><a href="https://github.com/AzimAbdulla10/digital-twin-wdn-genai"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button data-film="hydrotwin" data-title="HydroTwin AI, the launch film">Watch the film</button><button data-title="HydroTwin AI" data-shots='[["hydro-network","The water network on the real dashboard",802,438]]'>Dashboard</button></p>
+  <div class="rig"><fieldset class="pick"><legend>Break a pipe at number</legend><div id="w-at"></div></fieldset>
     <label class="slide" for="w-size">Size of the hole<output id="w-size-t">None</output><input id="w-size" type="range" min="0" max="200" step="5" value="0"></label>
-    <label class="slide" for="w-temp">Heat of the day<output id="w-temp-t">Warm</output><input id="w-temp" type="range" min="15" max="42" value="28"></label>
-    <div class="row"><label class="flip"><input id="w-week" type="checkbox"><span>Weekend</span></label><button class="do" id="w-run">Run the day</button></div>
-    <p class="say" id="w-say" aria-live="polite"></p></div>
-  <div class="panel"><div class="shots"><button><img src="media/hydro-network.webp" width="802" height="438" loading="lazy" alt="The water network on the real dashboard"></button></div>
-    <p class="links"><a class="do" href="https://github.com/AzimAbdulla10/digital-twin-wdn-genai"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button class="do plain" data-film="hydrotwin" data-title="HydroTwin AI, the launch film">Watch the film</button></p></div>
+    <p class="row"><button class="do" id="w-run">Run the day</button></p><p class="say" id="w-say" aria-live="polite"></p></div>
 </div></section>
 
-<section id="attendance" data-stop="office"><div class="caption">
-  <div class="panel title" style="--hue:#ffb0c4"><h2>Attendance Analytics</h2><p class="what">Counts working hours at the office door</p>
-    <p>From my internship at Soxo. People punch in and out at the door, and I built the part that adds up their hours, every day instead of at month end. There's also a small app for days worked from home.</p>
-    <p class="stack">Python, Frappe, ERPNext, SQL and PySide6</p></div>
-  <div class="panel rig"><p class="road">The sun is the office clock. Punch in, move the sun, then punch out.</p>
-    <div class="row"><button class="do" id="p-punch">Punch in or out</button><button class="do plain" id="p-day">Run a whole day</button><button class="text" id="p-new">Start again</button></div>
-    <p class="say" id="p-say" aria-live="polite"></p>
-    <p class="road">The little house is a day worked from home.</p><label class="flip"><input id="p-on" type="checkbox" checked><span>Laptop online</span></label><p class="say" id="p-home" aria-live="polite">Signed in</p></div>
+<section id="attendance" data-stop="office"><div class="words">
+  <h2>Attendance Analytics</h2><p class="what">Counts working hours at the office door</p>
+  <p>From my internship at Soxo. People punch in and out at the door, and I built the part that adds up their hours, every day instead of at month end. There's also a small app for days worked from home.</p>
+  <p class="stack">Python, Frappe, ERPNext, SQL and PySide6</p>
+  <div class="rig"><label class="slide" for="p-hour">Time of day<output id="p-hour-t">09:00</output><input id="p-hour" type="range" min="6" max="20" step="0.25" value="9"></label>
+    <p class="row"><button class="do" id="p-punch">Punch in</button><button class="do plain" id="p-day">Run a whole day</button></p><p class="say" id="p-say" aria-live="polite"></p></div>
 </div></section>
 
-<section id="sony" data-stop="sony"><div class="caption">
-  <div class="panel title" style="--hue:#a8e05f"><h2>Sony Headphone Control</h2><p class="what">The Mac app Sony never made</p>
-    <p>It puts the battery, noise control, an equalizer and device switching in the menu bar. It's free, open source and unofficial.</p>
-    <p class="stack">Swift, SwiftUI and IOBluetooth</p></div>
-  <div class="panel rig"><fieldset class="pick"><legend>What the elephant hears of the train</legend><div><label><input type="radio" name="h-mode" value="cancel"><span>Noise cancelling</span></label><label><input type="radio" name="h-mode" value="off" checked><span>Off</span></label><label><input type="radio" name="h-mode" value="ambient"><span>Ambient</span></label></div></fieldset>
+<section id="sony" data-stop="sony"><div class="words">
+  <h2>Sony Headphone Control</h2><p class="what">The Mac app Sony never made</p>
+  <p>It puts the battery, noise control, an equalizer and device switching in the menu bar. It's free, open source and unofficial.</p>
+  <p class="stack">Swift, SwiftUI and IOBluetooth</p>
+  <p class="links"><a href="https://github.com/AzimAbdulla10/sony-headphones-macos/releases/latest">Download for Mac</a><a href="https://github.com/AzimAbdulla10/sony-headphones-macos"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button data-film="sony" data-title="Sony Headphone Control, the film">Watch the film</button><button data-title="Sony Headphone Control" data-shots='[["sony-screens","The app&#39;s main panel, equalizer and device list",1500,612],["sony-popup","The popup shown when headphones connect",696,224]]'>See the screens</button></p>
+  <div class="rig"><fieldset class="pick"><legend>Noise control</legend><div><label><input type="radio" name="h-mode" value="cancel"><span>Noise cancelling</span></label><label><input type="radio" name="h-mode" value="off" checked><span>Off</span></label><label><input type="radio" name="h-mode" value="ambient"><span>Ambient</span></label></div></fieldset>
     <label class="list">Equalizer<select id="h-preset"></select></label><div id="h-bands"></div>
-    <div class="row"><button class="do" id="h-play" aria-pressed="false">Play the music</button></div><p class="say" id="h-say" aria-live="polite"></p></div>
-  <div class="panel"><div class="shots"><button><img src="media/sony-screens.webp" width="1500" height="612" loading="lazy" alt="The app's main panel, equalizer and device list"></button><button><img src="media/sony-popup.webp" width="696" height="224" loading="lazy" alt="The popup shown when headphones connect"></button></div>
-    <p class="links"><a class="do" href="https://github.com/AzimAbdulla10/sony-headphones-macos/releases/latest">Download for Mac</a><a class="do plain" href="https://github.com/AzimAbdulla10/sony-headphones-macos"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button class="do plain" data-film="sony" data-title="Sony Headphone Control, the film">Watch the film</button></p></div>
+    <p class="row"><button class="do" id="h-play">Play the music</button></p><p class="say" id="h-say" aria-live="polite"></p></div>
 </div></section>
 
-<section id="spendly" data-stop="market"><div class="caption">
-  <div class="panel title" style="--hue:#ffe066"><h2>Spendly</h2><p class="what">Personal expense tracker</p>
-    <p>An Android app that turns bank messages into sorted expenses, and they never leave the phone. It can split bills too.</p>
-    <p class="stack">Kotlin, Jetpack Compose, Room and Glance</p></div>
-  <div class="panel rig"><p><span class="road">Send a message and the coin flies to its stall. </span>Wrong one? Move it, and the app remembers.</p><p class="note" id="s-text"></p>
-    <div class="row"><button class="do" id="s-send">Send it</button><button class="do plain" id="s-next">Another message</button></div><p class="say" id="s-say" aria-live="polite"></p>
+<section id="spendly" data-stop="market"><div class="words">
+  <h2>Spendly</h2><p class="what">Personal expense tracker</p>
+  <p>An Android app that turns bank messages into sorted expenses, and they never leave the phone. It can split bills too.</p>
+  <p class="stack">Kotlin, Jetpack Compose, Room and Glance</p>
+  <p class="links"><a href="https://github.com/AzimAbdulla10/Spendly/releases/latest">Get it for Android</a><a href="https://github.com/AzimAbdulla10/Spendly"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button data-film="spendly" data-title="Spendly, the film">Watch the film</button><button data-title="Spendly" data-shots='[["spendly-home","Spendly&#39;s home screen",480,1068],["spendly-insights-weekly","Weekly insights",480,1068],["spendly-calendar","The spending calendar",480,1068],["spendly-activity","The activity list",480,1068],["spendly-widgets","Home-screen widgets",560,625]]'>See the screens</button></p>
+  <div class="rig"><p class="write">A message from the bank<span class="note" id="s-text"></span></p>
+    <p class="row"><button class="do" id="s-send">Sort it</button><button class="do plain" id="s-next">Another message</button></p><p class="say" id="s-say" aria-live="polite"></p>
     <label class="list" id="s-move" hidden>Move it to<select id="s-cat"></select></label></div>
-  <div class="panel"><div class="shots tall"><button><img src="media/spendly-home.webp" width="480" height="1068" loading="lazy" alt="Spendly's home screen"></button><button><img src="media/spendly-insights-weekly.webp" width="480" height="1068" loading="lazy" alt="Weekly insights"></button><button><img src="media/spendly-calendar.webp" width="480" height="1068" loading="lazy" alt="The spending calendar"></button><button><img src="media/spendly-activity.webp" width="480" height="1068" loading="lazy" alt="The activity list"></button><button><img src="media/spendly-widgets.webp" width="560" height="625" loading="lazy" alt="Home-screen widgets"></button></div>
-    <p class="links"><a class="do" href="https://github.com/AzimAbdulla10/Spendly/releases/latest">Get it for Android</a><a class="do plain" href="https://github.com/AzimAbdulla10/Spendly"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a><button class="do plain" data-film="spendly" data-title="Spendly, the film">Watch the film</button></p></div>
 </div></section>
 
-<section id="timbr" data-stop="mill"><div class="caption">
-  <div class="panel title" style="--hue:#ffb35c"><h2>Timbr</h2><p class="what">Billing app for a timber mill</p>
-    <p>Type in the size of each log and it makes the bill. It works with no internet and turns the bill into a PDF.</p>
-    <p class="stack">Flutter, Dart and SQLite</p></div>
-  <div class="panel rig"><label class="slide" for="t-len">Length<input id="t-len" type="range" min="4" max="24" step="0.5" value="12"></label><label class="slide" for="t-wide">Thickness<input id="t-wide" type="range" min="1" max="9" step="0.25" value="4.5"></label>
+<section id="timbr" data-stop="mill"><div class="words">
+  <h2>Timbr</h2><p class="what">Billing app for a timber mill</p>
+  <p>Type in the size of each log and it makes the bill. It works with no internet and turns the bill into a PDF.</p>
+  <p class="stack">Flutter, Dart and SQLite</p>
+  <p class="links"><button data-title="Timbr" data-shots='[["timbr-order","A new order in Timbr",480,466]]'>See the app</button></p>
+  <div class="rig"><label class="slide" for="t-len">Length<output id="t-len-t">14 ft</output><input id="t-len" type="range" min="4" max="24" step="0.5" value="14"></label><label class="slide" for="t-wide">Thickness<output id="t-wide-t">5 in</output><input id="t-wide" type="range" min="1" max="9" step="0.25" value="5"></label>
     <fieldset class="pick"><legend>Wood</legend><div id="t-wood"></div></fieldset>
-    <div class="row"><button class="do" id="t-saw">Saw and bill it</button><button class="do plain" id="t-new">New bill</button></div><p class="say" id="t-say" aria-live="polite"></p></div>
-  <div class="panel"><div class="shots"><button><img src="media/timbr-order.webp" width="480" height="466" loading="lazy" alt="A new order in Timbr"></button></div></div>
+    <p class="row"><button class="do" id="t-saw">Saw and bill it</button><button class="do plain" id="t-new">New bill</button></p><p class="say" id="t-say" aria-live="polite"></p></div>
 </div></section>
 
-<section id="leave" data-stop="leave"><div class="caption">
-  <div class="panel title" style="--hue:#ff9db5"><h2>Leave Management</h2><p class="what">A web app for asking for days off</p>
-    <p>Your request goes to your manager, then to the admin for the final say. There's also a chatbot you can ask things in plain words.</p>
-    <p class="stack">Flask, MySQL, JavaScript and Gemini API</p></div>
-  <div class="panel rig"><p class="road">Each umbrella is a day in December.</p><div class="two"><label class="list">First day<select id="l-from"></select></label><label class="list">Last day<select id="l-to"></select></label></div>
-    <div class="row"><button class="do" id="l-ok">Ask for leave</button><button class="text" id="l-new">Start again</button></div><p class="say" id="l-say" aria-live="polite"></p></div>
+<section id="leave" data-stop="leave"><div class="words">
+  <h2>Leave Management</h2><p class="what">A web app for asking for days off</p>
+  <p>Your request goes to your manager, then to the admin for the final say. There's also a chatbot you can ask things in plain words.</p>
+  <p class="stack">Flask, MySQL, JavaScript and Gemini API</p>
+  <div class="rig"><p class="two"><label class="list">First day<select id="l-from"></select></label><label class="list">Last day<select id="l-to"></select></label></p>
+    <p class="row"><button class="do" id="l-ok">Ask for leave</button><button class="text" id="l-new">Start again</button></p><p class="say" id="l-say" aria-live="polite"></p></div>
 </div></section>
 
-<section id="placement" data-stop="post"><div class="caption">
-  <div class="panel title" style="--hue:#8fd3f5"><h2>Placement Watch</h2><p class="what">Tells me when a company shortlists me for a job</p>
-    <p>It checks my Gmail in the background and pings me with the company's name, so I don't miss the email.</p>
-    <p class="stack">Flutter, Dart, Gmail API and SQLite</p></div>
-  <div class="panel rig"><p><span class="road">Here the letters come by gull. </span>The companies are made up.</p>
-    <div class="row"><button class="do" id="m-next">Check the mail</button></div>
-    <label class="write">Name any company<input id="m-text" type="text" maxlength="30" value="Zephyr Labs"></label><div class="row"><button class="do plain" id="m-send">Send a letter from them</button></div><p class="say" id="m-say" aria-live="polite"></p>
-    <label class="write">Search the board<input id="m-find" type="search" placeholder="Try interview"></label></div>
+<section id="placement" data-stop="post"><div class="words">
+  <h2>Placement Watch</h2><p class="what">Tells me when a company shortlists me for a job</p>
+  <p>It checks my Gmail in the background and pings me with the company's name, so I don't miss the email.</p>
+  <p class="stack">Flutter, Dart, Gmail API and SQLite</p>
+  <div class="rig"><p class="row"><button class="do" id="m-next">Check the mail</button></p>
+    <label class="write">Or name any company<input id="m-text" type="text" maxlength="30" value="Zephyr Labs"></label><p class="row"><button class="do plain" id="m-send">Send a letter from them</button></p><p class="say" id="m-say" aria-live="polite"></p></div>
 </div></section>
 
-<section id="nids" data-stop="harbour"><div class="caption">
-  <div class="panel title" style="--hue:#ff8f6b"><h2>Live Packet NIDS</h2><p class="what">Spots network attacks in live traffic</p>
-    <p>It watches the traffic on a network and raises the alarm when something looks like an attack, using fixed rules and two trained models.</p>
-    <p class="stack">Python, Scapy, Scikit-learn, Streamlit and SQLite</p>
-    <p class="links"><a class="do" href="https://github.com/AzimAbdulla10/live-packet-nids"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p></div>
-  <div class="panel rig"><p class="road">Every boat is a packet and every berth is a port. The three lamps are the lookouts.</p><fieldset class="pick"><legend>Send in</legend><div><label><input type="radio" name="n-kind" value="scan" checked><span>Port scan</span></label><label><input type="radio" name="n-kind" value="flood"><span>SYN flood</span></label><label><input type="radio" name="n-kind" value="slow"><span>Slow DDoS</span></label><label><input type="radio" name="n-kind" value="odd"><span>Something strange</span></label></div></fieldset>
-    <label class="slide" for="n-gap">How fast they come<output id="n-gap-t"></output><input id="n-gap" type="range" min="-2" max="-0.3" step="0.05" value="-1.7"></label>
-    <div class="row"><button class="do" id="n-send">Send them in</button></div><p class="say" id="n-say" aria-live="polite">Only ordinary traffic so far.</p></div>
+<section id="nids" data-stop="harbour"><div class="words">
+  <h2>Live Packet NIDS</h2><p class="what">Spots network attacks in live traffic</p>
+  <p>It watches the traffic on a network and raises the alarm when something looks like an attack, using fixed rules and two trained models.</p>
+  <p class="stack">Python, Scapy, Scikit-learn, Streamlit and SQLite</p>
+  <p class="links"><a href="https://github.com/AzimAbdulla10/live-packet-nids"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p>
+  <div class="rig"><fieldset class="pick"><legend>Send in</legend><div><label><input type="radio" name="n-kind" value="scan" checked><span>Port scan</span></label><label><input type="radio" name="n-kind" value="flood"><span>SYN flood</span></label><label><input type="radio" name="n-kind" value="slow"><span>Slow DDoS</span></label><label><input type="radio" name="n-kind" value="odd"><span>Unknown</span></label></div></fieldset>
+    <p class="row"><button class="do" id="n-send">Send them in</button></p><p class="say" id="n-say" aria-live="polite">Only ordinary traffic so far.</p></div>
 </div></section>
 
-<section id="retina" data-stop="eye"><div class="caption">
-  <div class="panel title" style="--hue:#c9b6ff"><h2>Retinal Disease Prediction</h2><p class="what">Looks at an eye scan and says what it sees</p>
-    <p>A model that sorts scans of the back of the eye into healthy or one of three conditions. It got 94.8% right on scans it had never seen.</p>
-    <p class="stack">Python, TensorFlow, Keras and Streamlit</p>
-    <p class="links"><a class="do" href="https://github.com/AzimAbdulla10/OCT-Retinal-Disease-Prediction"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p></div>
-  <div class="panel rig"><fieldset class="pick"><legend>Draw an eye with</legend><div id="e-sick"></div></fieldset>
-    <label class="slide" for="e-drusen">Drusen<input id="e-drusen" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-cysts">Fluid<input id="e-cysts" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-growth">New vessels<input id="e-growth" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-grain">Grain<input id="e-grain" type="range" min="0" max="2" step="0.1" value="1"></label>
-    <p class="say" id="e-say" aria-live="polite"></p>
-    <p class="fine">The scans here are drawings, not patients' scans, and the answers are staged. A student project, not medical advice.</p></div>
+<section id="retina" data-stop="eye"><div class="words">
+  <h2>Retinal Disease Prediction</h2><p class="what">Looks at an eye scan and says what it sees</p>
+  <p>A model that sorts scans of the back of the eye into healthy or one of three conditions. It got 94.8% right on scans it had never seen.</p>
+  <p class="stack">Python, TensorFlow, Keras and Streamlit</p>
+  <p class="links"><a href="https://github.com/AzimAbdulla10/OCT-Retinal-Disease-Prediction"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p>
+  <div class="rig"><fieldset class="pick"><legend>Pick an eye</legend><div id="e-sick"></div></fieldset>
+    <label class="slide" for="e-drusen">Drusen<input id="e-drusen" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-cysts">Fluid<input id="e-cysts" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-growth">New vessels<input id="e-growth" type="range" min="0" max="1" step="0.05" value="0"></label>
+    <p class="say" id="e-say" aria-live="polite"></p></div>
+  <p class="fine"><span class="staged">The scans are drawings, not patients' scans, and the answers are staged.</span> A student project, not medical advice.</p>
 </div></section>
 
-<section id="skills" data-stop="kites"><div class="caption">
-  <div class="panel title" style="--hue:#ffcf24"><h2>Skills</h2><p>Every kite is something I work with, and its strings are tied to the projects I used it in. Pick one.</p></div>
-  <div class="panel rig"><fieldset class="pick tight"><legend class="vh">Skills</legend><div id="k-list"></div></fieldset><p class="say" id="k-say" aria-live="polite"></p>
-    <label class="slide" for="k-wind">Wind<output id="k-wind-t"></output><input id="k-wind" type="range" min="0" max="3" step="0.1" value="1"></label></div>
-  <div class="panel small bare"><p>Python, Swift, Kotlin, Flutter, Dart, TypeScript, React, JavaScript, SQL, Scikit-learn, TensorFlow, Pandas, NumPy, FastAPI, Flask, MySQL, SQLite, Frappe, ERPNext, PySide6, Gemini API and WNTR/EPANET.</p></div>
-  <div class="panel small"><p>I also work with Java, C, MongoDB, Git, Linux and Puppeteer. My core subjects are data structures and algorithms, object-oriented programming, databases, operating systems, computer networks and machine learning.</p></div>
+<section id="skills" data-stop="kites"><div class="words">
+  <h2>Skills</h2><p class="what">Pick one to see where I used it</p>
+  <fieldset class="names"><legend class="vh">Skills</legend><div id="k-list"></div></fieldset><p class="say" id="k-say" aria-live="polite"></p>
+  <p class="bare">Python, Swift, Kotlin, Flutter, Dart, TypeScript, React, JavaScript, SQL, Scikit-learn, TensorFlow, Pandas, NumPy, FastAPI, Flask, MySQL, SQLite, Frappe, ERPNext, PySide6, Gemini API and WNTR/EPANET.</p>
+  <p class="fine">I also work with Java, C, MongoDB, Git, Linux and Puppeteer. My core subjects are data structures and algorithms, object-oriented programming, databases, operating systems, computer networks and machine learning.</p>
 </div></section>
 
-<section id="internships" data-stop="badges"><div class="caption">
-  <div class="panel title" style="--hue:#9fe0c0"><h2>Internships</h2><p class="road">Two badges on the line. Pull one and let go, or tap it to turn it over.</p></div>
-  <article class="panel" data-card="0"><h3>Soxo</h3><p class="what">Software Developer Intern, May to June 2026</p><ul><li>Fed biometric data into ERPNext check-ins, so attendance is worked out every day instead of by hand at month end. That made it about 97% faster and improved attendance by 30%.</li><li>Built a cross-platform work-from-home attendance app in Python and PySide6, tied into ERPNext.</li><li>Customised the company's ERPNext HR system with new forms, reports and dashboards for trends and rankings.</li></ul></article>
-  <article class="panel" data-card="1"><h3>Alpha Data</h3><p class="what">Software Development Intern, May to July 2025</p><ul><li>Built and maintained a full-stack internal web app in Flask, MySQL, HTML, CSS and JavaScript.</li><li>Added sign-in, role-based access and approval steps, with email updates through the Gmail API.</li><li>Wrote the form checks on the front end that catch bad data before it is saved.</li></ul></article>
+<section id="internships" data-stop="badges"><div class="words">
+  <h2>Internships</h2>
+  <article data-card="0"><h3>Soxo</h3><p class="when">Software Developer Intern, May to June 2026</p><ul><li>Fed biometric data into ERPNext check-ins, so attendance is worked out every day instead of by hand at month end. That made it about 97% faster and improved attendance by 30%.</li><li>Built a cross-platform work-from-home attendance app in Python and PySide6, tied into ERPNext.</li><li>Customised the company's ERPNext HR system with new forms, reports and dashboards for trends and rankings.</li></ul></article>
+  <article data-card="1"><h3>Alpha Data</h3><p class="when">Software Development Intern, May to July 2025</p><ul><li>Built and maintained a full-stack internal web app in Flask, MySQL, HTML, CSS and JavaScript.</li><li>Added sign-in, role-based access and approval steps, with email updates through the Gmail API.</li><li>Wrote the form checks on the front end that catch bad data before it is saved.</li></ul></article>
 </div></section>
 
-<section id="education" data-stop="school"><div class="caption">
-  <div class="panel title" style="--hue:#ffb86b"><h2>Education</h2><p class="road">My core subjects in a pile. The caps are early, I graduate in 2027.</p><p class="links road"><button class="do" id="e-toss">Toss the caps</button></p></div>
-  <article class="panel" data-card="0"><h3>VIT</h3><p class="what">B.Tech in Computer Science, 2023 to 2027</p>
-    <p class="mark"><b>8.94<svg viewBox="0 0 160 76" aria-hidden="true"><path pathLength="1" d="M30 11C70-4 134-1 154 25c16 27-36 48-84 47C22 71-5 55 4 33 13 13 56 2 104 8"/></svg></b> <span>CGPA<br>out of 10</span></p>
-    <ul class="medals"><li><svg aria-hidden="true"><use href="#medal"/></svg><b>Merit Scholarship</b> 2023-24</li><li><svg aria-hidden="true"><use href="#medal"/></svg><b>Merit Scholarship</b> 2025-26</li></ul>
+<section id="education" data-stop="school"><div class="words">
+  <h2>Education</h2>
+  <article data-card="0"><h3>VIT</h3><p class="when">B.Tech in Computer Science, 2023 to 2027</p>
+    <p class="mark"><b>8.94</b><span>CGPA out of 10</span></p>
+    <ul class="medals"><li><b>Merit Scholarship</b> 2023-24</li><li><b>Merit Scholarship</b> 2025-26</li></ul>
     <p>Both for being among the top 10 students in the B.Tech CSE program at Vellore Institute of Technology.</p></article>
-  <article class="panel" data-card="1"><h3>Abu Dhabi Indian School</h3><p class="what">AISSCE with Computer Science, 2021 to 2023</p><p>90% in Class 12.</p></article>
+  <article data-card="1"><h3>Abu Dhabi Indian School</h3><p class="when">AISSCE with Computer Science, 2021 to 2023</p><p>90% in Class 12.</p></article>
 </div></section>
 
-<section id="contact" data-stop="light"><div class="caption">
-  <div class="panel title" style="--hue:#ff7d8f"><h2>Get in touch</h2><p>End of the road. Write something, post it, and it opens in your own mail app.</p></div>
-  <form class="panel rig" id="c-form"><label class="write">Your message<textarea id="c-text" rows="4" required placeholder="Hi Azim,"></textarea></label><div class="row"><button class="do">Post it</button><button class="do plain" type="button" id="c-copy">Copy my email address</button></div><p class="say" id="c-say" aria-live="polite"></p></form>
-  <div class="panel"><ul class="reach"><li><a href="mailto:azim.abdulla.me@gmail.com">azim.abdulla.me@gmail.com</a></li><li><a href="https://www.linkedin.com/in/azim-abdulla-92b4b6279"><svg aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></li><li><a href="https://github.com/AzimAbdulla10"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a></li><li><a href="resume.pdf">Resume, one page</a></li></ul></div>
-  <footer class="panel small"><p>© 2026 Azim Abdulla. Drawn with <a href="lib/three-LICENSE.txt">three.js</a>. <a href="#start">Drive back to the start</a></p></footer>
+<section id="contact" data-stop="light"><div class="words">
+  <h2>Get in touch</h2><p>Write something and it opens in your own mail app.</p>
+  <form id="c-form"><label class="write">Your message<textarea id="c-text" rows="3" required placeholder="Hi Azim,"></textarea></label><p class="row"><button class="do">Post it</button><button class="do plain" type="button" id="c-copy">Copy my email address</button></p><p class="say" id="c-say" aria-live="polite"></p></form>
+  <ul class="reach"><li><a href="mailto:azim.abdulla.me@gmail.com">azim.abdulla.me@gmail.com</a></li><li><a href="https://www.linkedin.com/in/azim-abdulla-92b4b6279"><svg aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></li><li><a href="https://github.com/AzimAbdulla10"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a></li><li><a href="resume.pdf">Resume, one page</a></li></ul>
+  <footer class="fine"><span class="staged">The scenes are staged, and the companies and messages in them are made up. Drawn with <a href="lib/three-LICENSE.txt">three.js</a>.</span> ©&nbsp;2026&nbsp;Azim&nbsp;Abdulla. <a href="#start">Back to the start</a></footer>
 </div></section>
 </main>
 
-<dialog id="film" aria-labelledby="film-t"><form method="dialog"><h2 id="film-t"></h2><button class="do plain">Close</button></form><div></div></dialog>
+<dialog id="film" aria-labelledby="film-t"><form method="dialog"><h2 id="film-t"></h2><button>Close</button></form><div></div></dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,93 +1,90 @@
-/* Drives the trip: the page scrolls as a page, and the camera and the jeep follow it from stop to stop. */
-import { T, Kit, put } from './kit.js';
-import { Pen, SKY, U } from './ink.js';
-import { $, $$, clamp, lerp, ease, calm, sfx, Spring, el, rnd } from './base.js';
-import { GAP, stopX, road, coast, ground, plant, lamps, shores, Day, jeep } from './world.js';
+/* Drives the trip: the page scrolls as a page, and the camera, the jeep and the sun follow it from stop to stop. */
+import { T } from './kit.js';
+import { Lens, FADE, U } from './light.js';
+import { $, $$, clamp, lerp, ease, calm, stacked, Spring, el } from './base.js';
+import { GAP, stopX, road, ground, lamps, islands, light, jeep } from './world.js';
 import { STOPS } from './stops.js';
-import './paper.js';
+import './page.js';
 
-const pointer = { x: 0, y: 0, seen: false, still: 0 }, canvas = $('#sea'), tags = $('#tags'), sections = $$('[data-stop]'), N = sections.length, LONG = stopX(N - 1), root = document.documentElement;
-const phone = matchMedia('(max-width: 900px)');
-let pen; try { pen = new Pen(canvas); } catch (e) { root.classList.add('still'); console.info('No WebGL here, so the road stays a page.'); }
+const pointer = { x: 0, y: 0, seen: false, still: 0 }, canvas = $('#model'), tags = $('#tags'), film = $('#film'), sections = $$('[data-stop]'), N = sections.length, LONG = stopX(N - 1), root = document.documentElement;
+let lens; try { lens = new Lens(canvas); } catch (e) { root.classList.add('still'); console.info('No WebGL here, so the coast stays a page.'); }
 
 // ---------- the world ----------
-const scene = new T.Scene(), camera = new T.PerspectiveCamera(36, 1, 1, 6000), land = ground(scene, LONG), day = new Day(land), drift = shores(scene, LONG), ray = new T.Raycaster(), hits = [], live = [];
-const free = (x, z) => { const near = Math.abs((x + GAP / 2) - Math.floor((x + GAP / 2) / GAP) * GAP - GAP / 2); return near > (z > 13 ? 27 : 23) && Math.abs(z - road(x)) > 4.6 && z > coast(x) + 2.5; };
-plant(scene, LONG, free); lamps(scene, LONG);
+const FOV = 24, scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 1, 8, 1600), ray = new T.Raycaster(), hits = [];
+ground(scene, LONG); lamps(scene, LONG, x => Math.abs(x - Math.round(x / GAP) * GAP) > 20); islands(scene, LONG);
 
 const stops = sections.map((node, i) => {
-  const g = new T.Group(); g.position.x = stopX(i); scene.add(g); const mine = [], notes = [];
+  const g = new T.Group(); g.position.x = stopX(i); scene.add(g); const notes = [];
   const s = {
-    i, node, g, day, camera, pen, pointer, $: q => $(q, node), $$: q => $$(q, node), add: (...m) => { g.add(...m); return m[0]; },
-    setHour(h) { held = h; holder = i; clock.value = h % 24; dirty = 2; }, freeHour() { held = null; dirty = 2; },
-    /** Something to point at. where: a box size and place, or a mesh. what: { click, drag, hover, name }. */
-    pick(where, what) { let m = where; if (!m.isObject3D) { m = new T.Mesh(new T.BoxGeometry(...where.size), new T.MeshBasicMaterial()); m.position.set(...where.at); m.visible = false; g.add(m); } m.userData.do = what; m.userData.stop = i; mine.push(m); hits.push(m); return m; },
-    /** A note that hangs on a point in the scene. */
-    tag(html, at, name = '') { const n = el(`<div class="tag ${name}">${html}</div>`); tags.append(n); const t = { n, at: new T.Vector3(...at), on: true }; notes.push(t); return t; },
+    i, node, g, camera, lens, pointer, $: q => $(q, node), $$: q => $$(q, node), add: (...m) => { g.add(...m); return m[0]; },
+    /** Something to point at. where: a box size and place, or a mesh. what: { click, drag, down, up, hover }. */
+    pick(where, what) { let m = where; if (!m.isObject3D) { m = new T.Mesh(new T.BoxGeometry(...where.size), new T.MeshBasicMaterial()); m.position.set(...where.at); m.visible = false; g.add(m); } m.userData.do = what; m.userData.stop = i; hits.push(m); return m; },
+    /** Where the pointer meets the flat plane at height y, measured from this stop. */
+    under(y = 0) { ray.setFromCamera(pointer, camera); const { origin: o, direction: d } = ray.ray, t = (y - o.y) / d.y; return t > 0 ? new T.Vector3(o.x + d.x * t - g.position.x, y, o.z + d.z * t) : null; },
+    /** A few words on a thin line, over a point in the scene or, with 'under', below it. */
+    tag(words, at, under = '') { const n = el(`<p class="tag ${under}"><span></span></p>`); n.firstChild.textContent = words; tags.append(n); const t = { n, at: new T.Vector3(...at), on: true, up: under ? 0 : -100, say(w) { n.firstChild.textContent = w; }, flash(w, long = 2200) { t.say(w); t.on = true; clearTimeout(t.id); t.id = setTimeout(() => { t.on = false; }, long); } }; notes.push(t); return t; },
   };
-  return Object.assign(s, { hour: 12, view: {}, park: 0, notes, mine }, STOPS[node.dataset.stop]?.(s) || {});
+  return Object.assign(s, { sun: [-60, 38], pool: 40, power: 1, view: {}, park: 0, notes }, STOPS[node.dataset.stop]?.(s) || {});
 });
 
 // ---------- where the page is, as a number: 2.5 is half way from stop 2 to stop 3 ----------
 let marks = [], W = 0, H = 0, box = { x: 0, y: 0, w: 1, h: 1 }, middle = 0;
 function measure() {
-  const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; marks = sections.map(s => { const b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; }); middle = phone.matches ? H + (innerHeight - H) * .45 : innerHeight * .5;
-  if (phone.matches) box = { x: 0, y: 52, w: W, h: H - 84 }; else { const c = $('.caption').getBoundingClientRect(), left = c.right + 24; box = { x: left, y: 74, w: W - left - 24, h: H - 110 }; }
-  camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); pen?.size(W, H); dirty = 3;
+  const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; marks = sections.map(s => { const b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; }); middle = stacked.matches ? H + (innerHeight - H) * .45 : innerHeight * .5;
+  if (stacked.matches) { box = { x: 0, y: 56, w: W, h: H - 84 }; FADE.value.set(0, 0, .16, 0); } else { const right = $('.words').getBoundingClientRect().right, left = right + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((right - 90) / W, (right + 110) / W, 0, 0); }
+  camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H) && p !== null) lens.draw(scene, camera, look); dirty = 3;
 }
 function progress() { const m = scrollY + middle; if (m <= marks[0][1]) return [0, clamp((m - marks[0][0]) / (marks[0][1] - marks[0][0]))]; for (let i = 0; i < N; i++) { const [a, b] = marks[i]; if (m <= b) return m >= a ? [i, (m - a) / (b - a)] : [i - 1 + (m - marks[i - 1][1]) / (a - marks[i - 1][1]), .5]; } return [N - 1, 1]; }
+/** Goes back to the place of the last picture, after every height on the page has changed. */
+let place = [0, 0, 0, true]; const edge = () => stacked.matches ? H * .96 : 0;      // where a linked stop begins: scroll-padding-top in style.css
+function hold() { const [want, within, y, begun] = place, i = Math.floor(want), [a, b] = marks[i]; scrollTo({ top: y < 2 ? 0 : begun ? a - edge() : (want > i ? lerp(b, marks[i + 1][0], want - i) : lerp(a, b, within)) - middle, behavior: 'instant' }); }
 
-const VIEW = { x: 0, y: 4, z: -2, yaw: 0, pitch: 11, w: 34, h: 26 }, tall = Math.tan(18 * Math.PI / 180) * 2, look = new T.Vector3();
-const reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w);
+const VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w);
 function aim(p, within) {
-  const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), f = p - i, t = ease(f), a = { ...VIEW, ...stops[i].view }, b = { ...VIEW, ...stops[j].view }, k = key => lerp(a[key], b[key], t), rise = Math.sin(f * Math.PI), yaw = (k('yaw') + (within - .5) * 5 * (1 - rise)) * Math.PI / 180, pitch = (k('pitch') + rise * 3) * Math.PI / 180, far = lerp(reach(a), reach(b), t) * (1 + rise * .12);
-  look.set(lerp(stopX(i) + a.x, stopX(j) + b.x, t), k('y'), k('z')); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * far, look.y + Math.sin(pitch) * far, look.z + Math.cos(yaw) * Math.cos(pitch) * far); camera.lookAt(look); camera.updateMatrixWorld(); return i + (f > .5 ? 1 : 0);
+  const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), f = p - i, t = ease(f), a = { ...VIEW, ...stops[i].view }, b = { ...VIEW, ...stops[j].view }, k = key => lerp(a[key], b[key], t), rise = Math.sin(f * Math.PI), yaw = (k('yaw') + (within - .5) * 4 * (1 - rise)) * Math.PI / 180, pitch = (k('pitch') + rise * 4) * Math.PI / 180, far = lerp(reach(a), reach(b), t) * (1 + rise * .1);
+  look.set(lerp(stopX(i) + a.x, stopX(j) + b.x, t), k('y'), k('z')); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * far, look.y + Math.sin(pitch) * far, look.z + Math.cos(yaw) * Math.cos(pitch) * far); camera.lookAt(look); camera.updateMatrixWorld(); U.uFog.value.set(far * 1.12, far * 1.12 + 210); U.uPool.value.set(look.x, look.z, lerp(stops[i].pool, stops[j].pool, t), lerp(stops[i].power, stops[j].power, t) * (1 - rise * .55)); return i + (f > .5 ? 1 : 0);
 }
 
 // ---------- the jeep ----------
-const ride = jeep(); scene.add(ride.group); let faced = 1, turn = new Spring(0, 60, 11), was = null;
-function drive(p, dt, t) { const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), x = lerp(stopX(i) + stops[i].park, stopX(j) + stops[j].park, ease(p - i)), v = was === null ? 0 : x - was; was = x; if (Math.abs(v) > .01) faced = Math.sign(v); turn.to = faced > 0 ? 0 : Math.PI; const g = ride.group; g.position.set(x, 0, road(x) - 1.45); g.rotation.y = turn.step(dt) - .02 * Math.cos(x * .019 + .6); ride.wheels.forEach(w => { w.rotation.z -= Math.abs(v) / .57; }); ride.body.position.y = calm.matches ? 0 : Math.sin(t * 34) * .008 + Math.min(.05, Math.abs(v) * .12) * Math.sin(x * 2.4); }
-
-// ---------- controls that belong to the whole coast ----------
-const clock = $('#hour'), clockT = $('#hour-t'), hhmm = h => { const q = Math.round(h * 4) % 96; return `${String(q >> 2).padStart(2, '0')}:${String(q % 4 * 15).padStart(2, '0')}`; }; let held = null, holder = -1, hour = null;      // the hour someone set, and the stop that set it
-clock.addEventListener('input', () => { held = +clock.value; holder = -1; dirty = 2; }); $('#auto').addEventListener('click', () => { held = null; dirty = 2; sfx.tap(); });
-$('#rain').addEventListener('change', e => { rain = e.target.checked ? 1 : 0; sfx.tap(); dirty = 2; }); $('#sound').addEventListener('change', e => { sfx.on = e.target.checked; sfx.tap(); }); let rain = 0, wet = 0;
-$('#horn').addEventListener('click', () => { sfx.horn(); birds.scare = 1; ride.body.rotation.z = .06; setTimeout(() => { ride.body.rotation.z = 0; }, 120); dirty = 2; });
-const kGull = new Kit(); kGull.cut([[0, 0], [.7, .34], [1.5, .1], [.75, .16]], .3, '#fff').cut([[0, 0], [-.7, .34], [-1.5, .1], [-.75, .16]], .3, '#fff').ball(.2, '#fff', { s: [.7, .7, 1.8] }, 8); const birds = { m: kGull.many(16), scare: 0, off: 0 }; scene.add(birds.m);
+const ride = jeep(); scene.add(ride.group); let faced = 1, was = null, gone = 0; const turn = new Spring(0, 60, 12);
+function drive(p, dt) { const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), x = lerp(stopX(i) + stops[i].park, stopX(j) + stops[j].park, ease(p - i)), v = was === null ? 0 : x - was; was = x; gone = v * gone < 0 ? v : gone + v; if (Math.abs(gone) > 2) faced = Math.sign(gone); turn.to = faced > 0 ? 0 : Math.PI; const g = ride.group; g.position.set(x, -.16, road(x) - 1.35); g.rotation.y = turn.step(dt) - .025 * Math.cos(x * .019 + .6); ride.wheels.forEach(w => { w.rotation.z -= Math.abs(v) / .57; }); const c = Math.cos(g.rotation.y), d = Math.sin(g.rotation.y); U.uHeadAt.value.set(g.position.x + c * 2.1, 1.1, g.position.z - d * 2.1); U.uHeadTo.value.set(c, -.13, -d).normalize(); }
 
 // ---------- pointing at things ----------
 const at = new T.Vector2(); let over = null, grip = null;
 const find = e => { const r = canvas.getBoundingClientRect(); at.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(at, camera); return ray.intersectObjects(hits.filter(h => h.userData.stop === here && !h.userData.off), false)[0]; };
-canvas.addEventListener('pointermove', e => { dirty = Math.max(dirty, 1); if (grip) return grip.do.drag?.(e.clientX - grip.x, e.clientY - grip.y, grip); const h = find(e), m = h?.object || null; if (m !== over) { over?.userData.do.hover?.(false); over = m; m?.userData.do.hover?.(true); canvas.style.cursor = m ? (m.userData.do.drag ? 'grab' : 'pointer') : ''; } });
-canvas.addEventListener('pointerdown', e => { const h = find(e); if (!h) return; const d = h.object.userData.do; grip = { do: d, x: e.clientX, y: e.clientY, point: h.point }; d.down?.(grip); if (d.drag) { canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; } });
-addEventListener('pointerup', e => { if (grip && Math.hypot(e.clientX - grip.x, e.clientY - grip.y) < 8) grip.do.click?.(grip); grip?.do.up?.(); grip = null; canvas.style.cursor = ''; dirty = 2; });
+const hand = (m, grab = 'grab') => { const d = m?.userData.do; canvas.style.cursor = !d || d.plain ? '' : d.drag ? grab : 'pointer'; };
+canvas.addEventListener('pointermove', e => { dirty = Math.max(dirty, 1); if (grip) return grip.do.drag?.(e.clientX - grip.x, e.clientY - grip.y, grip); const m = find(e)?.object || null; if (m !== over) { over?.userData.do.hover?.(false); over = m; m?.userData.do.hover?.(true); hand(m); } });
+canvas.addEventListener('pointerdown', e => { const h = !e.button && !e.ctrlKey && find(e); if (!h) return; const d = h.object.userData.do; grip = { do: d, x: e.clientX, y: e.clientY, point: h.point }; d.down?.(grip); if (d.drag) { canvas.setPointerCapture(e.pointerId); hand(h.object, 'grabbing'); } });
+addEventListener('pointerup', e => { if (grip && Math.hypot(e.clientX - grip.x, e.clientY - grip.y) < 8) grip.do.click?.(grip); grip?.do.up?.(); grip = null; hand(over); dirty = 2; });
+canvas.addEventListener('pointerleave', () => { if (grip) return; over?.userData.do.hover?.(false); over = null; canvas.style.cursor = ''; });
 addEventListener('pointercancel', () => { grip?.do.up?.(); grip = null; });       // the finger turned out to be scrolling
+addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); if (r.width) Object.assign(pointer, { x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2, seen: e.pointerType === 'mouse', still: 0 }); }, { passive: true, capture: true });
 
-addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); Object.assign(pointer, { x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2, seen: true, still: 0 }); }, { passive: true });
-
-// ---------- the strip map at the top ----------
-const strip = $$('#route a'), pin = $('#pin'); let here = -1;
-const name = i => { strip.forEach((a, k) => a.toggleAttribute('aria-current', k === i)); $('#where').textContent = strip[i].textContent; };
+// ---------- the line at the top ----------
+const route = $$('#route a'), pin = $('#pin'); let here = -1;
+const name = i => { route.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); $('#where').firstChild.data = route[i].textContent; };
 
 // ---------- every frame ----------
-let p = null, last = 0, drawn = 0, dirty = 3, time = 0, night = false; const spot = new T.Vector3();
+let p = null, last = 0, drawn = 0, dirty = 3, time = 0, count = 0; const unseen = [...stops], spot = new T.Vector3(), sway = new Spring(0, 8, 6), lift = new Spring(0, 8, 6);
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; if (!marks.length) return; time += dt; const [want, within] = progress(), still = calm.matches;
-  if (p === null || still) { const to = still ? Math.round(want) : want; if (p !== to) dirty = 2; p = to; } else { const gap = want - p; p += Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 7)), dt * 9); if (Math.abs(want - p) < 1e-4) p = want; }
-  if (still && !dirty && now - drawn < 800) return; drawn = now; if (dirty) dirty--;       // with less motion: only after something changed, plus a slow heartbeat
-  const now_ = aim(p, still ? .5 : within); if (now_ !== here) { stops[here]?.leave?.(); if (held !== null && holder === here) held = null; here = now_; name(here); stops[here].enter?.(); }
-  const i = Math.min(N - 1, Math.floor(p)), trip = lerp(stops[i].hour, stops[Math.min(N - 1, i + 1)].hour, ease(p - i)), aimAt = held ?? trip; if (hour === null || still) hour = aimAt; else { let d = aimAt - hour; if (held !== null) { d = ((d % 24) + 36) % 24 - 12; } hour += d * (1 - Math.exp(-dt * 5)); } day.set(hour); const dark = U.uGlow.value > .5; if (dark !== night) { night = dark; root.toggleAttribute('data-night', dark); }
-  if (held === null) clock.value = hour % 24; clockT.textContent = hhmm(day.hour); $('#auto').hidden = held === null;
-  U.uTime.value = still ? 1 : time; wet += (rain - wet) * (1 - Math.exp(-dt * 3)); U.uWind.value = (stops[here].wind ?? 1) + wet * 1.6; pointer.still += dt; if (pen) { SKY.uRain.value = wet * .8; pen.last.material.uniforms.uBoil.value = still ? 0 : 1; day.hang(camera); }
-  if (rain) U.uLit.value.multiplyScalar(lerp(1, .84, wet)); drive(p, dt, time); drift(time);
-  birds.off = clamp(birds.off + (birds.scare ? dt * .7 : -dt * .12), 0, 1); if (birds.off === 1) birds.scare = 0; for (let k = 0; k < 16; k++) { const a = time * (.25 + rnd(k) * .2) + k * 1.7, away = ease(birds.off) * 40, bx = ride.group.position.x + Math.cos(a) * (12 + rnd(k + 2) * 16 + away) + 6; put(birds.m, k, { x: bx, y: 11 + rnd(k + 4) * 7 + away * .6 + Math.sin(time * 1.1 + k), z: -12 + Math.sin(a) * 9 - away, ry: Math.sin(a) * .7, rz: Math.sin(time * 5 + k * 2) * .22, s: .75 }); }
-  stops.forEach((s, k) => { const near = Math.abs(p - k) < 1.05; s.g.visible = near || !!s.always; if (near) s.step?.(dt, time, Math.abs(p - k)); const show = near && Math.abs(p - k) < .3; for (const n of s.notes) { const v = show && n.on; if (v !== n.seen) { n.seen = v; n.n.classList.toggle('on', v); } if (v) { spot.copy(n.at).add(s.g.position).project(camera); const x = (spot.x * .5 + .5) * W, half = n.n.offsetWidth / 2 + 8, inside = clamp(x, Math.min(W / 2, Math.max(0, box.x - 16) + half), Math.max(W / 2, W - half)); n.n.style.setProperty('--tip', `${clamp(x - inside, 28 - half, half - 28).toFixed(1)}px`); n.n.style.transform = `translate(${inside.toFixed(1)}px,${((.5 - spot.y * .5) * H).toFixed(1)}px) translate(-50%,-100%)`; } } });
-  pin.style.setProperty('--p', p / (N - 1)); if (pen) { pen.draw(scene, camera, look); if (!still && time > 2 && document.hasFocus()) pen.watch(dt); }
+  requestAnimationFrame(frame); const still = calm.matches, dt = still ? Math.min(1, (now - drawn) / 1000) : Math.min(.05, (now - last) / 1000); last = now; if (!marks.length || film.open) return; const [want, within] = progress(); place = [want, within, scrollY, Math.abs(marks[Math.floor(want)][0] - scrollY - edge()) < 40];
+  if (p === null || still) { const to = still ? Math.round(want) : want; if (p !== to) dirty = 2; p = to; } else { const gap = want - p; p += Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 6)), dt * 9); if (Math.abs(want - p) < 1e-4) p = want; }
+  if (still && !dirty && now - drawn < 800) return; drawn = now; time += dt; if (dirty) dirty--;       // with less motion: only after something changed, plus a slow heartbeat
+  // while the page rests, each stop is drawn once behind this one, so that none has to be loaded on arrival
+  if (unseen.length && p === want && ++count % 9 === 0) { const s = unseen.shift(); if (!s.g.visible) { s.g.visible = true; aim(s.i, .5); lens?.draw(scene, camera, look); } }
+  const now_ = aim(p, still ? .5 : within); if (now_ !== here) { stops[here]?.leave?.(); here = now_; name(here); stops[here].enter?.(); }
+  const i = Math.min(N - 1, Math.floor(p)), a = stops[i].sun, b = stops[Math.min(N - 1, i + 1)].sun, t = ease(p - i), sun = [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+  sway.to = pointer.seen ? pointer.x * 13 : 0; lift.to = pointer.seen ? pointer.y * 5 : 0; pointer.still += dt; U.uTime.value = still ? 1 : time; drive(p, dt);
+  stops.forEach((s, k) => { const near = Math.abs(p - k) < 1.05; if (s.g.visible && !near) s.gone?.(); s.g.visible = near; if (near) s.step?.(dt, time, Math.abs(p - k)); const show = near && Math.abs(p - k) < .3; for (const n of s.notes) { const v = show && n.on; if (v !== n.seen) { n.seen = v; n.n.classList.toggle('on', v); } if (v) { spot.copy(n.at).add(s.g.position).project(camera); const half = n.n.offsetWidth / 2 + 8, x = clamp((spot.x * .5 + .5) * W, half, W - half), y = Math.max((.5 - spot.y * .5) * H, box.y + n.n.offsetHeight); n.n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${n.up}%)`; } } });
+  const lead = stops.find(s => s.lamp && Math.abs(p - s.i) < 1); light(sun, [sway.step(dt), lift.step(dt)], lead && Object.assign(lead.lamp, { k: lead.lamp.on * (1 - ease(clamp(Math.abs(p - lead.i) * 1.6))) }));
+  pin.style.setProperty('--p', p / (N - 1)); if (lens) { if (!still && time > 2 && document.hasFocus()) lens.watch(dt); lens.draw(scene, camera, look); }
 }
-new ResizeObserver(measure).observe(document.body); addEventListener('resize', measure); addEventListener('scroll', () => { dirty = Math.max(dirty, 1); }, { passive: true }); phone.addEventListener('change', measure);
+new ResizeObserver(measure).observe(document.body); addEventListener('resize', () => { const [, end] = marks[N - 1] || [0, 0]; measure(); if (p !== null && Math.abs(marks[N - 1][1] - end) > 1) hold(); }); addEventListener('scroll', () => { dirty = Math.max(dirty, 1); }, { passive: true }); stacked.addEventListener('change', measure);
 for (const e of ['input', 'click', 'submit']) addEventListener(e, () => { dirty = Math.max(dirty, 4); });
-canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.add('still'); });
-measure(); requestAnimationFrame(frame); document.fonts.ready.then(measure);
+// a phone short of memory can drop the model and give it back later: until then the page is plain, at the same stop
+const plain = on => { const s = sections[Math.max(0, here)]; root.classList.toggle('still', on); pointer.seen = false; measure(); s.scrollIntoView({ behavior: 'instant' }); };
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); plain(true); }); canvas.addEventListener('webglcontextrestored', () => plain(false));
+measure(); document.fonts.ready.then(measure); (lens ? lens.warm(scene, camera) : Promise.resolve()).then(() => requestAnimationFrame(now => { measure(); last = now; frame(now); canvas.classList.add('on'); }));
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('up')));      // from the second frame on: things may fade now, and a lost script no longer brings the plain page
-addEventListener('load', () => { if (scrollY < 2) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); });      // Safari can lose the jump to a linked stop on a first visit
-export { stops, day, scene, camera, pen };
+addEventListener('load', () => { if (scrollY < 2 && performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); });      // Safari can lose the jump to a linked stop on a first visit
+export { stops, scene, camera, lens };
