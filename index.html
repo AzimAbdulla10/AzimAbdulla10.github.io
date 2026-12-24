@@ -126,14 +126,14 @@
 </div></section>
 
 <section id="retina" data-stop="eye"><div class="words">
-  <h2>Retinal Disease Prediction</h2><p class="what">Looks at an eye scan and says what it sees</p>
-  <p>A model that sorts scans of the back of the eye into healthy or one of three conditions. It got 94.8% right on scans it had never seen.</p>
+  <h2>Retinal Disease Prediction</h2><p class="what">Deep learning on retinal OCT scans</p>
+  <p>I built this platform to classify retinal OCT scans as healthy, CNV, DME or drusen. Its fine-tuned MobileNetV3 network reached 94.8% accuracy on 10,934 unseen scans and scores the confidence of every prediction.</p>
   <p class="stack">Python, TensorFlow, Keras and Streamlit</p>
   <p class="links"><a href="https://github.com/AzimAbdulla10/OCT-Retinal-Disease-Prediction"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p>
   <div class="rig"><fieldset class="pick"><legend>Pick an eye</legend><div id="e-sick"></div></fieldset>
     <label class="slide" for="e-drusen">Drusen<input id="e-drusen" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-cysts">Fluid<input id="e-cysts" type="range" min="0" max="1" step="0.05" value="0"></label><label class="slide" for="e-growth">New vessels<input id="e-growth" type="range" min="0" max="1" step="0.05" value="0"></label>
     <p class="say" id="e-say" aria-live="polite"></p></div>
-  <p class="fine"><span class="staged">The scans are drawings, not patients' scans, and the answers are staged.</span> A student project, not medical advice.</p>
+  <p class="fine"><span class="staged">Drawn scans, staged answers.</span> Not medical advice.</p>
 </div></section>
 
 <section id="skills" data-stop="kites"><div class="words">
