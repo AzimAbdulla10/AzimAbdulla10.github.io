@@ -117,8 +117,8 @@
 </div></section>
 
 <section id="nids" data-stop="harbour"><div class="words">
-  <h2>Live Packet NIDS</h2><p class="what">Spots network attacks in live traffic</p>
-  <p>It watches the traffic on a network and raises the alarm when something looks like an attack, using fixed rules and two trained models.</p>
+  <h2>Live Packet NIDS</h2><p class="what">Hybrid intrusion detection on live traffic</p>
+  <p>I engineered this system to reconstruct network flows from raw packets and detect attacks in real time. It combines signature rules, a Random Forest and an Isolation Forest, and correlates their alerts into single incidents. The classifier reached 99.9% accuracy on 6,000 held-out CIC-IDS2017 flows.</p>
   <p class="stack">Python, Scapy, Scikit-learn, Streamlit and SQLite</p>
   <p class="links"><a href="https://github.com/AzimAbdulla10/live-packet-nids"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p>
   <div class="rig"><fieldset class="pick"><legend>Send in</legend><div><label><input type="radio" name="n-kind" value="scan" checked><span>Port scan</span></label><label><input type="radio" name="n-kind" value="flood"><span>SYN flood</span></label><label><input type="radio" name="n-kind" value="slow"><span>Slow DDoS</span></label><label><input type="radio" name="n-kind" value="odd"><span>Unknown</span></label></div></fieldset>
