@@ -30,7 +30,7 @@ const stops = sections.map((node, i) => {
 // ---------- where the page is, as a number: 2.5 is half way from stop 2 to stop 3 ----------
 // Beside the model the words stay in their place and only change (.stay in style.css). The page then has one short step from stop to stop, with the jeep parked at either end of it. In a low window they shrink a little for that, by a sixth at most. On a phone or in a lower window they scroll past, as on any page.
 const PARKED = .16; let marks = [], W = 0, H = 0, box = { x: 0, y: 0, w: 1, h: 1 }, middle = 0, side = 0, step = 1, stay = false, fresh = true;
-const show = i => sections.forEach((s, k) => { s.classList.toggle('off', k !== i && s.classList.contains('on')); s.classList.toggle('on', k === i); });
+const show = i => sections.forEach((s, k) => { s.classList.toggle('off', !calm.matches && k !== i && s.classList.contains('on')); s.classList.toggle('on', k === i); });
 /** The jump to a linked stop, on a first visit only: a page that is loaded again goes back to where it was by itself. */
 const land = () => { if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
 function measure() {
