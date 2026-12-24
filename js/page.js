@@ -3,8 +3,10 @@ import { $, $$ } from './base.js';
 document.documentElement.classList.add('drawn');
 
 $$('input').forEach(i => { if (/checkbox|radio/.test(i.type)) i.checked = i.defaultChecked; else i.value = i.defaultValue; });      // Firefox brings old positions back after a reload, the scenes start fresh
-const fill = i => i.style.setProperty('--v', (i.value - i.min) / (i.max - i.min)); $$('[type=range]').forEach(fill);
+const fill = i => { const v = (i.value - i.min) / (i.max - i.min); i.style.setProperty('--v', v); if (i.max === '1') i.setAttribute('aria-valuetext', `${Math.round(v * 100)} percent`); }; $$('[type=range]').forEach(fill);
 addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); });
+/** What stands beside a slider is what a screen reader says for it: 15:15, not 15.25. */
+$$('.slide').forEach(l => { const i = $('input', l), o = $('output', l); if (!o) return; const tell = () => i.setAttribute('aria-valuetext', o.textContent); o.setAttribute('aria-live', 'off'); new MutationObserver(tell).observe(o, { childList: true }); tell(); });
 export const setSlide = (i, v) => { i.value = v; fill(i); };
 
 const film = $('#film'), hole = $('div', film), show = (title, ...nodes) => { $('#film-t').textContent = title; hole.replaceChildren(...nodes); film.showModal(); };

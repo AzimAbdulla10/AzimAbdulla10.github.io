@@ -31,7 +31,7 @@ export default function sony(s) {
 
   const q = s.$, ears = new Listening(), list = q('#h-preset'), rows = q('#h-bands'), modes = s.$$('[name="h-mode"]'), play = q('#h-play'), note = s.tag('', [0, 9.1, MID]); note.on = false;
   let vals = [0, 0, 0, 0, 0, 0], mode = 'cancel'; const noise = new Spring(0, 14, 7.5), front = new Spring(0, 9, 6), high = ORDER.map(() => new Spring(0, 160, 22)), tell = words => { q('#h-say').textContent = words; };
-  list.innerHTML = [...Object.keys(PRESETS), 'Custom'].map(n => `<option>${n}</option>`).join(''); rows.innerHTML = names.map((n, i) => `<label><input type="range" min="-10" max="10" value="0" data-i="${i}" aria-label="${i < 5 ? `${BANDS[i]} hertz` : n}"><span>${n}</span></label>`).join('');
+  list.innerHTML = [...Object.keys(PRESETS), 'Custom'].map(n => `<option>${n}</option>`).join(''); rows.innerHTML = names.map((n, i) => `<label><input type="range" min="-10" max="10" value="0" data-i="${i}" aria-label="${i < 5 ? `${n} hertz` : n}"><span>${n}</span></label>`).join('');
   const show = () => { vals.forEach((v, i) => setSlide(rows.children[i].firstChild, v)); ears.set({ bands: vals.slice(0, 5), bass: vals[BASS], mode }); };
   const setMode = m => { mode = m; modes.find(r => r.value === m).checked = true; noise.to = MODES[m][1]; show(); tell({ cancel: 'It is quiet around the headphones.', ambient: 'Some of the room comes through.', off: 'All the noise comes through.' }[m]); };
   modes.forEach(r => r.addEventListener('change', () => setMode(r.value))); s.pick({ size: [7.4, 8, 5], at: [0, 5, MID] }, { click() { setMode({ off: 'cancel', cancel: 'ambient', ambient: 'off' }[mode]); note.flash(MODES[mode][0]); } });
