@@ -109,7 +109,7 @@ let held = null; addEventListener('focusin', e => { const s = stay && e.target !
 // one press of Page Down, Page Up or Space is one stop: the browser's own jump is a little longer than a step, so it left some out
 let aimed = 0, pressed = -1e4; for (const type of ['wheel', 'click', 'touchmove']) addEventListener(type, () => { pressed = -1e4; }, { passive: true });      // quick presses add up, until something else moves the page
 addEventListener('keydown', e => {
-  const end = ['Home', 'End'].indexOf(e.key), way = e.key === 'PageDown' || e.key === ' ' && !e.shiftKey ? 1 : e.key === 'PageUp' || e.key === ' ' ? -1 : 0; if (end < 0 && !way || !stay || film.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(e.key === ' ' ? 'button, input, select, textarea' : 'input:not([type=radio]), select, textarea')) return;
+  const end = ['Home', 'End'].indexOf(e.key), way = e.key === 'PageDown' || e.key === ' ' && !e.shiftKey ? 1 : e.key === 'PageUp' || e.key === ' ' ? -1 : 0; if (end < 0 && !way || !stay || film.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !e.target.closest('[data-stop]:not(.on)') && e.target.closest(e.key === ' ' ? 'button, input, select, textarea' : 'input:not([type=radio]), select, textarea')) return;
   const now = performance.now(); if (end >= 0) { aimed = end * (N - 1); pressed = now; return; }      // the browser goes there by itself
   e.preventDefault(); if (e.repeat && now - pressed < 350) return; aimed = clamp((now - pressed < 900 ? aimed : nearest(scrollY / step)) + way, 0, N - 1); pressed = now; scrollTo({ top: aimed * step });
 });
