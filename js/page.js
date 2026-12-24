@@ -14,7 +14,7 @@ addEventListener('pointercancel', () => { if (thumb) thumb.i.value = thumb.v; th
 $$('.slide').forEach(l => { const i = $('input', l), o = $('output', l); if (!o) return; const tell = () => i.setAttribute('aria-valuetext', o.textContent); o.setAttribute('aria-live', 'off'); new MutationObserver(tell).observe(o, { childList: true }); tell(); });
 export const setSlide = (i, v) => { i.value = v; fill(i); };
 
-const menu = $('#route'), old = !menu.hidePopover; if (old) $('#where').addEventListener('click', () => menu.classList.toggle('open'));      // Safari 16 has no popover yet
+const menu = $('#route'), old = !menu.hidePopover; if (old) { $('#where').addEventListener('click', () => menu.classList.toggle('open')); addEventListener('pointerdown', e => { if (!e.target.closest('#route, #where')) menu.classList.remove('open'); }); }      // Safari 16 has no popover yet
 const film = $('#film'), hole = $('div', film), show = (title, ...nodes) => { $('#film-t').textContent = title; hole.replaceChildren(...nodes); film.showModal(); hole.scrollLeft = nodes[1] ? 0 : (hole.scrollWidth - hole.clientWidth) / 2; };
 document.addEventListener('click', e => {
   const reel = e.target.closest('[data-film]'), look = e.target.closest('[data-shots]'), stop = e.target.closest('#route a');
