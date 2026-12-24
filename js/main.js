@@ -47,7 +47,7 @@ function progress() {
   const m = scrollY + middle; if (m <= marks[0][1]) return [0, clamp((m - marks[0][0]) / (marks[0][1] - marks[0][0]))]; for (let i = 0; i < N; i++) { const [a, b] = marks[i]; if (m <= b) { if (m >= a) return [i, (m - a) / (b - a)]; const g = (m - marks[i - 1][1]) / (a - marks[i - 1][1]); return [i - 1 + g, 1 - g]; } } return [N - 1, 1];
 }
 /** Goes back to the place of the last picture, after every height on the page has changed. */
-let place = [0, 0, 0, true]; const edge = () => stacked.matches ? H * .96 : 0;      // where a linked stop begins: scroll-padding-top in style.css
+let place = [0, 0, 0, true]; const edge = () => stacked.matches ? H - 12 : 0;      // where a linked stop begins: scroll-padding-top in style.css
 function hold() { const [want, within, y, begun] = place, i = Math.floor(want), f = want - i, [a, b, top] = marks[i]; scrollTo({ top: y < 2 ? 0 : stay ? (f ? i + PARKED + f * (1 - 2 * PARKED) : i + (within - .5) * 2 * PARKED) * step : begun ? top - edge() : (f ? lerp(b, marks[i + 1][0], f) : lerp(a, b, within)) - middle, behavior: 'instant' }); }
 
 const nearest = v => Math.ceil(v - .5), VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w), cam = {};
