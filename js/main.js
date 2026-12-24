@@ -29,7 +29,7 @@ const stops = sections.map((node, i) => {
 
 // ---------- where the page is, as a number: 2.5 is half way from stop 2 to stop 3 ----------
 // Beside the model the words stay in their place and only change (.stay in style.css). The page then has one short step from stop to stop, with the jeep parked at either end of it. In a low window they shrink a little for that, by a sixth at most. On a phone or in a lower window they scroll past, as on any page.
-const PARKED = .16; let marks = [], W = 0, H = 0, box = { x: 0, y: 0, w: 1, h: 1 }, middle = 0, side = 0, step = 1, stay = false;
+const PARKED = .16; let marks = [], W = 0, H = 0, box = { x: 0, y: 0, w: 1, h: 1 }, middle = 0, side = 0, step = 1, stay = false, fresh = true;
 const show = i => sections.forEach((s, k) => { s.classList.toggle('off', k !== i && s.classList.contains('on')); s.classList.toggle('on', k === i); });
 /** The jump to a linked stop, on a first visit only: a page that is loaded again goes back to where it was by itself. */
 const land = () => { if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
@@ -38,7 +38,7 @@ function measure() {
   stay = !stacked.matches && !root.classList.contains('still') && (innerHeight - 90) / tall > (had ? .83 : .84); root.classList.toggle('stay', stay); const fit = stay ? Math.min(1, (innerHeight - 90) / tall) : 1; root.style.setProperty('--fit', fit.toFixed(4));
   const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; marks = sections.map((s, i) => { const b = s.getBoundingClientRect(); return [b.top + y + (i ? innerHeight * .2 : 0), b.bottom + y, b.top + y]; }); middle = stacked.matches ? H + (innerHeight - H) * .45 : innerHeight * .5; step = marks[1][2] - marks[0][2];      // the jeep stands from marks[i][0] to marks[i][1]. It arrives a little after the top of a stop, while the title comes up
   if (stacked.matches) { box = { x: 0, y: 56, w: W, h: H - 84 }; FADE.value.set(0, 0, .16, 0); } else { side = words.offsetLeft + words.offsetWidth * fit; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0, 0); }
-  camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H) && p !== null) lens.draw(scene, camera, look); dirty = 3;
+  camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H)) { fresh = true; if (p !== null) lens.draw(scene, camera, look); } dirty = 3;
   if (stay !== had) p === null ? land() : hold(); if (p === null) show(Math.round(progress()[0]));
 }
 function progress() {
@@ -49,17 +49,23 @@ function progress() {
 let place = [0, 0, 0, true]; const edge = () => stacked.matches ? H * .96 : 0;      // where a linked stop begins: scroll-padding-top in style.css
 function hold() { const [want, within, y, begun] = place, i = Math.floor(want), f = want - i, [a, b, top] = marks[i]; scrollTo({ top: y < 2 ? 0 : stay ? (f ? i + PARKED + f * (1 - 2 * PARKED) : i + (within - .5) * 2 * PARKED) * step : begun ? top - edge() : (f ? lerp(b, marks[i + 1][0], f) : lerp(a, b, within)) - middle, behavior: 'instant' }); }
 
-const VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w);
-function aim(p, within) {
-  const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), f = p - i, t = ease(f), a = { ...VIEW, ...stops[i].view }, b = { ...VIEW, ...stops[j].view }, k = key => lerp(a[key], b[key], t), rise = Math.sin(f * Math.PI), yaw = (k('yaw') + (within - .5) * 4 * (1 - rise)) * Math.PI / 180, pitch = (k('pitch') + rise * 4) * Math.PI / 180, far = lerp(reach(a), reach(b), t) * (1 + rise * .1);
-  look.set(lerp(stopX(i) + a.x, stopX(j) + b.x, t), k('y'), k('z')); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * far, look.y + Math.sin(pitch) * far, look.z + Math.cos(yaw) * Math.cos(pitch) * far); camera.lookAt(look); camera.updateMatrixWorld(); U.uFog.value.set(far * 1.12, far * 1.12 + 210); U.uPool.value.set(look.x, look.z, lerp(stops[i].pool, stops[j].pool, t), lerp(stops[i].power, stops[j].power, t) * (1 - rise * .2));
-  if (stay) FADE.value.set((side + 100 * rise - 90) / W, (side + 70 * rise + 110) / W, 0, 0);      // what leaves goes dark before it gets behind the words
+const VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w), cam = {};
+/** From one stop to the next the drive starts and ends slowly. At speed it runs straight on past the stops between. */
+let pace = 0; const fast = () => ease(clamp((Math.abs(pace) - 2.5) / 3)), flow = f => lerp(ease(f), f, fast());
+/** part: how much of the way to its new place the camera may go now. So on a quick trip past many stops it glides, and doesn't nod at every one. */
+function aim(p, within, part = 1) {
+  const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), f = p - i, t = flow(f), s = stops[i], e = stops[j], a = { ...VIEW, ...s.view }, b = { ...VIEW, ...e.view }, mix = (m, n) => lerp(m, n, t), rise = Math.sin(f * Math.PI);
+  const to = { y: mix(a.y, b.y), z: mix(a.z, b.z), yaw: mix(a.yaw, b.yaw) + (within - .5) * 4 * (1 - rise), pitch: mix(a.pitch, b.pitch) + rise * 4, far: mix(reach(a), reach(b)) * (1 + rise * .1), rise, pool: mix(s.pool, e.pool), power: mix(s.power, e.power) * (1 - rise * .2), from: mix(s.sun[0], e.sun[0]), up: mix(s.sun[1], e.sun[1]) };
+  for (const k in to) cam[k] = part < 1 ? lerp(cam[k], to[k], part) : to[k];
+  const yaw = cam.yaw * Math.PI / 180, pitch = cam.pitch * Math.PI / 180, far = cam.far; look.set(mix(stopX(i) + a.x, stopX(j) + b.x), cam.y, cam.z); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * far, look.y + Math.sin(pitch) * far, look.z + Math.cos(yaw) * Math.cos(pitch) * far); camera.lookAt(look); camera.updateMatrixWorld(); U.uFog.value.set(far * 1.12, far * 1.12 + 210); U.uPool.value.set(look.x, look.z, cam.pool, cam.power);
+  if (stay) FADE.value.set((side + 100 * cam.rise - 90) / W, (side + 70 * cam.rise + 110) / W, 0, 0);      // what leaves goes dark before it gets behind the words
   return i + (f > .5 ? 1 : 0);
 }
 
 // ---------- the jeep ----------
-const ride = jeep(); scene.add(ride.group); let faced = 1, was = null, gone = 0; const turn = new Spring(0, 60, 12);
-function drive(p, dt) { const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), x = lerp(stopX(i) + stops[i].park, stopX(j) + stops[j].park, ease(p - i)), v = was === null ? 0 : x - was; was = x; gone = v * gone < 0 ? v : gone + v; if (Math.abs(gone) > 2) faced = Math.sign(gone); turn.to = faced > 0 ? 0 : Math.PI; const g = ride.group; g.position.set(x, -.16, road(x) - 1.35); g.rotation.y = turn.step(dt) - 1.3 * BEND * Math.cos(x * BEND + .6); ride.wheels.forEach(w => { w.rotation.z -= Math.abs(v) / .57; }); const c = Math.cos(g.rotation.y), d = Math.sin(g.rotation.y); U.uHeadAt.value.set(g.position.x + c * 2.1, 1.1, g.position.z - d * 2.1); U.uHeadTo.value.set(c, -.13, -d).normalize(); }
+const ride = jeep(); scene.add(ride.group); let was = null;
+/** On the way back it reverses: turning round swept its headlights over the model. */
+function drive(p) { const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), x = lerp(stopX(i) + stops[i].park, stopX(j) + stops[j].park, flow(p - i)), v = was === null ? 0 : x - was, g = ride.group; was = x; g.position.set(x, -.16, road(x) - 1.35); g.rotation.y = -1.3 * BEND * Math.cos(x * BEND + .6); ride.wheels.forEach(w => { w.rotation.z -= v / .57; }); const c = Math.cos(g.rotation.y), d = Math.sin(g.rotation.y); U.uHeadAt.value.set(g.position.x + c * 2.1, 1.1, g.position.z - d * 2.1); U.uHeadTo.value.set(c, -.13, -d).normalize(); }
 
 // ---------- pointing at things ----------
 const at = new T.Vector2(); let over = null, grip = null;
@@ -77,18 +83,18 @@ const route = $$('#route a'), pin = $('#pin'); let here = -1;
 const name = i => { route.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); $('#where').firstChild.data = route[i].textContent; };
 
 // ---------- every frame ----------
-let p = null, last = 0, drawn = 0, dirty = 3, time = 0, count = 0; const unseen = [...stops], spot = new T.Vector3(), sway = new Spring(0, 8, 6), lift = new Spring(0, 8, 6);
+const SPEED = 12; let p = null, last = 0, drawn = 0, dirty = 3, time = 0, count = 0; const unseen = [...stops], spot = new T.Vector3(), sway = new Spring(0, 8, 6), lift = new Spring(0, 8, 6);
 function frame(now) {
   requestAnimationFrame(frame); const still = calm.matches, dt = still ? Math.min(1, (now - drawn) / 1000) : Math.min(.05, (now - last) / 1000); last = now; if (!marks.length || film.open) return; const [want, within] = progress(); place = [want, within, scrollY, stay ? want % 1 === 0 : Math.abs(marks[Math.floor(want)][2] - scrollY - edge()) < 40];
-  if (p === null || still) { const to = still ? Math.round(want) : want; if (p !== to) dirty = 2; p = to; } else { const gap = want - p; p += Math.sign(gap) * Math.min(Math.abs(gap) * (1 - Math.exp(-dt * 6)), dt * 9); if (Math.abs(want - p) < 1e-4) p = want; }
+  const first = p === null;
+  if (first || still) { const to = still ? Math.round(want) : want; if (p !== to) dirty = 2; p = to; pace = 0; } else { const gap = clamp(p - want, -1.5, 1.5), goal = p - gap, push = (pace + SPEED * gap) * dt, left = Math.exp(-SPEED * dt); p = goal + (gap + push) * left; pace = (pace - SPEED * push) * left; if (Math.abs(want - p) < 1e-4 && Math.abs(pace) < 1e-3) { p = want; pace = 0; } }      // it starts and stops softly, as a weight on a spring does
   if (still && !dirty && now - drawn < 800) return; drawn = now; time += dt; if (dirty) dirty--;       // with less motion: only after something changed, plus a slow heartbeat
   // while the page rests, each stop is drawn once behind this one, so that none has to be loaded on arrival
-  if (unseen.length && p === want && ++count % 9 === 0) { const s = unseen.shift(); if (!s.g.visible) { s.g.visible = true; aim(s.i, .5); lens?.draw(scene, camera, look); } }
-  const now_ = aim(p, still ? .5 : within); if (now_ !== here) { stops[here]?.leave?.(); here = now_; name(here); show(here); stops[here].enter?.(); }
-  const i = Math.min(N - 1, Math.floor(p)), a = stops[i].sun, b = stops[Math.min(N - 1, i + 1)].sun, t = ease(p - i), sun = [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
-  sway.to = pointer.seen ? pointer.x * 13 : 0; lift.to = pointer.seen ? pointer.y * 5 : 0; pointer.still += dt; U.uTime.value = still ? 1 : time; drive(p, dt);
+  if (unseen.length && p === want && ++count % 9 === 0) { const s = unseen.shift(); if (!s.g.visible) { const kept = { ...cam }; s.g.visible = true; aim(s.i, .5); lens?.draw(scene, camera, look); Object.assign(cam, kept); } }
+  const now_ = aim(p, still ? .5 : within, first || still || fresh ? 1 : 1 - Math.exp(-dt * lerp(7, 3, fast()))); fresh = false; if (now_ !== here) { stops[here]?.leave?.(); here = now_; name(here); show(here); stops[here].enter?.(); }
+  sway.to = pointer.seen ? pointer.x * 13 : 0; lift.to = pointer.seen ? pointer.y * 5 : 0; pointer.still += dt; U.uTime.value = still ? 1 : time; drive(p);
   stops.forEach((s, k) => { const near = Math.abs(p - k) < 1.05; if (s.g.visible && !near) s.gone?.(); s.g.visible = near; if (near) s.step?.(dt, time, Math.abs(p - k)); const show = near && Math.abs(p - k) < .3; for (const n of s.notes) { const v = show && n.on; if (v !== n.seen) { n.seen = v; n.n.classList.toggle('on', v); } if (v) { spot.copy(n.at).add(s.g.position).project(camera); const half = n.n.offsetWidth / 2 + 8, x = clamp((spot.x * .5 + .5) * W, half, W - half), y = Math.max((.5 - spot.y * .5) * H, box.y + n.n.offsetHeight); n.n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${n.up}%)`; } } });
-  const lead = stops.find(s => s.lamp && Math.abs(p - s.i) < 1); light(sun, [sway.step(dt), lift.step(dt)], lead && Object.assign(lead.lamp, { k: lead.lamp.on * (1 - ease(clamp(Math.abs(p - lead.i) * 1.6))) }));
+  const lead = stops.find(s => s.lamp && Math.abs(p - s.i) < 1); light([cam.from, cam.up], [sway.step(dt), lift.step(dt)], lead && Object.assign(lead.lamp, { k: lead.lamp.on * (1 - ease(clamp(Math.abs(p - lead.i) * 1.6))) }));
   pin.style.setProperty('--p', p / (N - 1)); if (lens) { if (!still && time > 2 && document.hasFocus()) lens.watch(dt); lens.draw(scene, camera, look); }
 }
 new ResizeObserver(measure).observe(document.body); addEventListener('resize', () => { const [, end] = marks[N - 1] || [0, 0]; measure(); if (p !== null && Math.abs(marks[N - 1][1] - end) > 1) hold(); }); addEventListener('scroll', () => { dirty = Math.max(dirty, 1); if (p === null) show(Math.round(progress()[0])); }, { passive: true }); stacked.addEventListener('change', measure);
