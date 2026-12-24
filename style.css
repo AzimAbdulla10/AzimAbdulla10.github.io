@@ -79,7 +79,7 @@ dialog { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px)
 :root:not(.up) * { transition: none !important; }
 .flat, .bare, .still .model, .still:not(.up) :is(.rig, .names, .say, [data-film], [data-shots], #skills .what, #contact h2 + p, #c-form, .staged) { display: none; } .still .flat { display: block; } .still:not(.up) .bare { display: block; } .still #model, .still #tags, .still #pin { display: none; } .still [data-stop] { min-height: 0; margin-bottom: 0; padding: 48px 0; } .still main { padding-top: 64px; } .still main::before { content: none; } .still { scroll-padding-top: 40px; } .still #bar { background: var(--paper); } .still .words { width: min(640px, calc(100vw - 40px)); margin-inline: auto; } .still h1 { position: static; width: auto; height: auto; clip-path: none; font-size: 1.25rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
-@supports not (height: 1svh) { @media (max-width: 900px) and (max-aspect-ratio: 1/1), (max-width: 620px) { #model, #tags, main::before { height: 50vh; } main { padding-top: 50vh; } :root { scroll-padding-top: calc(50vh - 12px); } } }
+@supports not (height: 1svh) { @media (max-width: 900px) and (max-aspect-ratio: 1/1), (max-width: 620px) { #model, #tags, main::before { height: 50vh; } main { padding-top: 50vh; } :root:not(.still) { scroll-padding-top: calc(50vh - 12px); } } }
 
 /* On paper: the words, black on white, without the model and everything that only works on a screen */
 @page { margin: 16mm; }
