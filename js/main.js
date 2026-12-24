@@ -49,7 +49,7 @@ function progress() {
 let place = [0, 0, 0, true]; const edge = () => stacked.matches ? H * .96 : 0;      // where a linked stop begins: scroll-padding-top in style.css
 function hold() { const [want, within, y, begun] = place, i = Math.floor(want), f = want - i, [a, b, top] = marks[i]; scrollTo({ top: y < 2 ? 0 : stay ? (f ? i + PARKED + f * (1 - 2 * PARKED) : i + (within - .5) * 2 * PARKED) * step : begun ? top - edge() : (f ? lerp(b, marks[i + 1][0], f) : lerp(a, b, within)) - middle, behavior: 'instant' }); }
 
-const VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w), cam = {};
+const nearest = v => Math.ceil(v - .5), VIEW = { x: 0, y: 3, z: -3, yaw: 0, pitch: 18, w: 34, h: 22 }, tall = Math.tan(FOV / 2 * Math.PI / 180) * 2, look = new T.Vector3(), reach = v => Math.max(v.h / tall * H / box.h, v.w / tall * H / box.w), cam = {};
 /** From one stop to the next the drive starts and ends slowly. At speed it runs straight on past the stops between. */
 let pace = 0; const fast = () => ease(clamp((Math.abs(pace) - 2.5) / 3)), flow = f => lerp(ease(f), f, fast());
 /** part: how much of the way to its new place the camera may go now. So on a quick trip past many stops it glides, and doesn't nod at every one. */
@@ -59,7 +59,7 @@ function aim(p, within, part = 1) {
   for (const k in to) cam[k] = part < 1 ? lerp(cam[k], to[k], part) : to[k];
   const yaw = cam.yaw * Math.PI / 180, pitch = cam.pitch * Math.PI / 180, far = cam.far; look.set(mix(stopX(i) + a.x, stopX(j) + b.x), cam.y, cam.z); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * far, look.y + Math.sin(pitch) * far, look.z + Math.cos(yaw) * Math.cos(pitch) * far); camera.lookAt(look); camera.updateMatrixWorld(); U.uFog.value.set(far * 1.12, far * 1.12 + 210); U.uPool.value.set(look.x, look.z, cam.pool, cam.power);
   if (stay) FADE.value.set((side + 100 * cam.rise - 90) / W, (side + 70 * cam.rise + 110) / W, 0, 0);      // what leaves goes dark before it gets behind the words
-  return i + (f > .5 ? 1 : 0);
+  return nearest(p);
 }
 
 // ---------- the jeep ----------
@@ -79,7 +79,7 @@ addEventListener('pointercancel', () => { grip?.do.up?.(); grip = null; });     
 addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); if (r.width) Object.assign(pointer, { x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2, seen: e.pointerType === 'mouse', still: 0 }); }, { passive: true, capture: true });
 
 // ---------- the line at the top ----------
-const route = $$('#route a'), pin = $('#pin'); let here = -1;
+const route = $$('#route a'), pin = $('#pin'); let here = -1, shown = -2;
 const name = i => { route.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); $('#where').firstChild.data = route[i].textContent; };
 
 // ---------- every frame ----------
@@ -91,9 +91,10 @@ function frame(now) {
   if (still && !dirty && now - drawn < 800) return; drawn = now; time += dt; if (dirty) dirty--;       // with less motion: only after something changed, plus a slow heartbeat
   // while the page rests, each stop is drawn once behind this one, so that none has to be loaded on arrival
   if (unseen.length && p === want && ++count % 9 === 0) { const s = unseen.shift(); if (!s.g.visible) { const kept = { ...cam }; s.g.visible = true; aim(s.i, .5); lens?.draw(scene, camera, look); Object.assign(cam, kept); } }
-  const now_ = aim(p, still ? .5 : within, first || still || fresh ? 1 : 1 - Math.exp(-dt * lerp(7, 3, fast()))); fresh = false; if (now_ !== here) { stops[here]?.leave?.(); here = now_; name(here); show(here); stops[here].enter?.(); }
+  const now_ = aim(p, still ? .5 : within, first || still || fresh ? 1 : 1 - Math.exp(-dt * lerp(7, 3, fast()))); fresh = false; if (now_ !== here) { stops[here]?.leave?.(); here = now_; name(here); stops[here].enter?.(); }
+  const said = nearest(want) === here ? here : -1; if (said !== shown) show(shown = said);      // on a long trip the words wait for the stop where it ends
   sway.to = pointer.seen ? pointer.x * 13 : 0; lift.to = pointer.seen ? pointer.y * 5 : 0; pointer.still += dt; U.uTime.value = still ? 1 : time; drive(p);
-  stops.forEach((s, k) => { const near = Math.abs(p - k) < 1.05; if (s.g.visible && !near) s.gone?.(); s.g.visible = near; if (near) s.step?.(dt, time, Math.abs(p - k)); const show = near && Math.abs(p - k) < .3; for (const n of s.notes) { const v = show && n.on; if (v !== n.seen) { n.seen = v; n.n.classList.toggle('on', v); } if (v) { spot.copy(n.at).add(s.g.position).project(camera); const half = n.n.offsetWidth / 2 + 8, x = clamp((spot.x * .5 + .5) * W, half, W - half), y = Math.max((.5 - spot.y * .5) * H, box.y + n.n.offsetHeight); n.n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${n.up}%)`; } } });
+  stops.forEach((s, k) => { const near = Math.abs(p - k) < 1.05; if (s.g.visible && !near) s.gone?.(); s.g.visible = near; if (near) s.step?.(dt, time, Math.abs(p - k)); const show = k === shown && Math.abs(p - k) < .3; for (const n of s.notes) { const v = show && n.on; if (v !== n.seen) { n.seen = v; n.n.classList.toggle('on', v); } if (v) { spot.copy(n.at).add(s.g.position).project(camera); const half = n.n.offsetWidth / 2 + 8, x = clamp((spot.x * .5 + .5) * W, half, W - half), y = Math.max((.5 - spot.y * .5) * H, box.y + n.n.offsetHeight); n.n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${n.up}%)`; } } });
   const lead = stops.find(s => s.lamp && Math.abs(p - s.i) < 1); light([cam.from, cam.up], [sway.step(dt), lift.step(dt)], lead && Object.assign(lead.lamp, { k: lead.lamp.on * (1 - ease(clamp(Math.abs(p - lead.i) * 1.6))) }));
   pin.style.setProperty('--p', p / (N - 1)); if (lens) { if (!still && time > 2 && document.hasFocus()) lens.watch(dt); lens.draw(scene, camera, look); }
 }
