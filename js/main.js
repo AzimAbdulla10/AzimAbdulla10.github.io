@@ -77,7 +77,7 @@ canvas.addEventListener('pointerdown', e => { const h = !e.button && !e.ctrlKey 
 addEventListener('pointerup', e => { if (grip && Math.hypot(e.clientX - grip.x, e.clientY - grip.y) < 8) grip.do.click?.(grip); grip?.do.up?.(); grip = null; hand(over); dirty = 2; });
 canvas.addEventListener('pointerleave', () => { if (grip) return; over?.userData.do.hover?.(false); over = null; canvas.style.cursor = ''; });
 addEventListener('pointercancel', () => { grip?.do.up?.(); grip = null; });       // the finger turned out to be scrolling
-addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); if (r.width) Object.assign(pointer, { x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2, seen: e.pointerType === 'mouse', still: 0 }); }, { passive: true, capture: true });
+for (const type of ['pointermove', 'pointerdown']) addEventListener(type, e => { const r = canvas.getBoundingClientRect(); if (r.width) Object.assign(pointer, { x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2, seen: e.pointerType === 'mouse', still: 0 }); }, { passive: true, capture: true });      // a finger that lands doesn't move first
 
 // ---------- the line at the top ----------
 const route = $$('#route a'), pin = $('#pin'); let here = -1, shown = -2;
