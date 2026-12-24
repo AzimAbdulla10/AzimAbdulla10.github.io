@@ -30,7 +30,7 @@ button, input, select, textarea { font: inherit; color: inherit; } a { color: in
 main { position: relative; pointer-events: none; } .words { width: 23.25rem; margin-left: 2.5rem; pointer-events: auto; }
 [data-stop] { min-height: 100vh; display: flex; align-items: center; padding: 88px 0 48px; margin-bottom: 70vh; } [data-stop]:last-child { margin-bottom: 0; }
 .words > * + * { margin-top: 14px; } .words h2 { overflow-wrap: anywhere; font-size: 2.5rem; line-height: 1.06; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; } .words h2 + .what { margin-top: 8px; } .what { font-size: 1.25rem; line-height: 1.3; color: var(--quiet); text-wrap: balance; } p { text-wrap: pretty; }
-#attendance h2, #sony h2 { font-size: 2rem; }      /* the long names */
+#attendance h2, #sony h2, #leave h2 { font-size: 2rem; }      /* the long names */
 #sony legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the choices say it themselves */
 .drawn h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .drawn h1 + h2 { margin-top: 0; }
 .stack, .fine { font-size: .9375rem; line-height: 1.45; color: var(--quiet); } .words h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; } .when { color: var(--quiet); } article + article { margin-top: 32px; } article ul:not(.medals) { margin-top: 10px; } article li + li { margin-top: 8px; } article p + p { margin-top: 12px; }
