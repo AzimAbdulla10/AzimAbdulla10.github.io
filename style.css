@@ -81,6 +81,13 @@ dialog { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px)
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 @supports not (height: 1svh) { @media (max-width: 900px) and (max-aspect-ratio: 1/1), (max-width: 620px) { #model, #tags, main::before { height: 50vh; } main { padding-top: 50vh; } :root { scroll-padding-top: calc(50vh - 12px); } } }
 
+/* On paper: the words, black on white, without the model and everything that only works on a screen */
+@media print {
+  :root { --paper: #fff; --ink: #000; --quiet: #555; --line: #bbb; color-scheme: light; }
+  .skip, #bar, #model, #tags, main::before, .rig, .names, .say, [data-film], [data-shots], #start .links, #start .fine, #skills .what, #contact h2 + p, #c-form, .staged { display: none !important; } .flat, .bare { display: block !important; }
+  main, .words, [data-stop] { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; opacity: 1 !important; scale: none !important; } [data-stop] { padding-bottom: 28px !important; break-inside: avoid; }
+}
+
 /* Windows high contrast takes every background away: the sliders and the chosen option get one of its own colours */
 @media (forced-colors: active) {
   .slide input::-webkit-slider-thumb, #h-bands input::-webkit-slider-thumb { background: ButtonText; } .slide input::-webkit-slider-runnable-track, #h-bands input::-webkit-slider-runnable-track { background: GrayText; }
