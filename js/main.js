@@ -7,7 +7,7 @@ import { STOPS } from './stops.js';
 import './page.js';
 
 const pointer = { x: 0, y: 0, seen: false, still: 0 }, canvas = $('#model'), tags = $('#tags'), film = $('#film'), sections = $$('[data-stop]'), N = sections.length, LONG = stopX(N - 1), root = document.documentElement;
-let lens; try { lens = new Lens(canvas); } catch (e) { root.classList.add('still'); console.info('No WebGL here, so the coast stays a page.'); }
+let lens; try { lens = new Lens(canvas); } catch (e) { root.classList.add('still'); console.info('No 3D here, so the coast stays a page.', e); }
 
 // ---------- the world ----------
 const FOV = 24, scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 1, 8, 1600), ray = new T.Raycaster(), hits = [];
@@ -109,7 +109,7 @@ let aimed = 0, pressed = -1e4; addEventListener('keydown', e => {
 });
 for (const e of ['input', 'click', 'submit']) addEventListener(e, () => { dirty = Math.max(dirty, 4); });
 // a phone short of memory can drop the model and give it back later: until then the page is plain, at the same stop
-const plain = on => { const s = sections[Math.max(0, here)]; root.classList.toggle('still', on); pointer.seen = false; measure(); s.scrollIntoView({ behavior: 'instant' }); };
+const plain = on => { const s = sections[Math.max(0, here)]; root.classList.toggle('still', on); pointer.seen = false; measure(); fresh = true; s.scrollIntoView({ behavior: 'instant' }); };
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); plain(true); }); canvas.addEventListener('webglcontextrestored', () => plain(false));
 measure(); document.fonts.ready.then(measure); document.fonts.addEventListener('loadingdone', measure); (lens ? lens.warm(scene, camera) : Promise.resolve()).then(() => requestAnimationFrame(now => { measure(); last = now; frame(now); canvas.classList.add('on'); }));
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('up')));      // from the second frame on: things may fade now, and a lost script no longer brings the plain page
