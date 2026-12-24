@@ -33,7 +33,7 @@
   <a class="me" href="#start">Azim Abdulla</a>
   <button id="where" popovertarget="route">Start<span class="vh">, show all stops</span></button>
   <nav aria-label="Stops"><ol id="route" popover>
-    <li><a href="#start"><span>Start</span></a></li><li><a href="#hydrotwin"><span>HydroTwin</span></a></li><li><a href="#attendance"><span>Attendance</span></a></li><li><a href="#sony"><span>Headphones</span></a></li><li><a href="#spendly"><span>Spendly</span></a></li><li><a href="#timbr"><span>Timbr</span></a></li><li><a href="#leave"><span>Leave</span></a></li><li><a href="#placement"><span>Placement</span></a></li><li><a href="#nids"><span>Packets</span></a></li><li><a href="#retina"><span>Eye scans</span></a></li><li><a href="#skills"><span>Skills</span></a></li><li><a href="#internships"><span>Internships</span></a></li><li><a href="#education"><span>Education</span></a></li><li><a href="#contact"><span>Contact</span></a></li>
+    <li><a href="#start"><span>Start</span></a></li><li><a href="#hydrotwin"><span>HydroTwin</span></a></li><li><a href="#attendance"><span>Attendance</span></a></li><li><a href="#sony"><span>Headphones</span></a></li><li><a href="#spendly"><span>Spendly</span></a></li><li><a href="#leave"><span>Leave</span></a></li><li><a href="#timbr"><span>Timbr</span></a></li><li><a href="#placement"><span>Placement</span></a></li><li><a href="#nids"><span>Packets</span></a></li><li><a href="#retina"><span>Eye scans</span></a></li><li><a href="#skills"><span>Skills</span></a></li><li><a href="#internships"><span>Internships</span></a></li><li><a href="#education"><span>Education</span></a></li><li><a href="#contact"><span>Contact</span></a></li>
   </ol>
   <svg id="pin" viewBox="0 10 64 45.5" aria-hidden="true"><path fill="none" d="M10 28V18q0-4 4-4h6q4 0 5 4l3 12M38 28l-4-13"/><path class="top" d="M5 28h17l5 7h7l5-7h16l5 4v13H5z"/><circle cx="17" cy="46" r="7.5"/><circle cx="48" cy="46" r="7.5"/></svg></nav>
   <p class="out"><a href="https://github.com/AzimAbdulla10"><svg aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/azim-abdulla-92b4b6279"><svg aria-hidden="true"><use href="#in"/></svg><span>LinkedIn</span></a></p>
@@ -88,6 +88,15 @@
     <label class="list" id="s-move" hidden>Move it to<select id="s-cat"></select></label></div>
 </div></section>
 
+<section id="leave" data-stop="leave"><div class="words">
+  <h2>Leave Management</h2><p class="what">A web app for asking for days off</p>
+  <p>Your request goes to your manager, then to the admin for the final say. There's also a chatbot you can ask things in plain words.</p>
+  <p class="stack">Flask, MySQL, JavaScript and Gemini API</p>
+  <p class="links"><a href="https://github.com/AzimAbdulla10/leave-management-system"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p>
+  <div class="rig"><p class="two"><label class="list">First day<select id="l-from"></select></label><label class="list">Last day<select id="l-to"></select></label></p>
+    <p class="row"><button class="do" id="l-ok">Ask for leave</button><button class="text" id="l-new">Start again</button></p><p class="say" id="l-say" aria-live="polite"></p></div>
+</div></section>
+
 <section id="timbr" data-stop="mill"><div class="words">
   <h2>Timbr</h2><p class="what">Billing app for a timber mill</p>
   <p>Type in the size of each log and it makes the bill. It works with no internet and turns the bill into a PDF.</p>
@@ -96,15 +105,6 @@
   <div class="rig"><label class="slide" for="t-len">Length<output id="t-len-t">14 ft</output><input id="t-len" type="range" min="4" max="24" step="0.5" value="14"></label><label class="slide" for="t-wide">Thickness<output id="t-wide-t">5 in</output><input id="t-wide" type="range" min="1" max="9" step="0.25" value="5"></label>
     <fieldset class="pick"><legend>Wood</legend><div id="t-wood"></div></fieldset>
     <p class="row"><button class="do" id="t-saw">Saw and bill it</button><button class="do plain" id="t-new">New bill</button></p><p class="say" id="t-say" aria-live="polite"></p></div>
-</div></section>
-
-<section id="leave" data-stop="leave"><div class="words">
-  <h2>Leave Management</h2><p class="what">A web app for asking for days off</p>
-  <p>Your request goes to your manager, then to the admin for the final say. There's also a chatbot you can ask things in plain words.</p>
-  <p class="stack">Flask, MySQL, JavaScript and Gemini API</p>
-  <p class="links"><a href="https://github.com/AzimAbdulla10/leave-management-system"><svg aria-hidden="true"><use href="#gh"/></svg>View the code</a></p>
-  <div class="rig"><p class="two"><label class="list">First day<select id="l-from"></select></label><label class="list">Last day<select id="l-to"></select></label></p>
-    <p class="row"><button class="do" id="l-ok">Ask for leave</button><button class="text" id="l-new">Start again</button></p><p class="say" id="l-say" aria-live="polite"></p></div>
 </div></section>
 
 <section id="placement" data-stop="post"><div class="words">
