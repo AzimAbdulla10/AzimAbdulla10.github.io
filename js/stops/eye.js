@@ -34,9 +34,9 @@ export default function eye(s) {
   // the answer
   const bars = s.add(new Kit().box(.5, 1, .5, WHITE, { tint: 1, r: .012 }).many(4)), high = NAMES.map(() => new Spring(.12, 40, 13)); NAMES.forEach((n, i) => { dye(bars, i, WHITE); const m = s.add(word(n, 3.2, 1.2, { bg: null, fg: WHITE, size: .72 })); m.rotation.x = -Math.PI / 2; m.scale.y = 1.4; m.position.set(barX(i), .02, 2.8); });
 
-  const q = s.$, sick = q('#e-sick'), keys = ['drusen', 'cysts', 'growth'], now = {}, yaw = new Spring(.9, 20, 9), tilt = new Spring(-.05, 20, 9), spot = new T.Vector3(); let worker, busy = false, again = false, picked;
+  const q = s.$, sick = q('#e-sick'), keys = ['drusen', 'cysts', 'growth'], now = {}, yaw = new Spring(.9, 20, 9), tilt = new Spring(-.05, 20, 9), spot = new T.Vector3(); let worker, tried = false, busy = false, again = false, picked;
   sick.innerHTML = Object.keys(SICK).map(n => `<label><input type="radio" name="e-sick" value="${n}"><span>${n}</span></label>`).join('');
-  const ask = () => { if (!worker) return; if (busy) { again = true; return; } busy = true; worker.postMessage({ ...now, grain: .45 }); };
+  const ask = () => { if (!worker) { if (tried) wake(); return; } if (busy) { again = true; return; } busy = true; worker.postMessage({ ...now, grain: .45 }); };
   const mark = n => { picked = n; const r = sick.querySelector(n ? `[value="${n}"]` : ':checked'); if (r) r.checked = !!n; };
   const choose = n => { mark(n); Object.assign(now, { drusen: 0, cysts: 0, growth: 0 }, SICK[n]); keys.forEach(k => setSlide(q('#e-' + k), now[k])); ask(); };
   const next = () => { const all = Object.keys(SICK); choose(all[(all.indexOf(picked) + 1) % 4]); };
@@ -51,10 +51,12 @@ export default function eye(s) {
     if (u.uAt.value >= 1) { [u.uOld.value, u.uNew.value] = [u.uNew.value, u.uOld.value]; u.uAt.value = 0; }      // a scan that comes while the line is moving goes in behind it
     u.uNew.value.image.data.set(data); u.uNew.value.needsUpdate = true; busy = false; if (again) { again = false; ask(); }
   }
+  /** The scans are drawn by a worker that is fetched on the first visit here. If it doesn't come, the next choice asks for it again. */
+  function wake() { tried = true; worker = new Worker(new URL('../eye-worker.js', import.meta.url), { type: 'module' }); worker.onmessage = hear; worker.onerror = () => { worker = null; busy = again = false; q('#e-say').textContent = 'The scan did not load. Pick an eye to try again.'; }; ask(); }
   choose('Vessels (CNV)');
   return {
     sun: [46, 42], pool: 44, park: -7.5, view: { x: -1.7, y: 2.7, z: -2.5, yaw: 4, pitch: 26, w: 27, h: 17.5 },
-    enter() { if (worker) return; worker = new Worker(new URL('../eye-worker.js', import.meta.url), { type: 'module' }); worker.onmessage = hear; worker.onerror = () => { worker = null; busy = again = false; }; ask(); },
+    enter() { if (!worker) wake(); },
     step(dt, t) {
       const at = u.uAt, p = s.pointer, reading = at.value < 1; if (reading && (at.value = calm.matches ? 1 : Math.min(1, at.value + dt / 1.5)) === 1) answer();
       // it follows the line, then the pointer. Nobody pointing: it stays with the scan
