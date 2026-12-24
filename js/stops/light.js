@@ -24,7 +24,7 @@ export default function light(s) {
   const lamp = new T.Vector3(x, TOP, z), to = new T.Vector3(-6.4, 0, -2.6), spot = to.clone(), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(); let glow = 0, held = 0;
   const hold = () => { held = 5; }; s.pick({ size: [90, .1, 60], at: [0, -.1, -20] }, { down: hold, drag: hold, plain: true }); s.pick({ size: [4, 3, 3], at: [REST[0], 1, REST[2]] }, { click: () => text.focus() });
   return {
-    sun: [-118, 26], pool: 46, power: .2, park: -10, view: { x: -.5, y: 5.2, z: -5, yaw: -9, pitch: 17, w: 38, h: 22 },
+    sun: [-118, 26], pool: 46, power: .2, park: -10, view: { x: -.5, y: 5.2, z: -5, yaw: -9, pitch: 17, w: 38, h: 23.4 },
     gone() { U.uBeam.value = RAY.value.w = 0; },
     step(dt, t, off) {
       if (sail !== null && (sail += dt) > 9) sail = null; const u = sail === null ? 0 : clamp(sail / 9), out = u * u * (3 - 2 * u); boat.position.set(REST[0] + out * 9, REST[1] - Math.min(.6, out * 6), REST[2] - out * 62); boat.rotation.set(0, .5 + out * .7, sail === null || calm.matches ? 0 : Math.sin(t * 1.6) * .05);
