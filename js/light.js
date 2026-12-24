@@ -115,8 +115,8 @@ export class Lens {
     const g = this.gl, all = new T.Scene(); for (const m of [this.corners, this.smooth, this.last]) all.add(new T.Mesh(this.quad.geometry, m));
     g.setRenderTarget(this.rt); const ready = [g.compileAsync(scene, camera), g.compileAsync(all, this.eye)]; g.setRenderTarget(null); return Promise.race([Promise.all(ready), new Promise(r => setTimeout(r, 4000))]);
   }
-  /** Drops the resolution a step when frames take too long. 30 a second is fine: that is all a phone gives when it saves power. */
-  watch(dt) { const least = this.w < 700 ? 1.5 : 1; this.slow = this.slow * .96 + (dt > .036 ? 1 : 0) * .04; if (this.slow > .6 && this.ratio > least) { this.ratio = Math.max(least, this.ratio - .25); this.slow = 0; this.size(this.w, this.h); } }
+  /** Drops the resolution a step when frames take too long on average. 30 a second is fine: that is all a phone gives when it saves power. */
+  watch(dt) { const least = this.w < 700 ? 1.5 : 1; this.slow = this.slow * .96 + dt * .04; if (this.slow > .036 && this.ratio > least) { this.ratio = Math.max(least, this.ratio - .25); this.slow = 0; this.size(this.w, this.h); } }
   run(material, to) { this.quad.material = material; this.gl.setRenderTarget(to); this.gl.render(this.stage, this.eye); }
   draw(scene, camera, focus) {
     const g = this.gl, L = this.lamp, s = U.uSun.value, grid = WIDE / 2048 * 8, fx = Math.round(focus.x / grid) * grid, fz = Math.round(focus.z / grid) * grid;
