@@ -1,5 +1,5 @@
 /* The page's own small things: sliders that show how far along they are, and the window for pictures and films. */
-import { $, $$ } from './base.js';
+import { $, $$, calm } from './base.js';
 document.documentElement.classList.add('drawn');
 
 $$('input').forEach(i => { if (/checkbox|radio/.test(i.type)) i.checked = i.defaultChecked; else i.value = i.defaultValue; });      // Firefox brings old positions back after a reload, the scenes start fresh
@@ -13,6 +13,9 @@ addEventListener('pointercancel', drop, true); addEventListener('input', e => { 
 /** What stands beside a slider is what a screen reader says for it: 15:15, not 15.25. */
 $$('.slide').forEach(l => { const i = $('input', l), o = $('output', l); if (!o) return; const tell = () => i.setAttribute('aria-valuetext', o.textContent); o.setAttribute('aria-live', 'off'); new MutationObserver(tell).observe(o, { childList: true }); tell(); });
 export const setSlide = (i, v) => { i.value = v; fill(i); };
+
+/** Pausing does what the system's own setting for less motion does. */
+const pause = $('#pause'); pause.addEventListener('click', () => { calm.paused = document.documentElement.classList.toggle('calm'); pause.title = calm.paused ? 'Play the motion' : 'Pause the motion'; });
 
 const menu = $('#route'), old = !menu.hidePopover; if (old) { $('#where').addEventListener('click', () => menu.classList.toggle('open')); addEventListener('pointerdown', e => { if (!e.target.closest('#route, #where')) menu.classList.remove('open'); }); }      // Safari 16 has no popover yet
 const film = $('#film'), hole = $('div', film), show = (title, ...nodes) => { $('#film-t').textContent = title; hole.replaceChildren(...nodes); film.showModal(); hole.scrollLeft = nodes[1] ? 0 : (hole.scrollWidth - hole.clientWidth) / 2; };
