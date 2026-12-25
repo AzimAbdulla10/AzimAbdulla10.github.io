@@ -39,7 +39,7 @@ function measure() {
   stay = !stacked.matches && !root.classList.contains('still') && (innerHeight - 90) / tall > (had ? .83 : .84); root.classList.toggle('stay', stay); const fit = stay ? Math.min(1, (innerHeight - 90) / tall) : 1; root.style.setProperty('--fit', fit.toFixed(4));
   const r = canvas.getBoundingClientRect(), y = scrollY; W = r.width; H = r.height; const high = stacked.matches && H ? H * 2 : innerHeight;      // on a phone the model takes half of the smallest window, so this stays the same when the address bar comes and goes
   marks = sections.map((s, i) => { const b = s.getBoundingClientRect(); return [b.top + y + (i ? high * .2 : 0), b.bottom + y, b.top + y]; }); middle = stacked.matches ? H + (high - H) * .45 : high * .5; step = marks[1][2] - marks[0][2];      // the jeep stands from marks[i][0] to marks[i][1]. It arrives a little after the top of a stop, while the title comes up
-  if (stacked.matches) { box = { x: 0, y: 56, w: W, h: Math.max(H * .7, H - 84) }; FADE.value.set(0, 0, .16, 0); } else { side = words.offsetLeft + words.offsetWidth * fit; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0, 0); }
+  if (stacked.matches) { box = { x: 0, y: 56, w: W, h: Math.max(H * .7, H - 84) }; FADE.value.set(0, 0, .16); } else { side = words.offsetLeft + words.offsetWidth * fit; const left = side + 24; box = { x: left, y: 72, w: W - left - 24, h: H - 112 }; FADE.value.set((side - 90) / W, (side + 110) / W, 0); }
   camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - (box.x + box.w / 2), H / 2 - (box.y + box.h / 2), W, H); if (lens?.size(W, H)) { fresh = true; if (p !== null) lens.draw(scene, camera, look); } dirty = 3;
   if (stay !== had) p !== null ? hold() : seen ? seen.scrollIntoView({ behavior: 'instant' }) : land(); if (p === null) show(Math.round(progress()[0]));
 }
@@ -60,7 +60,7 @@ function aim(p, within, part = 1) {
   const to = { y: mix(a.y, b.y), z: mix(a.z, b.z), yaw: mix(a.yaw, b.yaw) + (within - .5) * 4 * (1 - rise), pitch: mix(a.pitch, b.pitch) + rise * 4, far: mix(reach(a), reach(b)) * (1 + rise * .1), rise, pool: mix(s.pool, e.pool), power: mix(s.power, e.power) * (1 - rise * .2), from: mix(s.sun[0], e.sun[0]), up: mix(s.sun[1], e.sun[1]) };
   for (const k in to) cam[k] = part < 1 ? lerp(cam[k], to[k], part) : to[k];
   const yaw = cam.yaw * Math.PI / 180, pitch = cam.pitch * Math.PI / 180, far = cam.far; look.set(mix(stopX(i) + a.x, stopX(j) + b.x), cam.y, cam.z); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * far, look.y + Math.sin(pitch) * far, look.z + Math.cos(yaw) * Math.cos(pitch) * far); camera.lookAt(look); camera.updateMatrixWorld(); U.uFog.value.set(far * 1.12, far * 1.12 + 210); U.uPool.value.set(look.x, look.z, cam.pool, cam.power);
-  if (stay) FADE.value.set((side + 100 * cam.rise - 90) / W, (side + 70 * cam.rise + 110) / W, 0, 0);      // what leaves goes dark before it gets behind the words
+  if (stay) FADE.value.set((side + 100 * cam.rise - 90) / W, (side + 70 * cam.rise + 110) / W, 0);      // what leaves goes dark before it gets behind the words
   return nearest(p);
 }
 

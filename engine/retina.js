@@ -18,7 +18,7 @@ function field(rand, n) {
 const K = { dn: 11, dh: .008, dv: .006, dw: .022, df: .605, ds: .309, dl: .773, dp: .945, db: -.005, gh: .062, gw: .081, gr: .698, gf: .019, gd: .504, gm: .368, gc: .169, gt: .472 };
 
 /** drusen, cysts and growth run from 0 to 1. Returns SIZE x SIZE grey values. */
-export function drawScan({ drusen = 0, cysts = 0, growth = 0, pit = 1, tilt = 0, light = 1, grain = 1, seed = 7, k = K } = {}) {
+export function drawScan({ drusen = 0, cysts = 0, growth = 0, grain = 1, seed = 7, k = K } = {}) {
   const S = SIZE, out = new Uint8ClampedArray(S * S), rand = random(seed), soft = field(rand, 64), fine = field(rand, 128), rough = field(rand, 32);
   const mid = S * (.5 + (rand() - .5) * .06), base = S * .56, bow = S * .035;
   const lumps = Array.from({ length: k.dn }, (_, i) => ({ x: S * (.12 + .76 * (i + .5) / k.dn + (rand() - .5) * .06), h: S * (k.dh + rand() * k.dv), w: S * (k.dw + rand() * .012), at: (i * 5 % k.dn) / k.dn }));
@@ -29,20 +29,20 @@ export function drawScan({ drusen = 0, cysts = 0, growth = 0, pit = 1, tilt = 0,
   const lesion = mid + S * .03, column = new Float32Array(S), top = new Float32Array(S), floor = new Float32Array(S), lift = new Float32Array(S), fluid = new Float32Array(S);
   for (let x = 0; x < S; x++) {
     const u = (x - mid) / S, sway = soft(x / 60, 3) * S * .004;
-    floor[x] = base + tilt * (x - S / 2) + bow * (4 * u * u - .3) + sway;
+    floor[x] = base + bow * (4 * u * u - .3) + sway;
     let bump = 0; for (const l of lumps) bump += l.h * smooth((drusen * 1.25 - l.at) * 4) * gauss(x, l.x, l.w);
     const mound = growth * S * k.gh * gauss(x, lesion, S * k.gw) * (1 + k.gr * soft(x / 16, 9));
     lift[x] = bump + mound;
     fluid[x] = growth * S * k.gf * (gauss(x, lesion - S * .15, S * .07) + .7 * gauss(x, lesion + S * .17, S * .06));
     const swell = 1 + cysts * .75 * gauss(x, mid, S * .24) + growth * k.gt * gauss(x, lesion, S * .2);
-    const dip = pit * (1 - cysts * .85) * (1 - growth * .5) * mix(1, k.dp, drusen) * S * .058 * gauss(x, mid, S * .05);
+    const dip = (1 - cysts * .85) * (1 - growth * .5) * mix(1, k.dp, drusen) * S * .058 * gauss(x, mid, S * .05);
     top[x] = floor[x] - lift[x] * k.ds - fluid[x] - (S * (.165 + drusen * k.db) * swell - dip) - S * .012 * gauss(x, mid - S * .24, S * .16) - S * .01 * gauss(x, mid + S * .22, S * .14);
     column[x] = 1 + .16 * soft(x / 11, 21) + .1 * soft(x / 3, 5);
   }
   // inner layers as shares of the thickness: nerve fibre, ganglion, inner nuclear, outer plexiform, outer nuclear
   const wet = Math.max(cysts, growth * k.gc), cuts = [.1, .42, .56, .64, .93], shade = [.72, .52, .3, .5, .24];
   for (let x = 0; x < S; x++) {
-    const near = gauss(x, mid, S * .055) * pit * (1 - cysts * .6), y0 = top[x], y1 = floor[x] - lift[x] - fluid[x], thick = y1 - y0;
+    const near = gauss(x, mid, S * .055) * (1 - cysts * .6), y0 = top[x], y1 = floor[x] - lift[x] - fluid[x], thick = y1 - y0;
     const c = [mix(cuts[0] + .05 * Math.abs(x - mid) / S, .02, near), mix(cuts[1], .1, near), mix(cuts[2], .16, near), mix(cuts[3], .24, near), cuts[4]];
     for (let y = 0; y < S; y++) {
       let v;
@@ -69,7 +69,7 @@ export function drawScan({ drusen = 0, cysts = 0, growth = 0, pit = 1, tilt = 0,
         }
       }
       const speck = 1 + grain * (.34 * n + .26 * (rand() - .5));
-      out[y * S + x] = 255 * light * (v * column[x] * speck + grain * .035 * rand());
+      out[y * S + x] = 255 * (v * column[x] * speck + grain * .035 * rand());
     }
   }
   return out;

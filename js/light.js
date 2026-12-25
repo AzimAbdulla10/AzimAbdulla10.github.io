@@ -9,8 +9,8 @@ export const U = {
   uShadow: { value: null }, uShadowM: { value: new T.Matrix4() }, uRight: { value: new T.Vector3() }, uUp: { value: new T.Vector3() },
   uHeadAt: { value: new T.Vector3() }, uHeadTo: { value: new T.Vector3(1, 0, 0) }, uBeamAt: { value: new T.Vector3() }, uBeamTo: { value: new T.Vector3(0, 0, 1) }, uBeam: { value: 0 },
 };
-/** Where the picture fades into the page: left edge from and to, then how far up from the bottom and down from the top. */
-export const FADE = { value: new T.Vector4(0, 0, 0, 0) };
+/** Where the picture fades into the page: left edge from and to, then how far up from the bottom. */
+export const FADE = { value: new T.Vector3() };
 
 const WIDE = 92, DEEP = 420;       // how much of the coast the sun's shadow picture covers, across and along the light
 export const VERT = /* glsl */`
@@ -29,7 +29,7 @@ void main() {
 export const LIGHT = /* glsl */`
 precision highp float; precision highp sampler2D; out vec4 oC;
 in vec3 vC; in vec3 vN; in vec3 vW; in vec2 vUv; in float vGlow, vZ;
-uniform vec3 uSun, uLit, uShade, uPaper, uRight, uUp, uTint, uHeadAt, uHeadTo, uBeamAt, uBeamTo; uniform vec4 uPool; uniform vec2 uFog; uniform float uTime, uBeam; uniform sampler2D uShadow; uniform mat4 uShadowM;
+uniform vec3 uSun, uLit, uShade, uPaper, uRight, uUp, uHeadAt, uHeadTo, uBeamAt, uBeamTo; uniform vec4 uPool; uniform vec2 uFog; uniform float uTime, uBeam; uniform sampler2D uShadow; uniform mat4 uShadowM;
 float grit(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 vec2 disc(int i, float n, float turn) { float a = float(i) * 2.399963 + turn; return sqrt((float(i) + .5) / n) * vec2(cos(a), sin(a)); }
 /** How much of the sun a point sees. The wider the gap to whatever is in the way, the softer the edge. */
@@ -55,16 +55,16 @@ const FRAG = LIGHT + /* glsl */`
   uniform sampler2D uPic;
 #endif
 void main() {
-  vec3 n = normalize(gl_FrontFacing ? vN : -vN), c = vC * uTint; float whole = 1.;
+  vec3 n = normalize(gl_FrontFacing ? vN : -vN), c = vC; float whole = 1.;
   #ifdef PICTURE
     vec4 t = texture(uPic, vUv); whole = clamp((t.a - .5) / max(fwidth(t.a), .001) + .5, 0., 1.); if (whole < .03) discard; c = t.rgb / t.a;      // lettering without a board is cut out along its edge
   #endif
   oC = vec4(lit(c, n, vGlow), whole);
 }`;
 
-/** opts: tint (its own colour), picture (a canvas or texture), frag (a different painter). */
-export function paint({ tint, picture, frag, uniforms = {}, side = T.FrontSide } = {}) {
-  return new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VERT, fragmentShader: frag || FRAG, defines: picture ? { PICTURE: '' } : {}, alphaToCoverage: !!picture, side, uniforms: { ...U, uTint: { value: new T.Color(tint || '#fff') }, uPic: { value: picture || null }, ...uniforms } });
+/** opts: picture (a canvas or texture), frag (a different painter). */
+export function paint({ picture, frag, uniforms = {}, side = T.FrontSide } = {}) {
+  return new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VERT, fragmentShader: frag || FRAG, defines: picture ? { PICTURE: '' } : {}, alphaToCoverage: !!picture, side, uniforms: { ...U, uPic: { value: picture || null }, ...uniforms } });
 }
 export const flat = paint();
 
@@ -84,11 +84,11 @@ void main() {
 const SMOOTH = HEAD + /* glsl */`
 uniform sampler2D tA; uniform vec2 uWay; void main() { vec2 e = uPx * .5; float d = far(vUv - e), sum = 0., all = 0.; for (int i = -3; i < 4; i++) { vec2 uv = vUv + uWay * float(i); float w = exp(-float(i * i) * .16) * max(0., 1. - abs(far(uv - e) - d) / (.02 * d + .15)) + 1e-4; sum += texture(tA, uv).r * w; all += w; } o = vec4(sum / all); }`;
 const LAST = HEAD + /* glsl */`
-uniform sampler2D tC, tA; uniform vec3 uPaper; uniform vec4 uFade, uRay; uniform vec2 uReach;
+uniform sampler2D tC, tA; uniform vec3 uPaper; uniform vec3 uFade; uniform vec4 uRay; uniform vec2 uReach;
 void main() {
   vec3 col = texture(tC, vUv).rgb * mix(.3, 1., texture(tA, vUv).r);
   if (uRay.w > .01) { vec2 q = (vUv - uRay.xy) * vec2(uPx.y / uPx.x, 1.); float r = length(q), t = atan(q.y, q.x) - uRay.z; t = abs(atan(sin(t), cos(t))); col += vec3(1., .77, .1) * uRay.w * smoothstep(uReach.y, uReach.y * .25, t) * smoothstep(.0, .02, r) * smoothstep(uReach.x, uReach.x * .5, r) * .3 * exp(-r * 1.2); }
-  float show = (uFade.y > uFade.x ? smoothstep(uFade.x, uFade.y, vUv.x) : 1.) * (uFade.z > 0. ? smoothstep(0., uFade.z, vUv.y) : 1.) * (uFade.w > 0. ? smoothstep(0., uFade.w, 1. - vUv.y) : 1.);
+  float show = (uFade.y > uFade.x ? smoothstep(uFade.x, uFade.y, vUv.x) : 1.) * (uFade.z > 0. ? smoothstep(0., uFade.z, vUv.y) : 1.);
   o = vec4(mix(uPaper, col, show) + (grit(gl_FragCoord.xy) - .5) / 255., 1.);
 }`;
 /** The lighthouse's ray as it crosses the air: where it starts on the picture, its angle and how bright; then how far it goes and how wide it opens. */
