@@ -28,5 +28,6 @@ The scenes show the idea of each project, and that is all they do. They don't ru
 - `engine/`: the made-up day of water, the sound of the headphones stop and the drawn eye scans
 - `media/`: screenshots and launch films
 - `lib/`: three.js 0.188, minified, with its MIT licence
+- `fonts/`: Overpass, with its open font licence
 
-The typeface is Overpass, from Google Fonts. It comes from the letters on highway signs. If a browser can't draw 3D, the same page still works as plain text.
+The typeface is Overpass. It comes from the letters on highway signs. If a browser can't draw 3D, the same page still works as plain text.

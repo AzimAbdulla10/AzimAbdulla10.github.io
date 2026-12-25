@@ -65,7 +65,7 @@ const M = new T.Matrix4(), HIDE = new T.Matrix4().makeScale(0, 0, 0);
 export const put = (mesh, i, o) => { mesh.setMatrixAt(i, o ? M.copy(place(o)) : HIDE); mesh.instanceMatrix.needsUpdate = true; };
 export const dye = (mesh, i, color) => { mesh.setColorAt(i, C.set(color)); mesh.instanceColor.needsUpdate = true; };
 
-const letters = () => Promise.all([400, 500, 600].map(w => document.fonts.load(`${w} 40px "Overpass"`))), lettering = letters().then(got => got.flat().length ? got : new Promise(r => addEventListener('load', r)).then(letters)).catch(() => {});      // Safari can get here before the font's stylesheet, so then ask again
+const lettering = Promise.all([400, 500, 600].map(w => document.fonts.load(`${w} 40px "Overpass"`))).catch(() => {});
 /** A flat board with something drawn on it. draw(ctx, w, h) works in pixels; call .redraw() to do it again. */
 export function board(w, h, draw, { ppu = 64, glow = 0, shadow = false } = {}) {
   const c = document.createElement('canvas'); c.width = Math.round(w * ppu); c.height = Math.round(h * ppu); const x = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; t.premultiplyAlpha = true; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter;
