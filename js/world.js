@@ -3,7 +3,7 @@ import { T, Kit, put, WHITE, GREY, INK, YELLOW } from './kit.js';
 import { U, LIGHT, paint } from './light.js';
 import { rnd } from './base.js';
 
-export const GAP = 54, stopX = i => i * GAP, BEND = 1.368 / GAP;      // the road bends with the stops: each keeps its distance to it when GAP changes
+export const GAP = 54, CLEAR = 20, stopX = i => i * GAP, BEND = 1.368 / GAP;      // the road bends with the stops: each keeps its distance to it when GAP changes
 const coast = x => -17 + 2.2 * Math.sin(x * .023) + 1.2 * Math.sin(x * .061 + 1);
 export const road = x => 10 + 1.3 * Math.sin(x * BEND + .6);
 const ROAD = 2.9, SUNK = .16, SEA = -.72;
@@ -18,7 +18,7 @@ function sheet(length, y, from, to, drop, color) {
 /** The land takes its colour from the page, so the model has no edge: the page is its table. Between the stops, street lamps light the road. */
 const LAMPS = GAP / 3, LAND = LIGHT + /* glsl */`uniform vec3 uLand; void main() {
   vec3 n = normalize(vN), base = vC * uLand, c = lit(base, n, 0.); float m = floor(vW.x / ${LAMPS}.), x = m * ${LAMPS}. + ${LAMPS / 2}., z = 10. + 1.3 * sin(x * ${BEND} + .6) - 2.8, off = abs(x - floor(x / ${GAP}. + .5) * ${GAP}.);
-  c += base * vec3(1., .84, .5) * step(20., off) * exp(-dot(vW.xz - vec2(x, z), vW.xz - vec2(x, z)) * .06) * 1.6 * max(0., n.y) * (1. - smoothstep(uFog.x, uFog.y, vZ)); oC = vec4(c, 1.);
+  c += base * vec3(1., .84, .5) * step(${CLEAR}., off) * exp(-dot(vW.xz - vec2(x, z), vW.xz - vec2(x, z)) * .06) * 1.6 * max(0., n.y) * (1. - smoothstep(uFog.x, uFog.y, vZ)); oC = vec4(c, 1.);
 }`;
 /** The sea has the depth lines of a chart, and they drift. */
 const WATER = LIGHT + /* glsl */`uniform vec3 uLand;

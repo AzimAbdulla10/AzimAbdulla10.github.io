@@ -2,7 +2,7 @@
 import { T } from './kit.js';
 import { Lens, FADE, U } from './light.js';
 import { $, $$, clamp, lerp, ease, calm, stacked, Spring, el } from './base.js';
-import { GAP, BEND, stopX, road, ground, lamps, islands, light, jeep } from './world.js';
+import { GAP, CLEAR, BEND, stopX, road, ground, lamps, islands, light, jeep } from './world.js';
 import { STOPS } from './stops.js';
 import './page.js';
 
@@ -11,7 +11,7 @@ let lens; try { lens = new Lens(canvas); } catch (e) { root.classList.add('still
 
 // ---------- the world ----------
 const FOV = 24, scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 1, 8, 1600), ray = new T.Raycaster(), hits = [];
-ground(scene, LONG); lamps(scene, LONG, x => Math.abs(x - Math.round(x / GAP) * GAP) > 20); islands(scene, LONG);
+ground(scene, LONG); lamps(scene, LONG, x => Math.abs(x - Math.round(x / GAP) * GAP) > CLEAR); islands(scene, LONG);
 
 const stops = sections.map((node, i) => {
   const g = new T.Group(); g.position.x = stopX(i); scene.add(g); const notes = [];

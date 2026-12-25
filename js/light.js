@@ -119,7 +119,7 @@ export class Lens {
   watch(dt) { const least = this.w < 700 ? 1.5 : 1; this.slow = this.slow * .96 + dt * .04; if (this.slow > .036 && this.ratio > least) { this.ratio = Math.max(least, this.ratio - .25); this.slow = 0; this.size(this.w, this.h); } }
   run(material, to) { this.quad.material = material; this.gl.setRenderTarget(to); this.gl.render(this.stage, this.eye); }
   draw(scene, camera, focus) {
-    const g = this.gl, L = this.lamp, s = U.uSun.value, grid = WIDE / 2048 * 8, fx = Math.round(focus.x / grid) * grid, fz = Math.round(focus.z / grid) * grid;
+    const g = this.gl, L = this.lamp, s = U.uSun.value, grid = WIDE / this.dark.width * 8, fx = Math.round(focus.x / grid) * grid, fz = Math.round(focus.z / grid) * grid;
     L.position.set(fx + s.x * DEEP / 2, s.y * DEEP / 2, fz + s.z * DEEP / 2); L.lookAt(fx, 0, fz); L.updateMatrixWorld(); U.uShadowM.value.multiplyMatrices(L.projectionMatrix, L.matrixWorldInverse); U.uRight.value.setFromMatrixColumn(L.matrixWorld, 0); U.uUp.value.setFromMatrixColumn(L.matrixWorld, 1);
     U.uShadow.value = null; scene.overrideMaterial = this.caster; g.setRenderTarget(this.dark); g.clear(); g.render(scene, L); scene.overrideMaterial = null; U.uShadow.value = this.dark.depthTexture;
     g.setRenderTarget(this.rt); g.setClearColor(U.uPaper.value, 1); g.clear(); g.render(scene, camera);
