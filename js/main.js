@@ -109,12 +109,13 @@ addEventListener('scroll', () => { dirty = Math.max(dirty, 1); if (p === null) s
 let held = null; addEventListener('focusin', e => { const s = stay && e.target !== held && e.target.closest('[data-stop]'); held = e.target; if (s && !s.classList.contains('on')) s.scrollIntoView({ behavior: 'instant' }); }); $('main').addEventListener('transitionend', e => { if (e.target.matches('.words')) e.target.parentNode.classList.remove('off'); });      // at once, because typing stops a smooth scroll half way. The camera glides anyway
 // one press of Page Down, Page Up or Space is one stop: the browser's own jump is a little longer than a step, so it left some out
 let aimed = 0, pressed = -1e4; for (const type of ['wheel', 'click', 'touchmove']) addEventListener(type, () => { pressed = -1e4; }, { passive: true });      // quick presses add up, until something else moves the page
-const away = n => { const s = n.closest('[data-stop]'); return s && s !== sections[nearest(scrollY / step)]; };      // a control used at a stop that has been left
+const left = n => { const s = n.closest('[data-stop]'); return s === sections[nearest(scrollY / step)] ? null : s; };      // the stop of a control, if the page has gone on since
+addEventListener('beforeinput', e => { if (stay) left(e.target)?.scrollIntoView({ behavior: 'instant' }); });      // someone types on after a look at another stop: the field comes back first
 addEventListener('keydown', e => {
-  const end = ['Home', 'End'].indexOf(e.key), way = e.key === 'PageDown' || e.key === ' ' && !e.shiftKey ? 1 : e.key === 'PageUp' || e.key === ' ' ? -1 : 0; if (end < 0 && !way || !stay || film.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !away(e.target) && e.target.closest(e.key === ' ' ? 'button, input, select, textarea' : 'input:not([type=radio]), select, textarea')) return;
-  e.target.blur();      // or the next Space would press a button that is out of sight by then
-  const now = performance.now(); if (end >= 0) { aimed = end * (N - 1); pressed = now; return; }      // the browser goes there by itself
-  e.preventDefault(); if (e.repeat && now - pressed < 350) return; aimed = clamp((now - pressed < 900 ? aimed : nearest(scrollY / step)) + way, 0, N - 1); pressed = now; scrollTo({ top: aimed * step });
+  const way = { ' ': e.shiftKey ? -1 : 1, PageDown: 1, PageUp: -1, Home: -N, End: N }[e.key], box = e.target.matches('textarea'); if (!way || !stay || film.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  const use = e.key === ' ' ? 'button, input:not([type=range]), select, textarea' : way % N ? '[type=range], textarea' : 'input:not([type=radio]), select, textarea'; if ((!left(e.target) || box && e.key === ' ') && e.target.closest(use)) return;      // the control on screen has a use for this key itself
+  e.preventDefault(); if (!box) e.target.blur();      // or the next Space would press a button that is out of sight by then. Only a message may go on later
+  const now = performance.now(); if (e.repeat && now - pressed < 350) return; aimed = clamp((now - pressed < 900 ? aimed : nearest(scrollY / step)) + way, 0, N - 1); pressed = now; scrollTo({ top: aimed * step, behavior: way % N ? 'auto' : 'instant' });      // the camera takes its time anyway
 });
 for (const e of ['input', 'click', 'submit']) addEventListener(e, () => { dirty = Math.max(dirty, 4); });
 // a phone short of memory can drop the model and give it back later: until then the page is plain, at the same stop
