@@ -25,14 +25,14 @@ export default function mill(s) {
   const tape = add(kit(k => k.box(1, .04, .42, YELLOW, { x: .5, r: 0 }))), tab = add(kit(k => k.box(.2, .95, 1.1, YELLOW))), band = add(kit(k => k.cyl(1, 1, .3, YELLOW, { rz: -UP, r: 0 }, 72))), marks = add(new Kit().box(.045, .05, 1, INK, { r: 0 }).many(24, undefined, false));
   const sheet = s.add(board(6, 7.6, write, { ppu: 100 })); sheet.position.set(-6.4, 5.4, -12); sheet.rotation.y = -.16; const back = s.add(kit(k => k.box(6, 7.6, .14, WHITE, { y: -3.8, z: -.08 }).box(.14, 5.4, .14, GREY, { x: -2.4, y: -5.4, z: -.24 }).box(.14, 5.4, .14, GREY, { x: 2.4, y: -5.4, z: -.24 }))); back.position.copy(sheet.position); back.rotation.y = sheet.rotation.y;
 
-  const q = s.$, len = q('#t-len'), wide = q('#t-wide'), say = q('#t-say'), L = new Spring(+len.value, 70, 16), G = new Spring(+wide.value, 70, 16), grow = new Spring(1, 26, 10), note = s.tag('', [0, 0, 0]); let wood = 'Teak', sold = [{ wood: 'Teak', length: 12, wide: 4 }, { wood: 'Coconut', length: 18, wide: 3.5 }], pile = [], job = null, held = 0;
+  const q = s.$, len = q('#t-len'), wide = q('#t-wide'), say = q('#t-say'), L = new Spring(+len.value, 70, 16), G = new Spring(+wide.value, 70, 16), grow = new Spring(1, 26, 10), note = s.tag('', [0, 0, 0]); let wood = 'Teak', sold = [{ wood: 'Teak', length: 12, wide: 4 }, { wood: 'Coconut', length: 18, wide: 3.5 }], pile = [], job = null, held = 0, want = [+len.value, +wide.value];
   q('#t-wood').innerHTML = Object.keys(TONE).map(w => `<label><input type="radio" name="t-wood" value="${w}"${w === wood ? ' checked' : ''}><span>${w}</span></label>`).join('');
   const name = w => w === 'Others' ? 'Other wood' : w;
   function write(c, W, H) {
     c.fillStyle = WHITE; c.fillRect(0, 0, W, H); c.fillStyle = INK; c.textBaseline = 'alphabetic'; c.font = `600 74px ${FONT}`; c.fillText('Bill', 44, 108); c.fillRect(44, 146, W - 88, 4); const rows = sold.slice(-7);
     rows.forEach((v, i) => { const y = 222 + i * 74; c.fillStyle = INK; c.font = `500 44px ${FONT}`; c.textAlign = 'left'; c.fillText(name(v.wood), 44, y); c.textAlign = 'right'; c.fillText(`${v.length} ft × ${v.wide} in`, W - 44, y); c.fillStyle = GREY; c.fillRect(44, y + 22, W - 88, 2); });
   }
-  const tell = () => { q('#t-len-t').textContent = `${len.value} ft`; q('#t-wide-t').textContent = `${wide.value} in`; note.say(`${len.value} ft × ${wide.value} in`); }, size = (l, g) => { setSlide(len, clamp(Math.round(l * 2) / 2, 4, 24)); setSlide(wide, clamp(Math.round(g * 4) / 4, 1, 9)); tell(); };
+  const tell = () => { want = [+len.value, +wide.value]; q('#t-len-t').textContent = `${len.value} ft`; q('#t-wide-t').textContent = `${wide.value} in`; note.say(`${len.value} ft × ${wide.value} in`); }, size = (l, g) => { setSlide(len, clamp(Math.round(l * 2) / 2, 4, 24)); setSlide(wide, clamp(Math.round(g * 4) / 4, 1, 9)); tell(); };
   for (const i of [len, wide]) i.addEventListener('input', tell); q('#t-wood').addEventListener('change', e => { wood = e.target.value; if (!job) say.textContent = `${name(wood)}, ready to saw.`; });
   /** Where the pointer is along the log. */
   const along = () => { const p = s.under(.4); return p ? (p.x - X) * Math.cos(TURN) - (p.z - Z) * Math.sin(TURN) : null; }, pull = { down: () => { held = (along() ?? 0) + len.value * FT; }, drag: () => { const u = along(); if (u !== null) size((held - u) / FT, +wide.value); } };
@@ -47,7 +47,7 @@ export default function mill(s) {
     sun: [-52, 37], pool: 42, park: 4.5, view: { x: .4, y: 1.2, z: -4, yaw: -12, pitch: 30, w: 27.5, h: 21 },
     leave() { if (job) finish(); },
     step(dt) {
-      if (!job) { L.to = +len.value; G.to = +wide.value; grow.to = 1; } else if ((job.t += dt) >= CUT + SLIDE) finish();
+      if (!job) { [L.to, G.to] = want; grow.to = 1; } else if ((job.t += dt) >= CUT + SLIDE) finish();
       const l = L.step(dt) * FT, full = G.step(dt) * IN, r = Math.max(.01, full * grow.step(dt)), u0 = END - l, y = TOP + r, kind = job?.wood || wood;
       const e = job ? ease(clamp(job.t / CUT)) * (1 - ease(clamp((job.t - CUT) / SLIDE))) : 0, at = lerp(REST, u0 - 2.4, e), cut = job ? job.t < CUT ? clamp(at, u0, END) : u0 : END, whole = Math.max(.001, cut - u0);
       const high = Math.max(TOP + BLADE + .05, TOP + full * 2 + .25); saw.position.set(at, high, 0); saw.rotation.z = at * 1.6; post.position.set(at, 0, -2.7);
