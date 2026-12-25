@@ -116,7 +116,7 @@ let aimed = 0, pressed = -1e4; for (const type of ['wheel', 'click', 'touchmove'
 const left = n => { const s = n.closest('[data-stop]'); return s === sections[nearest(scrollY / step)] ? null : s; };      // the stop of a control, if the page has gone on since
 addEventListener('beforeinput', e => { if (stay) left(e.target)?.scrollIntoView({ behavior: 'instant' }); });      // someone types on after a look at another stop: the field comes back first
 addEventListener('keydown', e => {
-  const way = { ' ': e.shiftKey ? -1 : 1, PageDown: 1, PageUp: -1, Home: -N, End: N }[e.key], box = e.target.matches('textarea'); if (!way || !stay || film.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  const way = { ' ': e.shiftKey ? -1 : 1, PageDown: 1, PageUp: -1, Home: -N, End: N }[e.key], box = e.target.matches('textarea'); if (!way || !stay || film.open || e.isComposing || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
   const use = e.key === ' ' ? 'button, input:not([type=range]), select, textarea' : way % N ? '[type=range], textarea' : 'input:not([type=radio]), select, textarea'; if ((!left(e.target) || box && e.key === ' ') && e.target.closest(use)) return;      // the control on screen has a use for this key itself
   e.preventDefault(); if (!box) e.target.blur();      // or the next Space would press a button that is out of sight by then. Only a message may go on later
   const now = performance.now(); if (e.repeat && now - pressed < 350) return; aimed = clamp((now - pressed < 900 ? aimed : nearest(scrollY / step)) + way, 0, N - 1); pressed = now; scrollTo({ top: aimed * step, behavior: way % N ? 'auto' : 'instant' });      // the camera takes its time anyway
