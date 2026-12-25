@@ -4,8 +4,9 @@ import { LIGHT, paint } from '../light.js';
 import { clamp, lerp, ease, Spring, calm } from '../base.js';
 
 const UP = Math.PI / 2, X = n => -13.4 + n % 7 * 3.35, Z = n => -12.2 + Math.floor(n / 7) * 3.75, SIDE = 8.2, UNDER = 1.95, LINE = Z(15) + UNDER, DESK = [10.9, 15.2];      // the 1st is a Tuesday, so day n stands at place n in weeks from Monday
+const START = 'Pick the first and last day you want off, then ask.';
 /** The roof is one cone that is squeezed or spread, so its sides are measured again in the picture. */
-const START = 'Pick the first and last day you want off, then ask.', cloth = paint({ frag: LIGHT + 'void main() { vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); if (dot(n, cameraPosition - vW) < 0.) n = -n; oC = vec4(lit(vC, n, 0.), 1.); }' });
+const cloth = paint({ frag: LIGHT + 'void main() { vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); if (dot(n, cameraPosition - vW) < 0.) n = -n; oC = vec4(lit(vC, n, 0.), 1.); }' });
 
 export default function leave(s) {
   const flat = (text, w, h, x, z, o) => { const m = s.add(word(text, w, h, { bg: null, fg: WHITE, ...o })); m.rotation.x = -UP; m.position.set(x, .02, z); };
