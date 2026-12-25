@@ -6,10 +6,10 @@ $$('input').forEach(i => { if (/checkbox|radio/.test(i.type)) i.checked = i.defa
 const fill = i => { const v = (i.value - i.min) / (i.max - i.min); i.style.setProperty('--v', v); if (i.max === '1') i.setAttribute('aria-valuetext', `${Math.round(v * 100)} percent`); }; $$('[type=range]').forEach(fill);
 addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); });
 /** A finger that lands on a slider may only want to scroll: what it moves counts once it goes along the line or lets go. */
-let thumb = null; const count = () => { const t = thumb; thumb = null; if (t && t.i.value !== t.v) t.i.dispatchEvent(new Event('input', { bubbles: true })); };
-addEventListener('pointerdown', e => { thumb = e.pointerType !== 'mouse' && e.target.matches('.slide input') ? { i: e.target, v: e.target.value, x: e.clientX, y: e.clientY } : null; }, true);
+let thumb = null; const count = () => { const t = thumb; thumb = null; if (t?.to) { t.i.value = t.to; t.i.dispatchEvent(new Event('input', { bubbles: true })); } }, drop = () => { if (thumb) thumb.i.value = thumb.v; thumb = null; };
+addEventListener('pointerdown', e => { drop(); thumb = e.pointerType !== 'mouse' && e.target.matches('.slide input') ? { i: e.target, v: e.target.value, x: e.clientX, y: e.clientY } : null; }, true);
 addEventListener('pointermove', e => { if (thumb && Math.abs(e.clientX - thumb.x) > Math.max(6, Math.abs(e.clientY - thumb.y))) count(); }, true); addEventListener('pointerup', count, true);
-addEventListener('pointercancel', () => { if (thumb) thumb.i.value = thumb.v; thumb = null; }, true); addEventListener('input', e => { if (thumb?.i === e.target) e.stopPropagation(); }, true);
+addEventListener('pointercancel', drop, true); addEventListener('input', e => { if (thumb?.i === e.target) { thumb.to = e.target.value; e.stopPropagation(); } }, true);
 /** What stands beside a slider is what a screen reader says for it: 15:15, not 15.25. */
 $$('.slide').forEach(l => { const i = $('input', l), o = $('output', l); if (!o) return; const tell = () => i.setAttribute('aria-valuetext', o.textContent); o.setAttribute('aria-live', 'off'); new MutationObserver(tell).observe(o, { childList: true }); tell(); });
 export const setSlide = (i, v) => { i.value = v; fill(i); };
