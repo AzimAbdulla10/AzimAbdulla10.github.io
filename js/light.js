@@ -96,7 +96,8 @@ export const RAY = { value: new T.Vector4(0, 0, 0, 0) }, REACH = { value: new T.
 
 export class Lens {
   constructor(canvas) {
-    const g = this.gl = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); g.outputColorSpace = T.LinearSRGBColorSpace; g.autoClear = false;
+    const g = this.gl = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });      // drawn by the processor alone it would stutter: better the plain page then
+    g.outputColorSpace = T.LinearSRGBColorSpace; g.autoClear = false;
     this.rt = new T.WebGLRenderTarget(8, 8, { samples: 4, depthTexture: new T.DepthTexture(8, 8), generateMipmaps: false }); const half = () => new T.WebGLRenderTarget(8, 8, { depthBuffer: false, format: T.RedFormat }); this.a = half(); this.b = half();
     const N = 2048; this.dark = new T.WebGLRenderTarget(N, N, { depthTexture: new T.DepthTexture(N, N), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); U.uShadow.value = this.dark.depthTexture; this.lamp = new T.OrthographicCamera(-WIDE / 2, WIDE / 2, WIDE / 2, -WIDE / 2, 0, DEEP); this.lamp.layers.set(1);
     this.caster = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VERT, fragmentShader: 'precision highp float; out vec4 o; void main() { o = vec4(1.); }', side: T.DoubleSide });
