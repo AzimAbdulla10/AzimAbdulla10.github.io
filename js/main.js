@@ -104,9 +104,8 @@ function frame(now) {
 }
 const sizes = new ResizeObserver(measure); sizes.observe(document.body); sizes.observe($('.words > p:not([class])', sections[1]));      // a paragraph too: beside the model the page keeps its height when someone makes the text larger
 let low = innerHeight; addEventListener('resize', () => {
-  const [, end] = marks[N - 1] || [0, 0], was = stay, w = W, h = low; low = innerHeight; measure(); if (p === null || Math.abs(marks[N - 1][1] - end) <= 1) return; hold();
-  const f = document.activeElement, s = low < h && W === w && f.matches('[type=text], textarea') && f.closest('[data-stop]');      // lower but not narrower: that was a keyboard, and the field stays in view
-  if (s && Math.abs(sections.indexOf(s) - nearest(place[0])) < (was ? 1 : 2)) (stay ? s : f).scrollIntoView({ block: stay ? 'start' : 'center', behavior: 'instant' });
+  const [, end] = marks[N - 1] || [0, 0], w = W, h = low, f = document.activeElement; low = innerHeight; measure(); if (p === null || Math.abs(marks[N - 1][1] - end) <= 1) return; hold();
+  const { top, bottom } = f.getBoundingClientRect(); if (low < h && W === w && f.matches('[type=text], textarea') && top < h && bottom > edge()) (stay ? f.closest('[data-stop]') : f).scrollIntoView({ block: stay ? 'start' : 'center', behavior: 'instant' });      // lower but not narrower: that was a keyboard, and the field that was on screen stays there
 });
 addEventListener('scroll', () => { dirty = Math.max(dirty, 1); if (p === null) show(Math.round(progress()[0])); }, { passive: true }); stacked.addEventListener('change', measure);
 // the Tab key brings a stop's words along. A window that is looked at again gives the same control its focus once more: that moves nothing
